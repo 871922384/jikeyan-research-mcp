@@ -1,0 +1,4828 @@
+{
+  "name": "jikeyan-clinical-research-glossary",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "description": "120 core clinical research, epidemiology, biostatistics, trial methodology and bibliometrics terms with bilingual definitions, formulas, clinical scenarios, common pitfalls and manuscript-ready sentences. Educational reference only; not medical diagnosis, treatment or prescribing advice.",
+  "updated": "2026-12-12",
+  "term_count": 120,
+  "locales": [
+    "zh-CN",
+    "en",
+    "ja",
+    "es",
+    "de",
+    "ko",
+    "fr",
+    "pt"
+  ],
+  "categories": [
+    {
+      "id": "survival",
+      "labels": {
+        "zh-CN": "生存分析",
+        "en": "Survival analysis",
+        "ja": "生存分析",
+        "es": "Análisis de supervivencia",
+        "de": "Überlebensanalyse",
+        "ko": "생존분석",
+        "fr": "Analyse de survie",
+        "pt": "Análise de sobrevida"
+      }
+    },
+    {
+      "id": "causal",
+      "labels": {
+        "zh-CN": "因果推断",
+        "en": "Causal inference",
+        "ja": "因果推論",
+        "es": "Inferencia causal",
+        "de": "Kausale Inferenz",
+        "ko": "인과추론",
+        "fr": "Inférence causale",
+        "pt": "Inferência causal"
+      }
+    },
+    {
+      "id": "trial",
+      "labels": {
+        "zh-CN": "试验设计与实施",
+        "en": "Trial design and conduct",
+        "ja": "試験デザインと実施",
+        "es": "Diseño y ejecución de ensayos",
+        "de": "Studiendesign und Durchführung",
+        "ko": "시험 설계와 수행",
+        "fr": "Conception et conduite des essais",
+        "pt": "Desenho e condução de ensaios"
+      }
+    },
+    {
+      "id": "diagnostic",
+      "labels": {
+        "zh-CN": "诊断试验",
+        "en": "Diagnostic testing",
+        "ja": "診断検査",
+        "es": "Pruebas diagnósticas",
+        "de": "Diagnostische Tests",
+        "ko": "진단검사",
+        "fr": "Tests diagnostiques",
+        "pt": "Testes diagnósticos"
+      }
+    },
+    {
+      "id": "hypothesis",
+      "labels": {
+        "zh-CN": "假设检验与统计推断",
+        "en": "Hypothesis testing and inference",
+        "ja": "仮説検定と推測",
+        "es": "Contraste de hipótesis e inferencia",
+        "de": "Hypothesentests und Inferenz",
+        "ko": "가설검정과 추론",
+        "fr": "Tests d'hypothèse et inférence",
+        "pt": "Testes de hipótese e inferência"
+      }
+    },
+    {
+      "id": "regression",
+      "labels": {
+        "zh-CN": "回归与多变量模型",
+        "en": "Regression and multivariable models",
+        "ja": "回帰と多変量モデル",
+        "es": "Regresión y modelos multivariables",
+        "de": "Regression und multivariable Modelle",
+        "ko": "회귀와 다변량 모형",
+        "fr": "Régression et modèles multivariés",
+        "pt": "Regressão e modelos multivariáveis"
+      }
+    },
+    {
+      "id": "psychometrics",
+      "labels": {
+        "zh-CN": "信度与一致性",
+        "en": "Reliability and agreement",
+        "ja": "信頼性と一致",
+        "es": "Fiabilidad y concordancia",
+        "de": "Reliabilität und Übereinstimmung",
+        "ko": "신뢰도와 일치도",
+        "fr": "Fiabilité et concordance",
+        "pt": "Confiabilidade e concordância"
+      }
+    },
+    {
+      "id": "meta",
+      "labels": {
+        "zh-CN": "系统综述与 Meta 分析",
+        "en": "Systematic review and meta-analysis",
+        "ja": "系統的レビューとメタ分析",
+        "es": "Revisión sistemática y metanálisis",
+        "de": "Systematische Übersicht und Metaanalyse",
+        "ko": "체계적 문헌고찰과 메타분석",
+        "fr": "Revue systématique et méta-analyse",
+        "pt": "Revisão sistemática e metanálise"
+      }
+    },
+    {
+      "id": "reporting",
+      "labels": {
+        "zh-CN": "报告规范与质量评价",
+        "en": "Reporting standards and quality",
+        "ja": "報告規範と質評価",
+        "es": "Normas de reporte y calidad",
+        "de": "Berichtsstandards und Qualität",
+        "ko": "보고 기준과 질 평가",
+        "fr": "Normes de rapport et qualité",
+        "pt": "Normas de relato e qualidade"
+      }
+    },
+    {
+      "id": "prediction",
+      "labels": {
+        "zh-CN": "预测模型与验证",
+        "en": "Prediction models and validation",
+        "ja": "予測モデルと検証",
+        "es": "Modelos de predicción y validación",
+        "de": "Vorhersagemodelle und Validierung",
+        "ko": "예측 모형과 검증",
+        "fr": "Modèles de prédiction et validation",
+        "pt": "Modelos de predição e validação"
+      }
+    },
+    {
+      "id": "effect",
+      "labels": {
+        "zh-CN": "效应量与疾病负担",
+        "en": "Effect measures and disease burden",
+        "ja": "効果量と疾病負担",
+        "es": "Medidas de efecto y carga de enfermedad",
+        "de": "Effektmaße und Krankheitslast",
+        "ko": "효과크기와 질병 부담",
+        "fr": "Mesures d'effet et charge de morbidité",
+        "pt": "Medidas de efeito e carga de doença"
+      }
+    },
+    {
+      "id": "missing",
+      "labels": {
+        "zh-CN": "缺失数据与稳健性",
+        "en": "Missing data and robustness",
+        "ja": "欠測データと頑健性",
+        "es": "Datos faltantes y robustez",
+        "de": "Fehlende Daten und Robustheit",
+        "ko": "결측자료와 견고성",
+        "fr": "Données manquantes et robustesse",
+        "pt": "Dados faltantes e robustez"
+      }
+    },
+    {
+      "id": "design",
+      "labels": {
+        "zh-CN": "观察性研究设计",
+        "en": "Observational study design",
+        "ja": "観察研究デザイン",
+        "es": "Diseño de estudios observacionales",
+        "de": "Beobachtungsstudien-Design",
+        "ko": "관찰연구 설계",
+        "fr": "Conception d'études observationnelles",
+        "pt": "Desenho de estudos observacionais"
+      }
+    },
+    {
+      "id": "bias",
+      "labels": {
+        "zh-CN": "偏倚",
+        "en": "Bias",
+        "ja": "バイアス",
+        "es": "Sesgo",
+        "de": "Bias",
+        "ko": "편향",
+        "fr": "Biais",
+        "pt": "Viés"
+      }
+    },
+    {
+      "id": "open",
+      "labels": {
+        "zh-CN": "开放科学",
+        "en": "Open science",
+        "ja": "オープンサイエンス",
+        "es": "Ciencia abierta",
+        "de": "Open Science",
+        "ko": "오픈 사이언스",
+        "fr": "Science ouverte",
+        "pt": "Ciência aberta"
+      }
+    }
+  ],
+  "terms": [
+    {
+      "slug": "hazard-ratio",
+      "category": "survival",
+      "term": "Hazard ratio",
+      "abbreviations": [
+        "HR"
+      ],
+      "names": {
+        "zh-CN": "风险比",
+        "en": "Hazard ratio",
+        "ja": "ハザード比",
+        "es": "Cociente de riesgos instantáneos",
+        "de": "Hazard Ratio",
+        "ko": "위험비",
+        "fr": "Rapport de risques instantanés",
+        "pt": "Razão de risco"
+      },
+      "formula": "HR = h₁(t) / h₀(t)",
+      "definition": {
+        "en": "The hazard ratio is the ratio of the instantaneous event hazard in the exposed or treated group to that in the reference group at time t, assuming proportional hazards.",
+        "zh-CN": "风险比是暴露组或治疗组在时间 t 的瞬时事件风险与参照组瞬时风险之比，通常以比例风险假设为前提。"
+      },
+      "scenario": {
+        "en": "Used in time-to-event trials and cohort studies to summarise treatment or exposure effects when censoring is present.",
+        "zh-CN": "用于存在删失的生存试验或队列研究，汇总治疗或暴露对事件发生速度的相对影响。"
+      },
+      "pitfall": {
+        "en": "Do not read HR as a risk ratio or as an absolute risk; check the proportional hazards assumption and report the confidence interval.",
+        "zh-CN": "不要把 HR 当作风险比或绝对风险；应检查比例风险假设并报告置信区间。"
+      },
+      "sentence": {
+        "en": "The hazard ratio for the primary endpoint was 0.72 (95% CI 0.58–0.89; P = 0.002), favouring the intervention group.",
+        "zh-CN": "主要终点的风险比为 0.72（95% CI 0.58–0.89；P = 0.002），倾向于干预组。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/hazard-ratio/",
+        "en": "https://global.jikeyan.cn/en/glossary/hazard-ratio/"
+      }
+    },
+    {
+      "slug": "kaplan-meier",
+      "category": "survival",
+      "term": "Kaplan–Meier estimator",
+      "abbreviations": [
+        "KM"
+      ],
+      "names": {
+        "zh-CN": "Kaplan–Meier 估计",
+        "en": "Kaplan–Meier estimator",
+        "ja": "Kaplan–Meier 推定",
+        "es": "Estimador de Kaplan–Meier",
+        "de": "Kaplan–Meier-Schätzer",
+        "ko": "카플란–마이어 추정량",
+        "fr": "Estimateur de Kaplan–Meier",
+        "pt": "Estimador de Kaplan–Meier"
+      },
+      "formula": "S(t) = Π_{t_i ≤ t} (1 − d_i / n_i)",
+      "definition": {
+        "en": "The Kaplan–Meier estimator is a nonparametric product-limit estimate of the survival function that accounts for right-censored observations.",
+        "zh-CN": "Kaplan–Meier 估计是非参数乘积极限法，用于在存在右删失时估计生存函数。"
+      },
+      "scenario": {
+        "en": "Used to describe time to event, median survival and survival curves in trials and cohort studies.",
+        "zh-CN": "用于描述试验或队列中的事件时间、中位生存期与生存曲线。"
+      },
+      "pitfall": {
+        "en": "Curves become unstable in the tail with few at-risk participants; always show numbers at risk and do not compare curves by eye alone.",
+        "zh-CN": "尾部风险人数很少时曲线不稳定；应展示风险人数表，不能只凭肉眼比较曲线。"
+      },
+      "sentence": {
+        "en": "Survival was estimated by the Kaplan–Meier method and compared with the log-rank test.",
+        "zh-CN": "采用 Kaplan–Meier 法估计生存率，并用 log-rank 检验进行比较。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/kaplan-meier/",
+        "en": "https://global.jikeyan.cn/en/glossary/kaplan-meier/"
+      }
+    },
+    {
+      "slug": "propensity-score-matching",
+      "category": "causal",
+      "term": "Propensity score matching",
+      "abbreviations": [
+        "PSM"
+      ],
+      "names": {
+        "zh-CN": "倾向性评分匹配",
+        "en": "Propensity score matching",
+        "ja": "傾向スコアマッチング",
+        "es": "Emparejamiento por puntuación de propensión",
+        "de": "Propensity-Score-Matching",
+        "ko": "성향 점수 매칭",
+        "fr": "Appariement par score de propension",
+        "pt": "Pareamento por escore de propensão"
+      },
+      "formula": "e(X) = P(T = 1 | X)",
+      "definition": {
+        "en": "Propensity score matching pairs treated and untreated participants with similar estimated probabilities of treatment given measured covariates.",
+        "zh-CN": "倾向性评分匹配按给定已测协变量下接受治疗的概率，将处理组与对照组中评分相近的个体进行配对。"
+      },
+      "scenario": {
+        "en": "Used in observational comparative effectiveness research to reduce measured confounding when randomisation is not feasible.",
+        "zh-CN": "用于无法随机化的观察性疗效比较研究，以减少已测混杂。"
+      },
+      "pitfall": {
+        "en": "It cannot balance unmeasured confounders; report the matching algorithm, balance diagnostics and the estimand.",
+        "zh-CN": "它无法平衡未测混杂；应报告匹配算法、平衡诊断与目标估计量。"
+      },
+      "sentence": {
+        "en": "Propensity score matching was used to balance baseline covariates, with standardised mean differences below 0.10 after matching.",
+        "zh-CN": "采用倾向性评分匹配平衡基线协变量，匹配后各协变量标准化均数差均小于 0.10。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/propensity-score-matching/",
+        "en": "https://global.jikeyan.cn/en/glossary/propensity-score-matching/"
+      }
+    },
+    {
+      "slug": "intention-to-treat",
+      "category": "trial",
+      "term": "Intention-to-treat analysis",
+      "abbreviations": [
+        "ITT"
+      ],
+      "names": {
+        "zh-CN": "意向性治疗分析",
+        "en": "Intention-to-treat analysis",
+        "ja": "Intention-to-treat 解析",
+        "es": "Análisis por intención de tratar",
+        "de": "Intention-to-Treat-Analyse",
+        "ko": "의도적 치료 분석",
+        "fr": "Analyse en intention de traiter",
+        "pt": "Análise por intenção de tratar"
+      },
+      "formula": "ITT = all randomised participants analysed as allocated",
+      "definition": {
+        "en": "Intention-to-treat analysis includes every randomised participant in the group to which they were assigned, regardless of adherence or later treatment.",
+        "zh-CN": "意向性治疗分析将所有随机化参与者按最初分配组纳入分析，不论其是否依从或后续是否改变治疗。"
+      },
+      "scenario": {
+        "en": "Used in randomised trials to preserve randomisation and estimate the effect of assigning treatment in routine practice.",
+        "zh-CN": "用于随机试验，以保留随机化并估计在实际情况下分配治疗的效果。"
+      },
+      "pitfall": {
+        "en": "Do not silently exclude randomised participants; report missing outcomes and the method used to handle them.",
+        "zh-CN": "不要静默排除随机化参与者；应报告缺失结局及处理方法。"
+      },
+      "sentence": {
+        "en": "The primary analysis followed the intention-to-treat principle and included all randomised participants.",
+        "zh-CN": "主要分析遵循意向性治疗原则，纳入全部随机化参与者。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/intention-to-treat/",
+        "en": "https://global.jikeyan.cn/en/glossary/intention-to-treat/"
+      }
+    },
+    {
+      "slug": "per-protocol",
+      "category": "trial",
+      "term": "Per-protocol analysis",
+      "abbreviations": [
+        "PP"
+      ],
+      "names": {
+        "zh-CN": "符合方案分析",
+        "en": "Per-protocol analysis",
+        "ja": "Per-protocol 解析",
+        "es": "Análisis por protocolo",
+        "de": "Per-Protocol-Analyse",
+        "ko": "프로토콜 준수 분석",
+        "fr": "Analyse per-protocole",
+        "pt": "Análise por protocolo"
+      },
+      "formula": "PP = adherent participants without major protocol deviation",
+      "definition": {
+        "en": "A per-protocol analysis restricts the comparison to participants who followed the protocol and received the planned intervention.",
+        "zh-CN": "符合方案分析仅比较遵循方案并接受计划干预的参与者。"
+      },
+      "scenario": {
+        "en": "Used as a sensitivity analysis alongside intention-to-treat to explore the effect under full adherence.",
+        "zh-CN": "通常与意向性治疗分析并列作为敏感性分析，探索完全依从下的效应。"
+      },
+      "pitfall": {
+        "en": "Per-protocol estimates can be biased by post-randomisation selection; never present them as the primary confirmatory result without justification.",
+        "zh-CN": "符合方案估计可能因随机化后选择而产生偏倚；无充分理由不应将其作为主要确证结果。"
+      },
+      "sentence": {
+        "en": "A per-protocol analysis was performed as a sensitivity analysis among participants who completed the assigned treatment.",
+        "zh-CN": "对完成既定治疗的参与者进行了符合方案敏感性分析。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/per-protocol/",
+        "en": "https://global.jikeyan.cn/en/glossary/per-protocol/"
+      }
+    },
+    {
+      "slug": "roc-auc",
+      "category": "diagnostic",
+      "term": "Area under the ROC curve",
+      "abbreviations": [
+        "AUC",
+        "AUROC",
+        "ROC"
+      ],
+      "names": {
+        "zh-CN": "ROC 曲线下面积",
+        "en": "Area under the ROC curve",
+        "ja": "ROC 曲線下面積",
+        "es": "Área bajo la curva ROC",
+        "de": "Fläche unter der ROC-Kurve",
+        "ko": "ROC 곡선 아래 면적",
+        "fr": "Aire sous la courbe ROC",
+        "pt": "Área sob a curva ROC"
+      },
+      "formula": "AUC = P(score₊ > score₋) + 0.5 P(score₊ = score₋)",
+      "definition": {
+        "en": "The area under the receiver operating characteristic curve is the probability that a randomly chosen positive case receives a higher score than a randomly chosen negative case.",
+        "zh-CN": "ROC 曲线下面积是随机选取的阳性病例得分高于随机选取的阴性病例得分的概率。"
+      },
+      "scenario": {
+        "en": "Used to evaluate the discrimination of diagnostic tests, biomarkers and prediction models with binary outcomes.",
+        "zh-CN": "用于评价二分类结局下诊断试验、生物标志物与预测模型的区分度。"
+      },
+      "pitfall": {
+        "en": "AUC ignores calibration and clinical thresholds; do not compare AUCs across populations with different case mixes without caution.",
+        "zh-CN": "AUC 不反映校准度与临床阈值；不要在不同病例构成的人群间轻率比较 AUC。"
+      },
+      "sentence": {
+        "en": "The model achieved an AUC of 0.81 (95% CI 0.76–0.86) for discriminating the primary outcome.",
+        "zh-CN": "该模型区分主要结局的 AUC 为 0.81（95% CI 0.76–0.86）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/roc-auc/",
+        "en": "https://global.jikeyan.cn/en/glossary/roc-auc/"
+      }
+    },
+    {
+      "slug": "confidence-interval",
+      "category": "hypothesis",
+      "term": "Confidence interval",
+      "abbreviations": [
+        "CI"
+      ],
+      "names": {
+        "zh-CN": "置信区间",
+        "en": "Confidence interval",
+        "ja": "信頼区間",
+        "es": "Intervalo de confianza",
+        "de": "Konfidenzintervall",
+        "ko": "신뢰구간",
+        "fr": "Intervalle de confiance",
+        "pt": "Intervalo de confiança"
+      },
+      "formula": "CI₉₅ = θ̂ ± 1.96 × SE(θ̂)",
+      "definition": {
+        "en": "A confidence interval is a range of values that, under repeated sampling, would contain the true parameter with a specified long-run probability.",
+        "zh-CN": "置信区间是在重复抽样下以特定长期概率覆盖真实参数的数值范围。"
+      },
+      "scenario": {
+        "en": "Reported with every effect estimate to convey precision and the range of plausible values.",
+        "zh-CN": "与每个效应估计一起报告，以表达精确度与合理取值范围。"
+      },
+      "pitfall": {
+        "en": "A 95% CI is not a 95% probability that the true value lies in this particular interval; avoid overlapping-CI significance claims.",
+        "zh-CN": "95% CI 不是真实值落在当前区间的 95% 概率；不要仅凭区间重叠判断显著性。"
+      },
+      "sentence": {
+        "en": "The mean difference was 2.4 points (95% CI 0.8–4.0), indicating a precise but modest benefit.",
+        "zh-CN": "均数差为 2.4 分（95% CI 0.8–4.0），提示获益幅度不大但估计较精确。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/confidence-interval/",
+        "en": "https://global.jikeyan.cn/en/glossary/confidence-interval/"
+      }
+    },
+    {
+      "slug": "p-value",
+      "category": "hypothesis",
+      "term": "P value",
+      "abbreviations": [
+        "P value",
+        "P"
+      ],
+      "names": {
+        "zh-CN": "P 值",
+        "en": "P value",
+        "ja": "P 値",
+        "es": "Valor P",
+        "de": "P-Wert",
+        "ko": "P 값",
+        "fr": "Valeur P",
+        "pt": "Valor P"
+      },
+      "formula": "P = P(D ≥ d_obs | H₀)",
+      "definition": {
+        "en": "A P value is the probability, assuming the null hypothesis is true, of observing data at least as extreme as those obtained.",
+        "zh-CN": "P 值是在原假设成立的前提下，观察到与当前数据同样极端或更极端结果的概率。"
+      },
+      "scenario": {
+        "en": "Used as one summary against a prespecified null hypothesis, always alongside effect size and confidence intervals.",
+        "zh-CN": "用于对预设原假设提供一种汇总证据，必须与效应量和置信区间同时报告。"
+      },
+      "pitfall": {
+        "en": "A P value is not the probability that the null hypothesis is true, nor a measure of effect size or clinical importance.",
+        "zh-CN": "P 值不是原假设为真的概率，也不衡量效应大小或临床重要性。"
+      },
+      "sentence": {
+        "en": "The between-group difference was statistically significant (P = 0.01), but the absolute difference was small.",
+        "zh-CN": "组间差异具有统计学意义（P = 0.01），但绝对差异较小。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/p-value/",
+        "en": "https://global.jikeyan.cn/en/glossary/p-value/"
+      }
+    },
+    {
+      "slug": "non-inferiority-margin",
+      "category": "trial",
+      "term": "Non-inferiority margin",
+      "abbreviations": [
+        "NIM"
+      ],
+      "names": {
+        "zh-CN": "非劣效界值",
+        "en": "Non-inferiority margin",
+        "ja": "非劣性マージン",
+        "es": "Margen de no inferioridad",
+        "de": "Nichtunterlegenheitsmarge",
+        "ko": "비열등성 마진",
+        "fr": "Marge de non-infériorité",
+        "pt": "Margem de não inferioridade"
+      },
+      "formula": "lower bound of 95% CI > −Δ_NI",
+      "definition": {
+        "en": "The non-inferiority margin is the largest loss of efficacy that is clinically acceptable when testing whether a new treatment is not worse than an active comparator.",
+        "zh-CN": "非劣效界值是检验新治疗不劣于阳性对照时，临床上可接受的最大疗效损失。"
+      },
+      "scenario": {
+        "en": "Used in active-controlled trials where placebo is unethical or unavailable and the aim is to show preserved efficacy.",
+        "zh-CN": "用于阳性对照试验，此时使用安慰剂不合伦理或不可行，目标是证明疗效得以保留。"
+      },
+      "pitfall": {
+        "en": "The margin must be prespecified and clinically justified; a non-significant superiority test does not establish non-inferiority.",
+        "zh-CN": "界值必须预设并有临床依据；优效性检验不显著并不能证明非劣效。"
+      },
+      "sentence": {
+        "en": "Non-inferiority was concluded because the lower bound of the 95% CI for the difference remained above the prespecified margin of −10%.",
+        "zh-CN": "由于差异的 95% CI 下限仍高于预设的 −10% 界值，可判定为非劣效。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/non-inferiority-margin/",
+        "en": "https://global.jikeyan.cn/en/glossary/non-inferiority-margin/"
+      }
+    },
+    {
+      "slug": "forest-plot",
+      "category": "meta",
+      "term": "Forest plot",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "森林图",
+        "en": "Forest plot",
+        "ja": "フォレストプロット",
+        "es": "Gráfico forestal",
+        "de": "Forest Plot",
+        "ko": "포레스트 플롯",
+        "fr": "Graphique en forêt",
+        "pt": "Gráfico de floresta"
+      },
+      "formula": "pooled effect = Σ w_i θ_i / Σ w_i",
+      "definition": {
+        "en": "A forest plot displays each study's effect estimate and confidence interval alongside the pooled estimate, allowing visual assessment of consistency.",
+        "zh-CN": "森林图展示每项研究的效应估计与置信区间，并并列汇总估计，便于直观评估一致性。"
+      },
+      "scenario": {
+        "en": "Used in systematic reviews and meta-analyses to present study-level and pooled effects.",
+        "zh-CN": "用于系统综述与 Meta 分析，呈现研究水平与汇总效应。"
+      },
+      "pitfall": {
+        "en": "Do not judge heterogeneity from overlapping whiskers alone; report I², tau² and the model used.",
+        "zh-CN": "不要仅凭置信区间重叠判断异质性；应报告 I²、tau² 与所用模型。"
+      },
+      "sentence": {
+        "en": "A forest plot summarised study-specific and pooled risk ratios with 95% confidence intervals.",
+        "zh-CN": "森林图汇总了各研究及合并风险比及其 95% 置信区间。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/forest-plot/",
+        "en": "https://global.jikeyan.cn/en/glossary/forest-plot/"
+      }
+    },
+    {
+      "slug": "funnel-plot",
+      "category": "meta",
+      "term": "Funnel plot",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "漏斗图",
+        "en": "Funnel plot",
+        "ja": "ファンネルプロット",
+        "es": "Gráfico en embudo",
+        "de": "Funnel-Plot",
+        "ko": "깔때기 그림",
+        "fr": "Graphique en entonnoir",
+        "pt": "Gráfico de funil"
+      },
+      "formula": "effect_i vs precision_i (1/SE_i)",
+      "definition": {
+        "en": "A funnel plot graphs study effect estimates against a measure of precision to inspect small-study effects and publication bias.",
+        "zh-CN": "漏斗图将研究效应估计与精确度指标作图，用于检查小样本效应与发表偏倚。"
+      },
+      "scenario": {
+        "en": "Used in meta-analyses with at least about ten studies, where asymmetry may be informative.",
+        "zh-CN": "用于纳入约十项以上研究的 Meta 分析，此时不对称性可能具有提示意义。"
+      },
+      "pitfall": {
+        "en": "Asymmetry can reflect true heterogeneity or reporting differences, not only publication bias; avoid overinterpretation.",
+        "zh-CN": "不对称也可能反映真实异质性或报告差异，并不只代表发表偏倚；应避免过度解读。"
+      },
+      "sentence": {
+        "en": "A funnel plot was inspected for asymmetry, but the small number of studies limited its interpretation.",
+        "zh-CN": "采用漏斗图检查不对称性，但研究数量较少限制了其解释力。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/funnel-plot/",
+        "en": "https://global.jikeyan.cn/en/glossary/funnel-plot/"
+      }
+    },
+    {
+      "slug": "i-squared-heterogeneity",
+      "category": "meta",
+      "term": "I² heterogeneity",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "I² 异质性",
+        "en": "I² heterogeneity",
+        "ja": "I² 異質性",
+        "es": "Heterogeneidad I²",
+        "de": "I²-Heterogenität",
+        "ko": "I² 이질성",
+        "fr": "Hétérogénéité I²",
+        "pt": "Heterogeneidade I²"
+      },
+      "formula": "I² = max(0, (Q − df) / Q) × 100%",
+      "definition": {
+        "en": "I² describes the percentage of total variability across studies that is attributable to heterogeneity rather than sampling error.",
+        "zh-CN": "I² 描述研究间总变异中归因于异质性而非抽样误差的百分比。"
+      },
+      "scenario": {
+        "en": "Reported with Q and tau² in meta-analyses to characterise consistency beyond the P value.",
+        "zh-CN": "在 Meta 分析中与 Q、tau² 一起报告，用于描述一致性而非仅看 P 值。"
+      },
+      "pitfall": {
+        "en": "I² depends on study size and precision; it is not a direct measure of clinical inconsistency.",
+        "zh-CN": "I² 受研究样本量与精确度影响，并不是临床不一致性的直接度量。"
+      },
+      "sentence": {
+        "en": "Heterogeneity was moderate (I² = 48%; tau² = 0.04), so a random-effects model was used.",
+        "zh-CN": "异质性为中等（I² = 48%；tau² = 0.04），因此采用随机效应模型。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/i-squared-heterogeneity/",
+        "en": "https://global.jikeyan.cn/en/glossary/i-squared-heterogeneity/"
+      }
+    },
+    {
+      "slug": "number-needed-to-treat",
+      "category": "effect",
+      "term": "Number needed to treat",
+      "abbreviations": [
+        "NNT"
+      ],
+      "names": {
+        "zh-CN": "需治疗人数",
+        "en": "Number needed to treat",
+        "ja": "治療必要数",
+        "es": "Número necesario a tratar",
+        "de": "Number Needed to Treat",
+        "ko": "치료 필요 인원",
+        "fr": "Nombre de sujets à traiter",
+        "pt": "Número necessário para tratar"
+      },
+      "formula": "NNT = 1 / ARR",
+      "definition": {
+        "en": "The number needed to treat is the average number of participants who must receive an intervention for one additional participant to benefit.",
+        "zh-CN": "需治疗人数是使一名额外参与者获益所需平均治疗的人数。"
+      },
+      "scenario": {
+        "en": "Used to translate absolute risk reduction into a clinically intuitive effort metric.",
+        "zh-CN": "用于将绝对风险降低转化为直观的临床工作量指标。"
+      },
+      "pitfall": {
+        "en": "NNT depends on baseline risk and time horizon; always report the comparator, outcome and duration.",
+        "zh-CN": "NNT 取决于基线风险与时间范围；必须报告对照、结局与观察时长。"
+      },
+      "sentence": {
+        "en": "The absolute risk reduction was 5%, corresponding to a number needed to treat of 20 over two years.",
+        "zh-CN": "绝对风险降低为 5%，对应两年内需治疗人数为 20。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/number-needed-to-treat/",
+        "en": "https://global.jikeyan.cn/en/glossary/number-needed-to-treat/"
+      }
+    },
+    {
+      "slug": "cox-proportional-hazards",
+      "category": "survival",
+      "term": "Cox proportional hazards model",
+      "abbreviations": [
+        "Cox model",
+        "Cox"
+      ],
+      "names": {
+        "zh-CN": "Cox 比例风险模型",
+        "en": "Cox proportional hazards model",
+        "ja": "Cox 比例ハザードモデル",
+        "es": "Modelo de riesgos proporcionales de Cox",
+        "de": "Cox-Proportional-Hazards-Modell",
+        "ko": "Cox 비례위험 모형",
+        "fr": "Modèle de risques proportionnels de Cox",
+        "pt": "Modelo de riscos proporcionais de Cox"
+      },
+      "formula": "h(t | X) = h₀(t) exp(βᵀX)",
+      "definition": {
+        "en": "The Cox proportional hazards model estimates the effect of covariates on the hazard of an event without specifying the baseline hazard function.",
+        "zh-CN": "Cox 比例风险模型在不指定基线风险函数的情况下估计协变量对事件风险的影响。"
+      },
+      "scenario": {
+        "en": "Used for multivariable time-to-event analyses in trials and cohort studies.",
+        "zh-CN": "用于试验与队列研究中的多变量时间到事件分析。"
+      },
+      "pitfall": {
+        "en": "The proportional hazards assumption must be checked; time-varying effects require an extended model.",
+        "zh-CN": "必须检查比例风险假设；效应随时间变化时需使用扩展模型。"
+      },
+      "sentence": {
+        "en": "Cox proportional hazards regression was used to estimate adjusted hazard ratios with 95% confidence intervals.",
+        "zh-CN": "采用 Cox 比例风险回归估计校正后的风险比及其 95% 置信区间。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/cox-proportional-hazards/",
+        "en": "https://global.jikeyan.cn/en/glossary/cox-proportional-hazards/"
+      }
+    },
+    {
+      "slug": "cronbachs-alpha",
+      "category": "psychometrics",
+      "term": "Cronbach's alpha",
+      "abbreviations": [
+        "Cronbach's alpha",
+        "Cronbach alpha"
+      ],
+      "names": {
+        "zh-CN": "Cronbach's α",
+        "en": "Cronbach's alpha",
+        "ja": "Cronbach の α",
+        "es": "Alfa de Cronbach",
+        "de": "Cronbachs Alpha",
+        "ko": "크론바흐 알파",
+        "fr": "Alpha de Cronbach",
+        "pt": "Alfa de Cronbach"
+      },
+      "formula": "α = (k / (k − 1)) (1 − Σσᵢ² / σ_total²)",
+      "definition": {
+        "en": "Cronbach's alpha estimates the internal consistency of a set of items intended to measure one underlying construct.",
+        "zh-CN": "Cronbach's α 估计一组旨在测量同一潜在构念的条目的内部一致性。"
+      },
+      "scenario": {
+        "en": "Used in questionnaire development and psychometric validation to summarise inter-item consistency.",
+        "zh-CN": "用于问卷开发与心理测量学验证，汇总条目间一致性。"
+      },
+      "pitfall": {
+        "en": "Alpha is not a measure of unidimensionality and can be inflated by redundant items; report item-level diagnostics.",
+        "zh-CN": "α 不是单维性的度量，冗余条目会使其虚高；应报告条目水平诊断。"
+      },
+      "sentence": {
+        "en": "The scale showed good internal consistency (Cronbach's alpha = 0.88).",
+        "zh-CN": "该量表的内部一致性良好（Cronbach's α = 0.88）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/cronbachs-alpha/",
+        "en": "https://global.jikeyan.cn/en/glossary/cronbachs-alpha/"
+      }
+    },
+    {
+      "slug": "intraclass-correlation",
+      "category": "psychometrics",
+      "term": "Intraclass correlation coefficient",
+      "abbreviations": [
+        "ICC"
+      ],
+      "names": {
+        "zh-CN": "组内相关系数",
+        "en": "Intraclass correlation coefficient",
+        "ja": "級内相関係数",
+        "es": "Coeficiente de correlación intraclase",
+        "de": "Intraklassenkorrelation",
+        "ko": "급내 상관계수",
+        "fr": "Coefficient de corrélation intraclasse",
+        "pt": "Coeficiente de correlação intraclasse"
+      },
+      "formula": "ICC = σ²_between / (σ²_between + σ²_within)",
+      "definition": {
+        "en": "The intraclass correlation coefficient quantifies agreement or reliability among repeated measurements or raters relative to between-subject variability.",
+        "zh-CN": "组内相关系数量化重复测量或评分者之间的一致性/信度相对于个体间变异的比例。"
+      },
+      "scenario": {
+        "en": "Used to assess test–retest reliability, inter-rater agreement and clustering in multilevel data.",
+        "zh-CN": "用于评价重测信度、评分者间一致性与多层数据中的聚集性。"
+      },
+      "pitfall": {
+        "en": "ICC depends on the chosen model and population variance; specify the ICC form and confidence interval.",
+        "zh-CN": "ICC 取决于所选模型与人群方差；应明确 ICC 类型与置信区间。"
+      },
+      "sentence": {
+        "en": "Inter-rater reliability was high (ICC = 0.91, 95% CI 0.86–0.94).",
+        "zh-CN": "评分者间信度较高（ICC = 0.91，95% CI 0.86–0.94）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/intraclass-correlation/",
+        "en": "https://global.jikeyan.cn/en/glossary/intraclass-correlation/"
+      }
+    },
+    {
+      "slug": "missing-at-random",
+      "category": "missing",
+      "term": "Missing at random",
+      "abbreviations": [
+        "MAR"
+      ],
+      "names": {
+        "zh-CN": "随机缺失",
+        "en": "Missing at random",
+        "ja": "ランダム欠測",
+        "es": "Faltante aleatorio",
+        "de": "Missing at random",
+        "ko": "무작위 결측",
+        "fr": "Données manquantes au hasard",
+        "pt": "Faltante aleatório"
+      },
+      "formula": "P(M | Y_obs, Y_mis) = P(M | Y_obs)",
+      "definition": {
+        "en": "Data are missing at random when the probability of missingness depends on observed data but not on the unobserved values themselves.",
+        "zh-CN": "当缺失概率取决于已观测数据而不取决于未观测值时，数据为随机缺失。"
+      },
+      "scenario": {
+        "en": "Used to justify likelihood-based or multiple-imputation analyses under a stated missing-data assumption.",
+        "zh-CN": "用于在明确缺失假设下支持基于似然或多重插补的分析。"
+      },
+      "pitfall": {
+        "en": "MAR is an assumption, not a test result; sensitivity analyses under MNAR are still needed.",
+        "zh-CN": "MAR 是假设而非检验结果；仍需在 MNAR 下进行敏感性分析。"
+      },
+      "sentence": {
+        "en": "Missing outcome data were assumed to be missing at random and handled by multiple imputation.",
+        "zh-CN": "假定缺失结局数据为随机缺失，并采用多重插补处理。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/missing-at-random/",
+        "en": "https://global.jikeyan.cn/en/glossary/missing-at-random/"
+      }
+    },
+    {
+      "slug": "multiple-imputation",
+      "category": "missing",
+      "term": "Multiple imputation",
+      "abbreviations": [
+        "MI"
+      ],
+      "names": {
+        "zh-CN": "多重插补",
+        "en": "Multiple imputation",
+        "ja": "多重代入",
+        "es": "Imputación múltiple",
+        "de": "Multiple Imputation",
+        "ko": "다중 대체",
+        "fr": "Imputation multiple",
+        "pt": "Imputação múltipla"
+      },
+      "formula": "θ̂ = (1/M) Σ θ̂_m; Var = within + (1 + 1/M) between",
+      "definition": {
+        "en": "Multiple imputation replaces each missing value with several plausible draws, analyses each completed dataset and pools the results using Rubin's rules.",
+        "zh-CN": "多重插补为每个缺失值生成多个合理取值，分别分析每个完整数据集，并按 Rubin 规则合并结果。"
+      },
+      "scenario": {
+        "en": "Used to handle missing covariates or outcomes while propagating imputation uncertainty.",
+        "zh-CN": "用于处理缺失协变量或结局，并传播插补不确定性。"
+      },
+      "pitfall": {
+        "en": "The imputation model must be compatible with the analysis model; report the number of imputations and auxiliary variables.",
+        "zh-CN": "插补模型需与分析模型兼容；应报告插补次数与辅助变量。"
+      },
+      "sentence": {
+        "en": "Twenty imputations were generated and combined using Rubin's rules.",
+        "zh-CN": "生成 20 个插补数据集并按 Rubin 规则合并。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/multiple-imputation/",
+        "en": "https://global.jikeyan.cn/en/glossary/multiple-imputation/"
+      }
+    },
+    {
+      "slug": "fine-gray-competing-risks",
+      "category": "survival",
+      "term": "Fine–Gray competing risks model",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Fine–Gray 竞争风险模型",
+        "en": "Fine–Gray competing risks model",
+        "ja": "Fine–Gray 競合リスクモデル",
+        "es": "Modelo de riesgos competitivos de Fine–Gray",
+        "de": "Fine–Gray-Kompetingrisiken-Modell",
+        "ko": "Fine–Gray 경쟁위험 모형",
+        "fr": "Modèle des risques concurrents de Fine–Gray",
+        "pt": "Modelo de riscos competitivos de Fine–Gray"
+      },
+      "formula": "CIF_k(t) = ∫₀ᵗ S(u−) dΛ_k(u)",
+      "definition": {
+        "en": "The Fine–Gray subdistribution hazard model estimates covariate effects on the cumulative incidence of a specific event in the presence of competing risks.",
+        "zh-CN": "Fine–Gray 子分布风险模型在存在竞争风险时估计协变量对特定事件累积发生率的影响。"
+      },
+      "scenario": {
+        "en": "Used when competing events preclude the event of interest and the target is absolute incidence.",
+        "zh-CN": "用于竞争事件会阻止目标事件发生、且关注绝对发生率的情形。"
+      },
+      "pitfall": {
+        "en": "Subdistribution hazard ratios are not cause-specific hazard ratios; choose the model that matches the clinical question.",
+        "zh-CN": "子分布风险比不是病因别风险比；应根据临床问题选择模型。"
+      },
+      "sentence": {
+        "en": "Competing risks were accounted for using the Fine–Gray subdistribution hazard model.",
+        "zh-CN": "采用 Fine–Gray 子分布风险模型处理竞争风险。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/fine-gray-competing-risks/",
+        "en": "https://global.jikeyan.cn/en/glossary/fine-gray-competing-risks/"
+      }
+    },
+    {
+      "slug": "restricted-cubic-spline",
+      "category": "regression",
+      "term": "Restricted cubic spline",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "限制性立方样条",
+        "en": "Restricted cubic spline",
+        "ja": "制限付き三次スプライン",
+        "es": "Spline cúbico restringido",
+        "de": "Restringierter kubischer Spline",
+        "ko": "제한된 삼차 스플라인",
+        "fr": "Spline cubique restreint",
+        "pt": "Spline cúbico restrito"
+      },
+      "formula": "f(x) = β₀ + β₁x + Σ β_k (x − κ_k)₊³",
+      "definition": {
+        "en": "A restricted cubic spline models a smooth nonlinear relationship while forcing linearity beyond the boundary knots.",
+        "zh-CN": "限制性立方样条在边界节点之外强制线性，从而建模平滑的非线性关系。"
+      },
+      "scenario": {
+        "en": "Used to explore dose–response or continuous predictor associations without assuming a straight line.",
+        "zh-CN": "用于探索剂量反应或连续预测变量关联，而不假设直线关系。"
+      },
+      "pitfall": {
+        "en": "Knot number and position are analytic choices; prespecify them and avoid overfitting small samples.",
+        "zh-CN": "节点数量与位置属于分析选择；应预设并避免在小样本中过拟合。"
+      },
+      "sentence": {
+        "en": "Restricted cubic splines with four knots were used to model the nonlinear association.",
+        "zh-CN": "采用四节点限制性立方样条建模非线性关联。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/restricted-cubic-spline/",
+        "en": "https://global.jikeyan.cn/en/glossary/restricted-cubic-spline/"
+      }
+    },
+    {
+      "slug": "blinding",
+      "category": "trial",
+      "term": "Blinding",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "盲法",
+        "en": "Blinding",
+        "ja": "盲検化",
+        "es": "Enmascaramiento",
+        "de": "Verblindung",
+        "ko": "맹검",
+        "fr": "Aveugle",
+        "pt": "Cegamento"
+      },
+      "formula": "allocation concealment + masking of participants, clinicians, assessors",
+      "definition": {
+        "en": "Blinding prevents participants, clinicians or outcome assessors from knowing treatment allocation, reducing performance and detection bias.",
+        "zh-CN": "盲法使参与者、临床医生或结局评估者不知道治疗分配，从而减少实施偏倚与检测偏倚。"
+      },
+      "scenario": {
+        "en": "Used in randomised trials whenever the intervention and outcome allow masking.",
+        "zh-CN": "在干预与结局允许设盲的随机试验中使用。"
+      },
+      "pitfall": {
+        "en": "Blinding is not the same as allocation concealment; report who was blinded and how masking was maintained.",
+        "zh-CN": "盲法不等同于分配隐藏；应报告谁被设盲以及如何维持盲态。"
+      },
+      "sentence": {
+        "en": "Participants, investigators and outcome assessors were blinded to treatment allocation.",
+        "zh-CN": "参与者、研究者与结局评估者对治疗分配均设盲。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/blinding/",
+        "en": "https://global.jikeyan.cn/en/glossary/blinding/"
+      }
+    },
+    {
+      "slug": "randomization",
+      "category": "trial",
+      "term": "Randomisation",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "随机化",
+        "en": "Randomisation",
+        "ja": "ランダム化",
+        "es": "Aleatorización",
+        "de": "Randomisierung",
+        "ko": "무작위화",
+        "fr": "Randomisation",
+        "pt": "Randomização"
+      },
+      "formula": "P(assignment) = 1/k per arm",
+      "definition": {
+        "en": "Randomisation assigns participants to interventions by chance, so that measured and unmeasured confounders are expected to balance across groups.",
+        "zh-CN": "随机化通过机会将参与者分配到干预组，使已测与未测混杂在组间预期均衡。"
+      },
+      "scenario": {
+        "en": "Used in clinical trials to support causal inference and valid hypothesis tests.",
+        "zh-CN": "用于临床试验，以支持因果推断与有效的假设检验。"
+      },
+      "pitfall": {
+        "en": "Report the sequence generation, allocation concealment and any deviations; randomisation does not guarantee baseline balance in small samples.",
+        "zh-CN": "应报告序列生成、分配隐藏及偏离情况；随机化在小样本中并不保证基线均衡。"
+      },
+      "sentence": {
+        "en": "Participants were randomly assigned in a 1:1 ratio using a computer-generated sequence.",
+        "zh-CN": "参与者按 1:1 比例通过计算机生成序列随机分配。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/randomization/",
+        "en": "https://global.jikeyan.cn/en/glossary/randomization/"
+      }
+    },
+    {
+      "slug": "crossover-trial",
+      "category": "trial",
+      "term": "Crossover trial",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "交叉试验",
+        "en": "Crossover trial",
+        "ja": "クロスオーバー試験",
+        "es": "Ensayo cruzado",
+        "de": "Crossover-Studie",
+        "ko": "교차 시험",
+        "fr": "Essai croisé",
+        "pt": "Ensaio cruzado"
+      },
+      "formula": "within-participant comparison across periods",
+      "definition": {
+        "en": "In a crossover trial each participant receives two or more treatments in sequence, with a washout period to separate treatment effects.",
+        "zh-CN": "交叉试验中每名参与者按顺序接受两种或以上治疗，并设置洗脱期以分隔治疗效应。"
+      },
+      "scenario": {
+        "en": "Used for chronic stable conditions when the effect is reversible and carryover can be limited.",
+        "zh-CN": "用于慢性稳定疾病，且效应可逆、残留效应可被限制的情形。"
+      },
+      "pitfall": {
+        "en": "Carryover and period effects must be considered; do not analyse crossover data as independent parallel groups.",
+        "zh-CN": "需考虑残留效应与时期效应；不要把交叉数据当作独立平行组分析。"
+      },
+      "sentence": {
+        "en": "A randomised two-period crossover design was used, with a two-week washout between periods.",
+        "zh-CN": "采用随机两阶段交叉设计，阶段间设两周洗脱期。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/crossover-trial/",
+        "en": "https://global.jikeyan.cn/en/glossary/crossover-trial/"
+      }
+    },
+    {
+      "slug": "case-control-study",
+      "category": "design",
+      "term": "Case-control study",
+      "abbreviations": [
+        "case-control"
+      ],
+      "names": {
+        "zh-CN": "病例对照研究",
+        "en": "Case-control study",
+        "ja": "症例対照研究",
+        "es": "Estudio de casos y controles",
+        "de": "Fall-Kontroll-Studie",
+        "ko": "환자-대조군 연구",
+        "fr": "Étude cas-témoins",
+        "pt": "Estudo de casos e controles"
+      },
+      "formula": "OR = (a/c) / (b/d) = ad / bc",
+      "definition": {
+        "en": "A case-control study samples participants by outcome status and compares prior exposure between cases and controls.",
+        "zh-CN": "病例对照研究按结局状态抽样，并比较病例与对照的既往暴露。"
+      },
+      "scenario": {
+        "en": "Used for rare outcomes or long latency, where cohort follow-up would be inefficient.",
+        "zh-CN": "用于罕见结局或长潜伏期情形，此时队列随访效率较低。"
+      },
+      "pitfall": {
+        "en": "Incidence cannot be estimated directly without sampling fractions; control selection and recall bias are critical.",
+        "zh-CN": "没有抽样比例时不能直接估计发病率；对照选择与回忆偏倚至关重要。"
+      },
+      "sentence": {
+        "en": "A matched case-control study was conducted to examine the association between exposure and the rare outcome.",
+        "zh-CN": "采用匹配病例对照研究探讨暴露与罕见结局之间的关联。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/case-control-study/",
+        "en": "https://global.jikeyan.cn/en/glossary/case-control-study/"
+      }
+    },
+    {
+      "slug": "cohort-study",
+      "category": "design",
+      "term": "Cohort study",
+      "abbreviations": [
+        "cohort"
+      ],
+      "names": {
+        "zh-CN": "队列研究",
+        "en": "Cohort study",
+        "ja": "コホート研究",
+        "es": "Estudio de cohorte",
+        "de": "Kohortenstudie",
+        "ko": "코호트 연구",
+        "fr": "Étude de cohorte",
+        "pt": "Estudo de coorte"
+      },
+      "formula": "RR = (a/(a+b)) / (c/(c+d))",
+      "definition": {
+        "en": "A cohort study follows groups defined by exposure status and compares the subsequent incidence of outcomes.",
+        "zh-CN": "队列研究随访按暴露状态定义的组，并比较随后结局的发生率。"
+      },
+      "scenario": {
+        "en": "Used to estimate incidence, relative risk and temporal associations in observational research.",
+        "zh-CN": "用于观察性研究中估计发病率、相对风险与时间先后关联。"
+      },
+      "pitfall": {
+        "en": "Confounding and loss to follow-up can bias results; report person-time and adjustment strategy.",
+        "zh-CN": "混杂与失访可导致偏倚；应报告人时与校正策略。"
+      },
+      "sentence": {
+        "en": "In this prospective cohort study, exposed participants had a higher incidence of the outcome.",
+        "zh-CN": "在这项前瞻性队列研究中，暴露组参与者的结局发生率更高。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/cohort-study/",
+        "en": "https://global.jikeyan.cn/en/glossary/cohort-study/"
+      }
+    },
+    {
+      "slug": "odds-ratio",
+      "category": "effect",
+      "term": "Odds ratio",
+      "abbreviations": [
+        "OR"
+      ],
+      "names": {
+        "zh-CN": "比值比",
+        "en": "Odds ratio",
+        "ja": "オッズ比",
+        "es": "Razón de momios",
+        "de": "Odds Ratio",
+        "ko": "교차비",
+        "fr": "Rapport de cotes",
+        "pt": "Razão de chances"
+      },
+      "formula": "OR = (a/b) / (c/d) = ad / bc",
+      "definition": {
+        "en": "The odds ratio compares the odds of an outcome in one group with the odds in another group.",
+        "zh-CN": "比值比比较一组中结局发生的比值与另一组中的比值。"
+      },
+      "scenario": {
+        "en": "Used in case-control studies and logistic regression to summarise associations for binary outcomes.",
+        "zh-CN": "用于病例对照研究与 logistic 回归，汇总二分类结局的关联。"
+      },
+      "pitfall": {
+        "en": "OR overstates RR when the outcome is common; do not interpret OR as a risk ratio without context.",
+        "zh-CN": "结局常见时 OR 会高估 RR；不要脱离情境把 OR 解释为风险比。"
+      },
+      "sentence": {
+        "en": "The odds ratio for the primary outcome was 1.45 (95% CI 1.12–1.88).",
+        "zh-CN": "主要结局的比值比为 1.45（95% CI 1.12–1.88）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/odds-ratio/",
+        "en": "https://global.jikeyan.cn/en/glossary/odds-ratio/"
+      }
+    },
+    {
+      "slug": "relative-risk",
+      "category": "effect",
+      "term": "Relative risk",
+      "abbreviations": [
+        "RR",
+        "risk ratio"
+      ],
+      "names": {
+        "zh-CN": "相对风险",
+        "en": "Relative risk",
+        "ja": "相対リスク",
+        "es": "Riesgo relativo",
+        "de": "Relatives Risiko",
+        "ko": "상대위험",
+        "fr": "Risque relatif",
+        "pt": "Risco relativo"
+      },
+      "formula": "RR = I₁ / I₀",
+      "definition": {
+        "en": "Relative risk is the ratio of the incidence of an outcome in the exposed or treated group to that in the unexposed or control group.",
+        "zh-CN": "相对风险是暴露组或治疗组结局发生率与未暴露组或对照组发生率之比。"
+      },
+      "scenario": {
+        "en": "Used in cohort studies and trials to quantify multiplicative risk differences.",
+        "zh-CN": "用于队列研究与试验，量化乘法尺度的风险差异。"
+      },
+      "pitfall": {
+        "en": "RR ignores baseline risk; the same RR can imply very different absolute effects.",
+        "zh-CN": "RR 忽略基线风险；相同的 RR 可能对应差异很大的绝对效应。"
+      },
+      "sentence": {
+        "en": "The relative risk of the outcome was 0.68 (95% CI 0.52–0.89) in the intervention arm.",
+        "zh-CN": "干预组结局的相对风险为 0.68（95% CI 0.52–0.89）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/relative-risk/",
+        "en": "https://global.jikeyan.cn/en/glossary/relative-risk/"
+      }
+    },
+    {
+      "slug": "sensitivity-specificity",
+      "category": "diagnostic",
+      "term": "Sensitivity and specificity",
+      "abbreviations": [
+        "sensitivity",
+        "specificity",
+        "Se",
+        "Sp"
+      ],
+      "names": {
+        "zh-CN": "灵敏度与特异度",
+        "en": "Sensitivity and specificity",
+        "ja": "感度と特異度",
+        "es": "Sensibilidad y especificidad",
+        "de": "Sensitivität und Spezifität",
+        "ko": "민감도와 특이도",
+        "fr": "Sensibilité et spécificité",
+        "pt": "Sensibilidade e especificidade"
+      },
+      "formula": "Se = TP/(TP+FN); Sp = TN/(TN+FP)",
+      "definition": {
+        "en": "Sensitivity is the proportion of true cases correctly identified, and specificity is the proportion of true non-cases correctly identified.",
+        "zh-CN": "灵敏度是真实病例中被正确识别的比例，特异度是真实非病例中被正确识别的比例。"
+      },
+      "scenario": {
+        "en": "Used to describe diagnostic test accuracy at a defined threshold.",
+        "zh-CN": "用于描述特定阈值下诊断试验的准确性。"
+      },
+      "pitfall": {
+        "en": "Both depend on the threshold and case mix; they do not directly give the probability of disease after a test.",
+        "zh-CN": "两者均取决于阈值与病例构成；不能直接给出检测后患病概率。"
+      },
+      "sentence": {
+        "en": "At the prespecified cut-off, sensitivity was 82% and specificity was 91%.",
+        "zh-CN": "在预设截断值下，灵敏度为 82%，特异度为 91%。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/sensitivity-specificity/",
+        "en": "https://global.jikeyan.cn/en/glossary/sensitivity-specificity/"
+      }
+    },
+    {
+      "slug": "ppv-npv",
+      "category": "diagnostic",
+      "term": "Positive and negative predictive values",
+      "abbreviations": [
+        "PPV",
+        "NPV"
+      ],
+      "names": {
+        "zh-CN": "阳性与阴性预测值",
+        "en": "Positive and negative predictive values",
+        "ja": "陽性・陰性予測値",
+        "es": "Valores predictivos positivo y negativo",
+        "de": "Positiver und negativer prädiktiver Wert",
+        "ko": "양성 및 음성 예측도",
+        "fr": "Valeurs prédictives positive et négative",
+        "pt": "Valores preditivos positivo e negativo"
+      },
+      "formula": "PPV = TP/(TP+FP); NPV = TN/(TN+FN)",
+      "definition": {
+        "en": "Positive and negative predictive values give the probability that a positive or negative test result is correct in the tested population.",
+        "zh-CN": "阳性与阴性预测值给出在被测人群中阳性或阴性结果正确的概率。"
+      },
+      "scenario": {
+        "en": "Used to interpret test results for clinical decision-making at a known prevalence.",
+        "zh-CN": "用于在已知患病率下解释检测结果并支持临床决策。"
+      },
+      "pitfall": {
+        "en": "PPV and NPV depend strongly on prevalence; values from one setting may not transfer to another.",
+        "zh-CN": "PPV 与 NPV 强烈依赖患病率；某一场景的数值未必适用于另一场景。"
+      },
+      "sentence": {
+        "en": "With a prevalence of 20%, the positive predictive value was 70% and the negative predictive value was 95%.",
+        "zh-CN": "在患病率 20% 时，阳性预测值为 70%，阴性预测值为 95%。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/ppv-npv/",
+        "en": "https://global.jikeyan.cn/en/glossary/ppv-npv/"
+      }
+    },
+    {
+      "slug": "kappa-statistic",
+      "category": "psychometrics",
+      "term": "Cohen's kappa",
+      "abbreviations": [
+        "Cohen's kappa",
+        "kappa"
+      ],
+      "names": {
+        "zh-CN": "Cohen's κ",
+        "en": "Cohen's kappa",
+        "ja": "Cohen の κ",
+        "es": "Kappa de Cohen",
+        "de": "Cohens Kappa",
+        "ko": "코헨 카파",
+        "fr": "Kappa de Cohen",
+        "pt": "Kappa de Cohen"
+      },
+      "formula": "κ = (P_o − P_e) / (1 − P_e)",
+      "definition": {
+        "en": "Cohen's kappa measures agreement between two raters beyond the agreement expected by chance.",
+        "zh-CN": "Cohen's κ 衡量两名评分者之间超出机会预期的一致性。"
+      },
+      "scenario": {
+        "en": "Used for inter-rater agreement on categorical ratings or diagnoses.",
+        "zh-CN": "用于分类评分或诊断的评分者间一致性。"
+      },
+      "pitfall": {
+        "en": "Kappa is affected by prevalence and marginal imbalance; report the weighting and confidence interval.",
+        "zh-CN": "κ 受患病率与边际分布不平衡影响；应报告加权方式与置信区间。"
+      },
+      "sentence": {
+        "en": "Inter-rater agreement was substantial (kappa = 0.71, 95% CI 0.62–0.80).",
+        "zh-CN": "评分者间一致性较高（κ = 0.71，95% CI 0.62–0.80）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/kappa-statistic/",
+        "en": "https://global.jikeyan.cn/en/glossary/kappa-statistic/"
+      }
+    },
+    {
+      "slug": "bland-altman",
+      "category": "psychometrics",
+      "term": "Bland–Altman plot",
+      "abbreviations": [
+        "Bland-Altman"
+      ],
+      "names": {
+        "zh-CN": "Bland–Altman 图",
+        "en": "Bland–Altman plot",
+        "ja": "Bland–Altman プロット",
+        "es": "Gráfico de Bland–Altman",
+        "de": "Bland–Altman-Diagramm",
+        "ko": "Bland–Altman 도표",
+        "fr": "Graphique de Bland–Altman",
+        "pt": "Gráfico de Bland–Altman"
+      },
+      "formula": "d = X₁ − X₂; LoA = d̄ ± 1.96 SD_d",
+      "definition": {
+        "en": "A Bland–Altman plot displays the difference between two measurement methods against their mean to assess bias and limits of agreement.",
+        "zh-CN": "Bland–Altman 图将两种测量方法的差值与均值作图，以评估偏倚与一致性界限。"
+      },
+      "scenario": {
+        "en": "Used to compare agreement between two measurement devices or repeated assessments.",
+        "zh-CN": "用于比较两种测量设备或重复评估之间的一致性。"
+      },
+      "pitfall": {
+        "en": "Correlation is not agreement; define clinically acceptable limits before interpreting the plot.",
+        "zh-CN": "相关不等于一致；解释图形前应预先定义临床可接受的一致性界限。"
+      },
+      "sentence": {
+        "en": "Bland–Altman analysis showed a mean bias of 0.4 units with limits of agreement from −2.1 to 2.9.",
+        "zh-CN": "Bland–Altman 分析显示平均偏倚为 0.4 个单位，一致性界限为 −2.1 至 2.9。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/bland-altman/",
+        "en": "https://global.jikeyan.cn/en/glossary/bland-altman/"
+      }
+    },
+    {
+      "slug": "anova",
+      "category": "hypothesis",
+      "term": "Analysis of variance",
+      "abbreviations": [
+        "ANOVA"
+      ],
+      "names": {
+        "zh-CN": "方差分析",
+        "en": "Analysis of variance",
+        "ja": "分散分析",
+        "es": "Análisis de varianza",
+        "de": "Varianzanalyse",
+        "ko": "분산분석",
+        "fr": "Analyse de variance",
+        "pt": "Análise de variância"
+      },
+      "formula": "F = MS_between / MS_within",
+      "definition": {
+        "en": "Analysis of variance tests whether the means of three or more groups differ by comparing between-group and within-group variability.",
+        "zh-CN": "方差分析通过比较组间与组内变异，检验三个或以上组的均值是否存在差异。"
+      },
+      "scenario": {
+        "en": "Used for continuous outcomes across multiple groups under independence and approximate normality.",
+        "zh-CN": "用于独立且近似正态的多组连续结局比较。"
+      },
+      "pitfall": {
+        "en": "A significant omnibus test does not identify which groups differ; use prespecified contrasts and check assumptions.",
+        "zh-CN": "总体检验显著并不能说明哪些组不同；应使用预设对比并检查假设。"
+      },
+      "sentence": {
+        "en": "One-way ANOVA was used to compare the mean score across the three treatment groups.",
+        "zh-CN": "采用单因素方差分析比较三组治疗的平均评分。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/anova/",
+        "en": "https://global.jikeyan.cn/en/glossary/anova/"
+      }
+    },
+    {
+      "slug": "kruskal-wallis",
+      "category": "hypothesis",
+      "term": "Kruskal–Wallis test",
+      "abbreviations": [
+        "Kruskal-Wallis"
+      ],
+      "names": {
+        "zh-CN": "Kruskal–Wallis 检验",
+        "en": "Kruskal–Wallis test",
+        "ja": "Kruskal–Wallis 検定",
+        "es": "Prueba de Kruskal–Wallis",
+        "de": "Kruskal–Wallis-Test",
+        "ko": "Kruskal–Wallis 검정",
+        "fr": "Test de Kruskal–Wallis",
+        "pt": "Teste de Kruskal–Wallis"
+      },
+      "formula": "H = (12 / (N(N+1))) Σ n_i R̄_i² − 3(N+1)",
+      "definition": {
+        "en": "The Kruskal–Wallis test compares the distribution of a continuous or ordinal outcome across three or more independent groups using ranks.",
+        "zh-CN": "Kruskal–Wallis 检验基于秩比较三个或以上独立组的连续或有序结局分布。"
+      },
+      "scenario": {
+        "en": "Used when normality or equal variance is doubtful for a multi-group comparison.",
+        "zh-CN": "用于多组比较中正态性或方差齐性存疑的情形。"
+      },
+      "pitfall": {
+        "en": "It tests distributional differences, not specifically medians; report effect sizes and post-hoc comparisons.",
+        "zh-CN": "它检验分布差异而非仅中位数；应报告效应量与事后比较。"
+      },
+      "sentence": {
+        "en": "The Kruskal–Wallis test showed a significant difference across groups (P = 0.01).",
+        "zh-CN": "Kruskal–Wallis 检验显示组间差异有统计学意义（P = 0.01）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/kruskal-wallis/",
+        "en": "https://global.jikeyan.cn/en/glossary/kruskal-wallis/"
+      }
+    },
+    {
+      "slug": "mann-whitney-u",
+      "category": "hypothesis",
+      "term": "Mann–Whitney U test",
+      "abbreviations": [
+        "Mann-Whitney"
+      ],
+      "names": {
+        "zh-CN": "Mann–Whitney U 检验",
+        "en": "Mann–Whitney U test",
+        "ja": "Mann–Whitney U 検定",
+        "es": "Prueba U de Mann–Whitney",
+        "de": "Mann–Whitney-U-Test",
+        "ko": "Mann–Whitney U 검정",
+        "fr": "Test U de Mann–Whitney",
+        "pt": "Teste U de Mann–Whitney"
+      },
+      "formula": "U = R₁ − n₁(n₁+1)/2",
+      "definition": {
+        "en": "The Mann–Whitney U test compares two independent groups using ranks and does not assume normal distributions.",
+        "zh-CN": "Mann–Whitney U 检验基于秩比较两个独立组，不假设正态分布。"
+      },
+      "scenario": {
+        "en": "Used for two-group comparisons of continuous or ordinal outcomes when parametric assumptions are doubtful.",
+        "zh-CN": "用于参数假设存疑时两组连续或有序结局的比较。"
+      },
+      "pitfall": {
+        "en": "It is not a test of medians unless distributions have the same shape; report the rank-biserial effect size.",
+        "zh-CN": "除非分布形状相同，否则它不是中位数检验；应报告秩双列效应量。"
+      },
+      "sentence": {
+        "en": "The Mann–Whitney U test was used because the outcome distribution was skewed.",
+        "zh-CN": "由于结局分布偏态，采用 Mann–Whitney U 检验。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/mann-whitney-u/",
+        "en": "https://global.jikeyan.cn/en/glossary/mann-whitney-u/"
+      }
+    },
+    {
+      "slug": "wilcoxon-signed-rank",
+      "category": "hypothesis",
+      "term": "Wilcoxon signed-rank test",
+      "abbreviations": [
+        "Wilcoxon"
+      ],
+      "names": {
+        "zh-CN": "Wilcoxon 符号秩检验",
+        "en": "Wilcoxon signed-rank test",
+        "ja": "Wilcoxon 符号順位検定",
+        "es": "Prueba de rangos con signo de Wilcoxon",
+        "de": "Wilcoxon-Vorzeichen-Rang-Test",
+        "ko": "Wilcoxon 부호순위 검정",
+        "fr": "Test des rangs signés de Wilcoxon",
+        "pt": "Teste de postos sinalizados de Wilcoxon"
+      },
+      "formula": "W = min(W⁺, W⁻) on paired differences",
+      "definition": {
+        "en": "The Wilcoxon signed-rank test compares paired observations using the ranks of their differences.",
+        "zh-CN": "Wilcoxon 符号秩检验利用配对差值的秩比较配对观测。"
+      },
+      "scenario": {
+        "en": "Used for paired or repeated continuous outcomes when normality is not plausible.",
+        "zh-CN": "用于正态性不可信的配对或重复连续结局。"
+      },
+      "pitfall": {
+        "en": "Zero differences and ties require careful handling; it tests symmetry of differences, not just the median.",
+        "zh-CN": "零差值与结需谨慎处理；它检验差值分布的对称性，而不仅是中位数。"
+      },
+      "sentence": {
+        "en": "Changes from baseline were compared using the Wilcoxon signed-rank test.",
+        "zh-CN": "采用 Wilcoxon 符号秩检验比较相对基线的变化。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/wilcoxon-signed-rank/",
+        "en": "https://global.jikeyan.cn/en/glossary/wilcoxon-signed-rank/"
+      }
+    },
+    {
+      "slug": "fishers-exact",
+      "category": "hypothesis",
+      "term": "Fisher's exact test",
+      "abbreviations": [
+        "Fisher's exact"
+      ],
+      "names": {
+        "zh-CN": "Fisher 精确检验",
+        "en": "Fisher's exact test",
+        "ja": "Fisher の正確検定",
+        "es": "Prueba exacta de Fisher",
+        "de": "Exakter Test nach Fisher",
+        "ko": "Fisher 정확검정",
+        "fr": "Test exact de Fisher",
+        "pt": "Teste exato de Fisher"
+      },
+      "formula": "P = Σ hypergeometric probabilities with P ≤ P_obs",
+      "definition": {
+        "en": "Fisher's exact test calculates an exact P value for association in a 2×2 table without relying on large-sample approximations.",
+        "zh-CN": "Fisher 精确检验直接计算 2×2 表关联的精确 P 值，不依赖大样本近似。"
+      },
+      "scenario": {
+        "en": "Used for small expected cell counts or sparse binary data.",
+        "zh-CN": "用于期望频数较小或二分类数据稀疏的情形。"
+      },
+      "pitfall": {
+        "en": "It is conservative and does not estimate effect size; report the OR and CI separately.",
+        "zh-CN": "该检验偏保守且不提供效应量；应另行报告 OR 与置信区间。"
+      },
+      "sentence": {
+        "en": "Fisher's exact test was used because several expected cell counts were below five.",
+        "zh-CN": "由于多个期望频数小于 5，采用 Fisher 精确检验。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/fishers-exact/",
+        "en": "https://global.jikeyan.cn/en/glossary/fishers-exact/"
+      }
+    },
+    {
+      "slug": "chi-square",
+      "category": "hypothesis",
+      "term": "Pearson chi-square test",
+      "abbreviations": [
+        "chi-square",
+        "chi-squared"
+      ],
+      "names": {
+        "zh-CN": "Pearson 卡方检验",
+        "en": "Pearson chi-square test",
+        "ja": "Pearson のカイ二乗検定",
+        "es": "Prueba de chi-cuadrado de Pearson",
+        "de": "Pearson-Chi-Quadrat-Test",
+        "ko": "Pearson 카이제곱 검정",
+        "fr": "Test du chi-deux de Pearson",
+        "pt": "Teste de qui-quadrado de Pearson"
+      },
+      "formula": "χ² = Σ (O − E)² / E",
+      "definition": {
+        "en": "The Pearson chi-square test assesses independence between two categorical variables by comparing observed and expected frequencies.",
+        "zh-CN": "Pearson 卡方检验通过比较观察频数与期望频数，评估两个分类变量之间的独立性。"
+      },
+      "scenario": {
+        "en": "Used for contingency tables with adequate expected counts.",
+        "zh-CN": "用于期望频数充足的列联表。"
+      },
+      "pitfall": {
+        "en": "Do not use it with very small expected counts; a significant result does not quantify association strength.",
+        "zh-CN": "期望频数很小时不宜使用；显著结果并不量化关联强度。"
+      },
+      "sentence": {
+        "en": "The chi-square test showed an association between group and response category (P = 0.02).",
+        "zh-CN": "卡方检验显示组别与反应类别之间存在关联（P = 0.02）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/chi-square/",
+        "en": "https://global.jikeyan.cn/en/glossary/chi-square/"
+      }
+    },
+    {
+      "slug": "logistic-regression",
+      "category": "regression",
+      "term": "Logistic regression",
+      "abbreviations": [
+        "logistic"
+      ],
+      "names": {
+        "zh-CN": "Logistic 回归",
+        "en": "Logistic regression",
+        "ja": "ロジスティック回帰",
+        "es": "Regresión logística",
+        "de": "Logistische Regression",
+        "ko": "로지스틱 회귀",
+        "fr": "Régression logistique",
+        "pt": "Regressão logística"
+      },
+      "formula": "logit(P(Y=1)) = β₀ + βᵀX",
+      "definition": {
+        "en": "Logistic regression models the log-odds of a binary outcome as a linear function of covariates.",
+        "zh-CN": "Logistic 回归将二分类结局的对数比值建模为协变量的线性函数。"
+      },
+      "scenario": {
+        "en": "Used for multivariable analysis of binary outcomes and adjusted odds ratios.",
+        "zh-CN": "用于二分类结局的多变量分析与校正比值比。"
+      },
+      "pitfall": {
+        "en": "Odds ratios are not risk ratios; check linearity, separation and calibration when used for prediction.",
+        "zh-CN": "比值比不是风险比；用于预测时应检查线性、分离与校准。"
+      },
+      "sentence": {
+        "en": "Multivariable logistic regression was used to estimate adjusted odds ratios.",
+        "zh-CN": "采用多变量 logistic 回归估计校正后的比值比。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/logistic-regression/",
+        "en": "https://global.jikeyan.cn/en/glossary/logistic-regression/"
+      }
+    },
+    {
+      "slug": "poisson-regression",
+      "category": "regression",
+      "term": "Poisson regression",
+      "abbreviations": [
+        "Poisson"
+      ],
+      "names": {
+        "zh-CN": "Poisson 回归",
+        "en": "Poisson regression",
+        "ja": "ポアソン回帰",
+        "es": "Regresión de Poisson",
+        "de": "Poisson-Regression",
+        "ko": "포아송 회귀",
+        "fr": "Régression de Poisson",
+        "pt": "Regressão de Poisson"
+      },
+      "formula": "log(E[Y]) = β₀ + βᵀX",
+      "definition": {
+        "en": "Poisson regression models count outcomes using a log link and assumes that the variance equals the mean.",
+        "zh-CN": "Poisson 回归使用对数链接建模计数结局，并假设方差等于均值。"
+      },
+      "scenario": {
+        "en": "Used for incidence rates, event counts and person-time analyses.",
+        "zh-CN": "用于发病率、事件计数与人时分析。"
+      },
+      "pitfall": {
+        "en": "Overdispersion is common; check it and consider a negative binomial or robust variance.",
+        "zh-CN": "过度离散常见；应检查并考虑负二项模型或稳健方差。"
+      },
+      "sentence": {
+        "en": "Poisson regression with person-time offset was used to estimate incidence rate ratios.",
+        "zh-CN": "采用带人时偏移项的 Poisson 回归估计发病率比。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/poisson-regression/",
+        "en": "https://global.jikeyan.cn/en/glossary/poisson-regression/"
+      }
+    },
+    {
+      "slug": "negative-binomial",
+      "category": "regression",
+      "term": "Negative binomial regression",
+      "abbreviations": [
+        "NB"
+      ],
+      "names": {
+        "zh-CN": "负二项回归",
+        "en": "Negative binomial regression",
+        "ja": "負の二項回帰",
+        "es": "Regresión binomial negativa",
+        "de": "Negativ-binomiale Regression",
+        "ko": "음이항 회귀",
+        "fr": "Régression binomiale négative",
+        "pt": "Regressão binomial negativa"
+      },
+      "formula": "Var(Y) = μ + αμ²",
+      "definition": {
+        "en": "Negative binomial regression extends Poisson regression to allow extra-Poisson variation in count data.",
+        "zh-CN": "负二项回归扩展 Poisson 回归，以允许计数数据中存在超出 Poisson 的变异。"
+      },
+      "scenario": {
+        "en": "Used for overdispersed counts or rates in clinical and epidemiological studies.",
+        "zh-CN": "用于临床与流行病学研究中过度离散的计数或率。"
+      },
+      "pitfall": {
+        "en": "The dispersion parameter must be estimated and reported; do not use it mechanically without checking fit.",
+        "zh-CN": "需估计并报告离散参数；不要不检查拟合就机械使用。"
+      },
+      "sentence": {
+        "en": "Because the count outcome was overdispersed, negative binomial regression was used.",
+        "zh-CN": "由于计数结局存在过度离散，采用负二项回归。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/negative-binomial/",
+        "en": "https://global.jikeyan.cn/en/glossary/negative-binomial/"
+      }
+    },
+    {
+      "slug": "mixed-effects-model",
+      "category": "regression",
+      "term": "Mixed-effects model",
+      "abbreviations": [
+        "mixed model",
+        "mixed-effects"
+      ],
+      "names": {
+        "zh-CN": "混合效应模型",
+        "en": "Mixed-effects model",
+        "ja": "混合効果モデル",
+        "es": "Modelo de efectos mixtos",
+        "de": "Gemischtes Effektmodell",
+        "ko": "혼합효과 모형",
+        "fr": "Modèle à effets mixtes",
+        "pt": "Modelo de efeitos mistos"
+      },
+      "formula": "Y_ij = βᵀX_ij + u_i + ε_ij",
+      "definition": {
+        "en": "A mixed-effects model combines fixed effects for population-level associations with random effects for clustering or repeated measures.",
+        "zh-CN": "混合效应模型将总体水平关联的固定效应与用于聚集或重复测量的随机效应结合。"
+      },
+      "scenario": {
+        "en": "Used for longitudinal, clustered or multicentre data with correlated observations.",
+        "zh-CN": "用于存在相关观测的纵向、聚集或多中心数据。"
+      },
+      "pitfall": {
+        "en": "Specify the random-effects structure and justify it; naive models ignoring clustering can underestimate standard errors.",
+        "zh-CN": "应明确并论证随机效应结构；忽略聚集的朴素模型可能低估标准误。"
+      },
+      "sentence": {
+        "en": "A linear mixed-effects model with a random intercept for centre was fitted.",
+        "zh-CN": "拟合了以中心为随机截距的线性混合效应模型。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/mixed-effects-model/",
+        "en": "https://global.jikeyan.cn/en/glossary/mixed-effects-model/"
+      }
+    },
+    {
+      "slug": "gee",
+      "category": "regression",
+      "term": "Generalised estimating equations",
+      "abbreviations": [
+        "GEE"
+      ],
+      "names": {
+        "zh-CN": "广义估计方程",
+        "en": "Generalised estimating equations",
+        "ja": "一般化推定方程式",
+        "es": "Ecuaciones de estimación generalizadas",
+        "de": "Verallgemeinerte Schätzgleichungen",
+        "ko": "일반화 추정 방정식",
+        "fr": "Équations d'estimation généralisées",
+        "pt": "Equações de estimação generalizadas"
+      },
+      "formula": "Σ D_iᵀ V_i⁻¹ (Y_i − μ_i) = 0",
+      "definition": {
+        "en": "Generalised estimating equations estimate population-averaged effects for correlated data using a working correlation structure.",
+        "zh-CN": "广义估计方程使用工作相关结构，为相关数据估计总体平均效应。"
+      },
+      "scenario": {
+        "en": "Used for cluster randomised trials and repeated binary or count outcomes.",
+        "zh-CN": "用于整群随机试验及重复二分类或计数结局。"
+      },
+      "pitfall": {
+        "en": "The working correlation affects efficiency, not consistency under a correct mean model; use robust standard errors.",
+        "zh-CN": "工作相关结构影响效率，在均值模型正确时不影响一致性；应使用稳健标准误。"
+      },
+      "sentence": {
+        "en": "GEE with an exchangeable working correlation and robust standard errors was used for the cluster trial.",
+        "zh-CN": "整群试验采用可交换工作相关结构与稳健标准误的 GEE。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/gee/",
+        "en": "https://global.jikeyan.cn/en/glossary/gee/"
+      }
+    },
+    {
+      "slug": "bonferroni-correction",
+      "category": "hypothesis",
+      "term": "Bonferroni correction",
+      "abbreviations": [
+        "Bonferroni"
+      ],
+      "names": {
+        "zh-CN": "Bonferroni 校正",
+        "en": "Bonferroni correction",
+        "ja": "Bonferroni 補正",
+        "es": "Corrección de Bonferroni",
+        "de": "Bonferroni-Korrektur",
+        "ko": "본페로니 교정",
+        "fr": "Correction de Bonferroni",
+        "pt": "Correção de Bonferroni"
+      },
+      "formula": "α_adjusted = α / m",
+      "definition": {
+        "en": "The Bonferroni correction controls the family-wise error rate by testing each of m hypotheses at alpha divided by m.",
+        "zh-CN": "Bonferroni 校正通过以 α 除以 m 作为每个假设的检验水准，控制族错误率。"
+      },
+      "scenario": {
+        "en": "Used for a small number of prespecified comparisons where strict family-wise control is required.",
+        "zh-CN": "用于少量预设比较且需要严格控制族错误率的情形。"
+      },
+      "pitfall": {
+        "en": "It is conservative and can reduce power; do not apply it to exploratory analyses without a clear family definition.",
+        "zh-CN": "该方法偏保守并可能降低检验效能；没有明确假设族时不要用于探索性分析。"
+      },
+      "sentence": {
+        "en": "Bonferroni correction was applied to the three prespecified secondary comparisons.",
+        "zh-CN": "对三项预设次要比较应用 Bonferroni 校正。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/bonferroni-correction/",
+        "en": "https://global.jikeyan.cn/en/glossary/bonferroni-correction/"
+      }
+    },
+    {
+      "slug": "benjamini-hochberg-fdr",
+      "category": "hypothesis",
+      "term": "Benjamini–Hochberg false discovery rate",
+      "abbreviations": [
+        "FDR",
+        "BH"
+      ],
+      "names": {
+        "zh-CN": "Benjamini–Hochberg 错误发现率",
+        "en": "Benjamini–Hochberg false discovery rate",
+        "ja": "Benjamini–Hochberg 偽発見率",
+        "es": "Tasa de falsos descubrimientos de Benjamini–Hochberg",
+        "de": "Benjamini–Hochberg-Falschentdeckungsrate",
+        "ko": "Benjamini–Hochberg 허위 발견률",
+        "fr": "Taux de fausses découvertes de Benjamini–Hochberg",
+        "pt": "Taxa de falsas descobertas de Benjamini–Hochberg"
+      },
+      "formula": "threshold_i = (i/m) × q",
+      "definition": {
+        "en": "The Benjamini–Hochberg procedure controls the false discovery rate when testing many hypotheses.",
+        "zh-CN": "Benjamini–Hochberg 程序在多重假设检验中控制错误发现率。"
+      },
+      "scenario": {
+        "en": "Used in high-dimensional or exploratory analyses where controlling FDR is more powerful than controlling FWER.",
+        "zh-CN": "用于高维或探索性分析，此时控制 FDR 比控制 FWER 更有检验效能。"
+      },
+      "pitfall": {
+        "en": "FDR is not the probability that any rejected hypothesis is false; state the q value and dependence assumptions.",
+        "zh-CN": "FDR 不是任一被拒绝假设为假的概率；应说明 q 值与依赖假设。"
+      },
+      "sentence": {
+        "en": "False discovery rate was controlled at 5% using the Benjamini–Hochberg procedure.",
+        "zh-CN": "采用 Benjamini–Hochberg 程序将错误发现率控制在 5%。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/benjamini-hochberg-fdr/",
+        "en": "https://global.jikeyan.cn/en/glossary/benjamini-hochberg-fdr/"
+      }
+    },
+    {
+      "slug": "power-analysis",
+      "category": "trial",
+      "term": "Power analysis",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "检验效能分析",
+        "en": "Power analysis",
+        "ja": "検出力分析",
+        "es": "Análisis de potencia",
+        "de": "Power-Analyse",
+        "ko": "검정력 분석",
+        "fr": "Analyse de puissance",
+        "pt": "Análise de poder"
+      },
+      "formula": "Power = 1 − β = P(reject H₀ | H₁ true)",
+      "definition": {
+        "en": "Power analysis estimates the sample size needed to detect a specified effect with a given alpha and probability of success.",
+        "zh-CN": "检验效能分析估计在给定 α 与成功概率下，检测特定效应所需的样本量。"
+      },
+      "scenario": {
+        "en": "Used at the design stage to justify sample size and at interpretation to discuss precision.",
+        "zh-CN": "用于设计阶段论证样本量，以及解释阶段讨论精确度。"
+      },
+      "pitfall": {
+        "en": "Observed power computed after a study is not informative; base calculations on clinically meaningful effects.",
+        "zh-CN": "研究完成后的观测效能没有信息价值；计算应基于临床有意义的效应。"
+      },
+      "sentence": {
+        "en": "The trial was powered at 80% to detect a 5-point difference at a two-sided alpha of 0.05.",
+        "zh-CN": "该试验在双侧 α = 0.05 下以 80% 效能检测 5 分差异。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/power-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/power-analysis/"
+      }
+    },
+    {
+      "slug": "type-i-error",
+      "category": "hypothesis",
+      "term": "Type I error",
+      "abbreviations": [
+        "alpha",
+        "type 1 error"
+      ],
+      "names": {
+        "zh-CN": "I 类错误",
+        "en": "Type I error",
+        "ja": "第 I 種の過誤",
+        "es": "Error de tipo I",
+        "de": "Fehler 1. Art",
+        "ko": "제1종 오류",
+        "fr": "Erreur de type I",
+        "pt": "Erro tipo I"
+      },
+      "formula": "α = P(reject H₀ | H₀ true)",
+      "definition": {
+        "en": "A type I error is a false-positive conclusion: rejecting a true null hypothesis.",
+        "zh-CN": "I 类错误是假阳性结论，即拒绝了真实成立的原假设。"
+      },
+      "scenario": {
+        "en": "Controlled by the significance threshold and by multiplicity adjustments.",
+        "zh-CN": "通过显著性阈值与多重性校正进行控制。"
+      },
+      "pitfall": {
+        "en": "Repeating tests or peeking at accumulating data inflates the type I error rate unless the design accounts for it.",
+        "zh-CN": "重复检验或在累积数据中反复查看会抬高 I 类错误率，除非设计已加以控制。"
+      },
+      "sentence": {
+        "en": "The two-sided type I error rate was controlled at 0.05.",
+        "zh-CN": "双侧 I 类错误率控制在 0.05。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/type-i-error/",
+        "en": "https://global.jikeyan.cn/en/glossary/type-i-error/"
+      }
+    },
+    {
+      "slug": "type-ii-error",
+      "category": "hypothesis",
+      "term": "Type II error",
+      "abbreviations": [
+        "beta",
+        "type 2 error"
+      ],
+      "names": {
+        "zh-CN": "II 类错误",
+        "en": "Type II error",
+        "ja": "第 II 種の過誤",
+        "es": "Error de tipo II",
+        "de": "Fehler 2. Art",
+        "ko": "제2종 오류",
+        "fr": "Erreur de type II",
+        "pt": "Erro tipo II"
+      },
+      "formula": "β = P(fail to reject H₀ | H₁ true)",
+      "definition": {
+        "en": "A type II error is a false-negative conclusion: failing to reject a null hypothesis that is false.",
+        "zh-CN": "II 类错误是假阴性结论，即未能拒绝实际为假的原假设。"
+      },
+      "scenario": {
+        "en": "Related to power; underpowered studies have a high type II error rate.",
+        "zh-CN": "与检验效能相关；效能不足的研究 II 类错误率较高。"
+      },
+      "pitfall": {
+        "en": "A non-significant result does not prove absence of effect; report confidence intervals and the smallest detectable effect.",
+        "zh-CN": "不显著的结果不能证明没有效应；应报告置信区间与可检测的最小效应。"
+      },
+      "sentence": {
+        "en": "The study was underpowered, so a clinically important effect could not be excluded.",
+        "zh-CN": "该研究效能不足，因此不能排除具有临床意义的效应。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/type-ii-error/",
+        "en": "https://global.jikeyan.cn/en/glossary/type-ii-error/"
+      }
+    },
+    {
+      "slug": "effect-size-cohens-d",
+      "category": "effect",
+      "term": "Cohen's d",
+      "abbreviations": [
+        "Cohen's d",
+        "Cohen d"
+      ],
+      "names": {
+        "zh-CN": "Cohen's d",
+        "en": "Cohen's d",
+        "ja": "Cohen の d",
+        "es": "d de Cohen",
+        "de": "Cohens d",
+        "ko": "코헨 d",
+        "fr": "d de Cohen",
+        "pt": "d de Cohen"
+      },
+      "formula": "d = (M₁ − M₂) / SD_pooled",
+      "definition": {
+        "en": "Cohen's d expresses a standardised mean difference in pooled standard deviation units.",
+        "zh-CN": "Cohen's d 以合并标准差为单位表达标准化均数差。"
+      },
+      "scenario": {
+        "en": "Used to compare continuous outcomes across studies or to plan sample size.",
+        "zh-CN": "用于跨研究比较连续结局或规划样本量。"
+      },
+      "pitfall": {
+        "en": "The denominator and small-sample correction matter; Hedges' g is often preferred in small samples.",
+        "zh-CN": "分母与小样本校正很重要；小样本中通常更推荐 Hedges' g。"
+      },
+      "sentence": {
+        "en": "The intervention produced a moderate effect (Cohen's d = 0.52, 95% CI 0.21–0.83).",
+        "zh-CN": "干预产生中等效应（Cohen's d = 0.52，95% CI 0.21–0.83）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/effect-size-cohens-d/",
+        "en": "https://global.jikeyan.cn/en/glossary/effect-size-cohens-d/"
+      }
+    },
+    {
+      "slug": "smd-hedges-g",
+      "category": "effect",
+      "term": "Hedges' g",
+      "abbreviations": [
+        "SMD",
+        "Hedges' g",
+        "Hedges g"
+      ],
+      "names": {
+        "zh-CN": "Hedges' g",
+        "en": "Hedges' g",
+        "ja": "Hedges の g",
+        "es": "g de Hedges",
+        "de": "Hedges' g",
+        "ko": "헤지스 g",
+        "fr": "g de Hedges",
+        "pt": "g de Hedges"
+      },
+      "formula": "g = d × (1 − 3/(4(n₁+n₂)−9))",
+      "definition": {
+        "en": "Hedges' g is a bias-corrected standardised mean difference for small samples.",
+        "zh-CN": "Hedges' g 是面向小样本的偏倚校正标准化均数差。"
+      },
+      "scenario": {
+        "en": "Used in meta-analyses and small trials to reduce upward bias in standardised effects.",
+        "zh-CN": "用于 Meta 分析与小样本试验，减少标准化效应的上偏。"
+      },
+      "pitfall": {
+        "en": "Report which SMD variant and correction were used; do not mix d and g in one pooled analysis.",
+        "zh-CN": "应报告所用 SMD 变体与校正；不要在同一次合并分析中混用 d 与 g。"
+      },
+      "sentence": {
+        "en": "Hedges' g was used to correct for small-sample bias in the standardised mean difference.",
+        "zh-CN": "采用 Hedges' g 校正标准化均数差的小样本偏倚。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/smd-hedges-g/",
+        "en": "https://global.jikeyan.cn/en/glossary/smd-hedges-g/"
+      }
+    },
+    {
+      "slug": "meta-regression",
+      "category": "meta",
+      "term": "Meta-regression",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Meta 回归",
+        "en": "Meta-regression",
+        "ja": "メタ回帰",
+        "es": "Metarregresión",
+        "de": "Meta-Regression",
+        "ko": "메타 회귀",
+        "fr": "Méta-régression",
+        "pt": "Metarregressão"
+      },
+      "formula": "θ_i = β₀ + βᵀX_i + u_i + ε_i",
+      "definition": {
+        "en": "Meta-regression relates study-level effect estimates to study characteristics to explore sources of heterogeneity.",
+        "zh-CN": "Meta 回归将研究水平效应估计与研究特征关联，以探索异质性来源。"
+      },
+      "scenario": {
+        "en": "Used in systematic reviews with enough studies and prespecified moderators.",
+        "zh-CN": "用于研究数量足够且调节变量已预设的系统综述。"
+      },
+      "pitfall": {
+        "en": "It is observational and prone to ecological bias; require at least about ten studies per moderator.",
+        "zh-CN": "它属于观察性分析且易受生态学偏倚影响；每个调节变量通常至少需要约十项研究。"
+      },
+      "sentence": {
+        "en": "Meta-regression examined whether study-level baseline risk explained heterogeneity.",
+        "zh-CN": "Meta 回归检验研究水平基线风险是否解释了异质性。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/meta-regression/",
+        "en": "https://global.jikeyan.cn/en/glossary/meta-regression/"
+      }
+    },
+    {
+      "slug": "network-meta-analysis",
+      "category": "meta",
+      "term": "Network meta-analysis",
+      "abbreviations": [
+        "NMA"
+      ],
+      "names": {
+        "zh-CN": "网状 Meta 分析",
+        "en": "Network meta-analysis",
+        "ja": "ネットワークメタ分析",
+        "es": "Metanálisis en red",
+        "de": "Netzwerk-Metaanalyse",
+        "ko": "네트워크 메타분석",
+        "fr": "Méta-analyse en réseau",
+        "pt": "Metanálise em rede"
+      },
+      "formula": "indirect AB = direct AC − direct BC",
+      "definition": {
+        "en": "Network meta-analysis combines direct and indirect comparisons to estimate relative effects across multiple interventions.",
+        "zh-CN": "网状 Meta 分析合并直接与间接比较，估计多种干预之间的相对效应。"
+      },
+      "scenario": {
+        "en": "Used when several treatments are connected through a common comparator network.",
+        "zh-CN": "用于多种治疗通过共同对照网络相连的情形。"
+      },
+      "pitfall": {
+        "en": "Transitivity and consistency are core assumptions; do not rank treatments without addressing uncertainty.",
+        "zh-CN": "传递性与一致性是核心假设；未处理不确定性时不要直接给出治疗排序。"
+      },
+      "sentence": {
+        "en": "A network meta-analysis was performed, and consistency was assessed with node-splitting.",
+        "zh-CN": "进行了网状 Meta 分析，并用节点拆分法评估一致性。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/network-meta-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/network-meta-analysis/"
+      }
+    },
+    {
+      "slug": "prisma-2020",
+      "category": "reporting",
+      "term": "PRISMA 2020",
+      "abbreviations": [
+        "PRISMA"
+      ],
+      "names": {
+        "zh-CN": "PRISMA 2020",
+        "en": "PRISMA 2020",
+        "ja": "PRISMA 2020",
+        "es": "PRISMA 2020",
+        "de": "PRISMA 2020",
+        "ko": "PRISMA 2020",
+        "fr": "PRISMA 2020",
+        "pt": "PRISMA 2020"
+      },
+      "formula": "identification → screening → eligibility → included",
+      "definition": {
+        "en": "PRISMA 2020 is the reporting guideline for systematic reviews, covering the flow of records and the transparent reporting of methods.",
+        "zh-CN": "PRISMA 2020 是系统综述报告规范，涵盖文献流转与方法的透明报告。"
+      },
+      "scenario": {
+        "en": "Used when reporting systematic reviews and meta-analyses, including the flow diagram.",
+        "zh-CN": "用于报告系统综述与 Meta 分析，包括流程图。"
+      },
+      "pitfall": {
+        "en": "The checklist supports reporting, not study quality; complete every item and attach the flow diagram.",
+        "zh-CN": "该清单支持报告而非研究质量评价；应完成全部条目并附流程图。"
+      },
+      "sentence": {
+        "en": "The systematic review was reported according to the PRISMA 2020 statement.",
+        "zh-CN": "该系统综述按照 PRISMA 2020 声明报告。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/prisma-2020/",
+        "en": "https://global.jikeyan.cn/en/glossary/prisma-2020/"
+      }
+    },
+    {
+      "slug": "consort-2010",
+      "category": "reporting",
+      "term": "CONSORT 2010",
+      "abbreviations": [
+        "CONSORT",
+        "RCT",
+        "随机对照",
+        "随机对照试验"
+      ],
+      "names": {
+        "zh-CN": "CONSORT 2010",
+        "en": "CONSORT 2010",
+        "ja": "CONSORT 2010",
+        "es": "CONSORT 2010",
+        "de": "CONSORT 2010",
+        "ko": "CONSORT 2010",
+        "fr": "CONSORT 2010",
+        "pt": "CONSORT 2010"
+      },
+      "formula": "participant flow + allocation + outcomes + harms",
+      "definition": {
+        "en": "CONSORT 2010 is the reporting guideline for parallel-group randomised trials.",
+        "zh-CN": "CONSORT 2010 是平行组随机试验的报告规范。"
+      },
+      "scenario": {
+        "en": "Used when reporting randomised controlled trials, including the participant flow diagram.",
+        "zh-CN": "用于报告随机对照试验，包括参与者流程图。"
+      },
+      "pitfall": {
+        "en": "It is not a quality score; report all items, including blinding, attrition and harms.",
+        "zh-CN": "它不是质量评分；应报告全部条目，包括盲法、失访与不良事件。"
+      },
+      "sentence": {
+        "en": "The trial was reported in accordance with the CONSORT 2010 statement.",
+        "zh-CN": "该试验按照 CONSORT 2010 声明报告。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/consort-2010/",
+        "en": "https://global.jikeyan.cn/en/glossary/consort-2010/"
+      }
+    },
+    {
+      "slug": "strobe",
+      "category": "reporting",
+      "term": "STROBE",
+      "abbreviations": [
+        "STROBE"
+      ],
+      "names": {
+        "zh-CN": "STROBE",
+        "en": "STROBE",
+        "ja": "STROBE",
+        "es": "STROBE",
+        "de": "STROBE",
+        "ko": "STROBE",
+        "fr": "STROBE",
+        "pt": "STROBE"
+      },
+      "formula": "cohort / case-control / cross-sectional reporting",
+      "definition": {
+        "en": "STROBE provides reporting guidance for observational studies in epidemiology.",
+        "zh-CN": "STROBE 为流行病学观察性研究提供报告指导。"
+      },
+      "scenario": {
+        "en": "Used for cohort, case-control and cross-sectional studies.",
+        "zh-CN": "用于队列、病例对照与横断面研究。"
+      },
+      "pitfall": {
+        "en": "STROBE does not prescribe causal methods; clearly distinguish design, confounding control and limitations.",
+        "zh-CN": "STROBE 不规定因果方法；应清楚区分设计、混杂控制与局限。"
+      },
+      "sentence": {
+        "en": "The observational study was reported following the STROBE checklist.",
+        "zh-CN": "该观察性研究按照 STROBE 清单报告。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/strobe/",
+        "en": "https://global.jikeyan.cn/en/glossary/strobe/"
+      }
+    },
+    {
+      "slug": "tripod",
+      "category": "reporting",
+      "term": "TRIPOD",
+      "abbreviations": [
+        "TRIPOD"
+      ],
+      "names": {
+        "zh-CN": "TRIPOD",
+        "en": "TRIPOD",
+        "ja": "TRIPOD",
+        "es": "TRIPOD",
+        "de": "TRIPOD",
+        "ko": "TRIPOD",
+        "fr": "TRIPOD",
+        "pt": "TRIPOD"
+      },
+      "formula": "prediction model development + validation reporting",
+      "definition": {
+        "en": "TRIPOD is the reporting guideline for studies that develop or validate multivariable prediction models.",
+        "zh-CN": "TRIPOD 是开发或验证多变量预测模型研究的报告规范。"
+      },
+      "scenario": {
+        "en": "Used for clinical prediction models, risk scores and prognostic tools.",
+        "zh-CN": "用于临床预测模型、风险评分与预后工具。"
+      },
+      "pitfall": {
+        "en": "Report calibration and discrimination, not only AUC; describe the target population and missing-data handling.",
+        "zh-CN": "应报告校准度与区分度，而不仅是 AUC；描述目标人群与缺失数据处理。"
+      },
+      "sentence": {
+        "en": "Model development and validation were reported according to TRIPOD.",
+        "zh-CN": "模型开发与验证按照 TRIPOD 报告。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/tripod/",
+        "en": "https://global.jikeyan.cn/en/glossary/tripod/"
+      }
+    },
+    {
+      "slug": "stard",
+      "category": "reporting",
+      "term": "STARD",
+      "abbreviations": [
+        "STARD"
+      ],
+      "names": {
+        "zh-CN": "STARD",
+        "en": "STARD",
+        "ja": "STARD",
+        "es": "STARD",
+        "de": "STARD",
+        "ko": "STARD",
+        "fr": "STARD",
+        "pt": "STARD"
+      },
+      "formula": "diagnostic accuracy reporting",
+      "definition": {
+        "en": "STARD is the reporting guideline for diagnostic accuracy studies.",
+        "zh-CN": "STARD 是诊断准确性研究的报告规范。"
+      },
+      "scenario": {
+        "en": "Used when reporting studies of diagnostic tests, imaging or biomarkers against a reference standard.",
+        "zh-CN": "用于报告以参考标准评价诊断试验、影像或生物标志物的研究。"
+      },
+      "pitfall": {
+        "en": "Report the reference standard, blinding, participant flow and indeterminate results.",
+        "zh-CN": "应报告参考标准、盲法、参与者流程与不确定结果。"
+      },
+      "sentence": {
+        "en": "The diagnostic accuracy study was reported using the STARD checklist.",
+        "zh-CN": "该诊断准确性研究采用 STARD 清单报告。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/stard/",
+        "en": "https://global.jikeyan.cn/en/glossary/stard/"
+      }
+    },
+    {
+      "slug": "care-guidelines",
+      "category": "reporting",
+      "term": "CARE guidelines",
+      "abbreviations": [
+        "CARE"
+      ],
+      "names": {
+        "zh-CN": "CARE 指南",
+        "en": "CARE guidelines",
+        "ja": "CARE ガイドライン",
+        "es": "Directrices CARE",
+        "de": "CARE-Leitlinie",
+        "ko": "CARE 지침",
+        "fr": "Recommandations CARE",
+        "pt": "Diretrizes CARE"
+      },
+      "formula": "case report reporting",
+      "definition": {
+        "en": "CARE is the reporting guideline for case reports.",
+        "zh-CN": "CARE 是病例报告的报告规范。"
+      },
+      "scenario": {
+        "en": "Used for single-participant or small case series descriptions with explicit consent and de-identification.",
+        "zh-CN": "用于单例或小样本病例系列描述，并需明确知情同意与去标识化。"
+      },
+      "pitfall": {
+        "en": "Case reports cannot establish causality; avoid identifiable details and overgeneralisation.",
+        "zh-CN": "病例报告不能确立因果关系；应避免可识别信息与过度外推。"
+      },
+      "sentence": {
+        "en": "The case report was prepared according to the CARE guideline.",
+        "zh-CN": "该病例报告按照 CARE 指南准备。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/care-guidelines/",
+        "en": "https://global.jikeyan.cn/en/glossary/care-guidelines/"
+      }
+    },
+    {
+      "slug": "grade-certainty",
+      "category": "reporting",
+      "term": "GRADE certainty of evidence",
+      "abbreviations": [
+        "GRADE"
+      ],
+      "names": {
+        "zh-CN": "GRADE 证据确定性",
+        "en": "GRADE certainty of evidence",
+        "ja": "GRADE エビデンスの確実性",
+        "es": "Certeza de la evidencia GRADE",
+        "de": "GRADE-Evidenzsicherheit",
+        "ko": "GRADE 근거 확실성",
+        "fr": "Certitude des preuves GRADE",
+        "pt": "Certeza da evidência GRADE"
+      },
+      "formula": "certainty: high / moderate / low / very low",
+      "definition": {
+        "en": "GRADE assesses the certainty of evidence across studies, considering risk of bias, inconsistency, indirectness, imprecision and publication bias.",
+        "zh-CN": "GRADE 评估跨研究证据的确定性，考虑偏倚风险、不一致性、间接性、不精确性与发表偏倚。"
+      },
+      "scenario": {
+        "en": "Used in systematic reviews and guideline development to rate bodies of evidence.",
+        "zh-CN": "用于系统综述与指南制定，对证据体进行分级。"
+      },
+      "pitfall": {
+        "en": "Certainty is not the same as study quality or effect size; provide explicit reasons for downgrading or upgrading.",
+        "zh-CN": "确定性不等同于研究质量或效应大小；应明确说明降级或升级理由。"
+      },
+      "sentence": {
+        "en": "The certainty of evidence was rated as moderate due to imprecision.",
+        "zh-CN": "由于不精确性，证据确定性被评为中等。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/grade-certainty/",
+        "en": "https://global.jikeyan.cn/en/glossary/grade-certainty/"
+      }
+    },
+    {
+      "slug": "rob-2",
+      "category": "reporting",
+      "term": "RoB 2",
+      "abbreviations": [
+        "RoB 2",
+        "RoB2"
+      ],
+      "names": {
+        "zh-CN": "RoB 2",
+        "en": "RoB 2",
+        "ja": "RoB 2",
+        "es": "RoB 2",
+        "de": "RoB 2",
+        "ko": "RoB 2",
+        "fr": "RoB 2",
+        "pt": "RoB 2"
+      },
+      "formula": "randomisation, deviations, missing data, measurement, selection",
+      "definition": {
+        "en": "RoB 2 is a tool for assessing risk of bias in randomised trials across five domains.",
+        "zh-CN": "RoB 2 是用于评估随机试验偏倚风险的工具，涵盖五个领域。"
+      },
+      "scenario": {
+        "en": "Used in systematic reviews of randomised trials to judge internal validity.",
+        "zh-CN": "用于随机试验系统综述，判断内部真实性。"
+      },
+      "pitfall": {
+        "en": "Assess outcomes and time points separately; do not reduce the judgement to a single overall score without justification.",
+        "zh-CN": "应按结局与时间点分别评估；无充分理由不要简化为单一总分。"
+      },
+      "sentence": {
+        "en": "Risk of bias was assessed with the RoB 2 tool for each prespecified outcome.",
+        "zh-CN": "对每个预设结局使用 RoB 2 工具评估偏倚风险。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/rob-2/",
+        "en": "https://global.jikeyan.cn/en/glossary/rob-2/"
+      }
+    },
+    {
+      "slug": "nos-scale",
+      "category": "reporting",
+      "term": "Newcastle–Ottawa Scale",
+      "abbreviations": [
+        "NOS"
+      ],
+      "names": {
+        "zh-CN": "Newcastle–Ottawa 量表",
+        "en": "Newcastle–Ottawa Scale",
+        "ja": "Newcastle–Ottawa スケール",
+        "es": "Escala Newcastle–Ottawa",
+        "de": "Newcastle–Ottawa-Skala",
+        "ko": "Newcastle–Ottawa 척도",
+        "fr": "Échelle de Newcastle–Ottawa",
+        "pt": "Escala de Newcastle–Ottawa"
+      },
+      "formula": "selection + comparability + outcome (max 9 stars)",
+      "definition": {
+        "en": "The Newcastle–Ottawa Scale assesses the quality of non-randomised studies by selection, comparability and outcome domains.",
+        "zh-CN": "Newcastle–Ottawa 量表从选择、可比性与结局领域评估非随机研究的质量。"
+      },
+      "scenario": {
+        "en": "Used in systematic reviews of cohort and case-control studies.",
+        "zh-CN": "用于队列与病例对照研究的系统综述。"
+      },
+      "pitfall": {
+        "en": "Star counts can obscure domain-specific problems; report item-level judgements and do not treat the score as interval-scaled.",
+        "zh-CN": "星级总分可能掩盖具体领域问题；应报告条目水平判断，不要把总分当作等距变量。"
+      },
+      "sentence": {
+        "en": "Study quality was assessed using the Newcastle–Ottawa Scale.",
+        "zh-CN": "采用 Newcastle–Ottawa 量表评估研究质量。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/nos-scale/",
+        "en": "https://global.jikeyan.cn/en/glossary/nos-scale/"
+      }
+    },
+    {
+      "slug": "quadas-2",
+      "category": "diagnostic",
+      "term": "QUADAS-2",
+      "abbreviations": [
+        "QUADAS-2",
+        "QUADAS2"
+      ],
+      "names": {
+        "zh-CN": "QUADAS-2",
+        "en": "QUADAS-2",
+        "ja": "QUADAS-2",
+        "es": "QUADAS-2",
+        "de": "QUADAS-2",
+        "ko": "QUADAS-2",
+        "fr": "QUADAS-2",
+        "pt": "QUADAS-2"
+      },
+      "formula": "patient selection, index test, reference standard, flow/timing",
+      "definition": {
+        "en": "QUADAS-2 assesses risk of bias and applicability in diagnostic accuracy studies across four domains.",
+        "zh-CN": "QUADAS-2 从四个领域评估诊断准确性研究的偏倚风险与适用性。"
+      },
+      "scenario": {
+        "en": "Used in systematic reviews of diagnostic test accuracy.",
+        "zh-CN": "用于诊断试验准确性系统综述。"
+      },
+      "pitfall": {
+        "en": "Rate applicability separately from bias; signalling questions should support, not replace, the judgement.",
+        "zh-CN": "适用性应与偏倚风险分开评价；信号问题应支持而非替代判断。"
+      },
+      "sentence": {
+        "en": "Risk of bias and applicability were assessed with QUADAS-2.",
+        "zh-CN": "采用 QUADAS-2 评估偏倚风险与适用性。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/quadas-2/",
+        "en": "https://global.jikeyan.cn/en/glossary/quadas-2/"
+      }
+    },
+    {
+      "slug": "c-index",
+      "category": "prediction",
+      "term": "Concordance index",
+      "abbreviations": [
+        "C-index",
+        "concordance"
+      ],
+      "names": {
+        "zh-CN": "一致性指数",
+        "en": "Concordance index",
+        "ja": "一致性指数",
+        "es": "Índice de concordancia",
+        "de": "Konkordanzindex",
+        "ko": "일치도 지수",
+        "fr": "Indice de concordance",
+        "pt": "Índice de concordância"
+      },
+      "formula": "C = P(risk_i > risk_j | T_i < T_j)",
+      "definition": {
+        "en": "The concordance index is the probability that a model assigns a higher risk to the participant who experiences the event first.",
+        "zh-CN": "一致性指数是模型给较早发生事件者分配更高风险的概率。"
+      },
+      "scenario": {
+        "en": "Used to evaluate discrimination of survival or time-to-event prediction models.",
+        "zh-CN": "用于评价生存或时间到事件预测模型的区分度。"
+      },
+      "pitfall": {
+        "en": "The c-index does not assess calibration and is sensitive to censoring; report it with calibration and decision curves.",
+        "zh-CN": "c 指数不评估校准度且受删失影响；应与校准图及决策曲线一起报告。"
+      },
+      "sentence": {
+        "en": "The model achieved a c-index of 0.74 in the validation cohort.",
+        "zh-CN": "该模型在验证队列中的 c 指数为 0.74。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/c-index/",
+        "en": "https://global.jikeyan.cn/en/glossary/c-index/"
+      }
+    },
+    {
+      "slug": "calibration-plot",
+      "category": "prediction",
+      "term": "Calibration plot",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "校准图",
+        "en": "Calibration plot",
+        "ja": "キャリブレーション曲線",
+        "es": "Gráfico de calibración",
+        "de": "Kalibrierungsdiagramm",
+        "ko": "보정 도표",
+        "fr": "Graphique de calibration",
+        "pt": "Gráfico de calibração"
+      },
+      "formula": "observed vs predicted risk by decile",
+      "definition": {
+        "en": "A calibration plot compares predicted probabilities with observed outcome frequencies across risk groups.",
+        "zh-CN": "校准图比较不同风险组的预测概率与观察到的结局频率。"
+      },
+      "scenario": {
+        "en": "Used to evaluate whether a prediction model's probabilities are accurate, not just discriminative.",
+        "zh-CN": "用于评价预测模型的概率是否准确，而不仅是区分能力。"
+      },
+      "pitfall": {
+        "en": "Use loess or grouped estimates with confidence intervals; a high AUC does not imply good calibration.",
+        "zh-CN": "应使用 loess 或分组估计并附置信区间；高 AUC 不代表校准良好。"
+      },
+      "sentence": {
+        "en": "Calibration was assessed graphically and with the calibration slope and intercept.",
+        "zh-CN": "通过图形以及校准斜率与截距评估校准度。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/calibration-plot/",
+        "en": "https://global.jikeyan.cn/en/glossary/calibration-plot/"
+      }
+    },
+    {
+      "slug": "decision-curve-analysis",
+      "category": "prediction",
+      "term": "Decision curve analysis",
+      "abbreviations": [
+        "DCA"
+      ],
+      "names": {
+        "zh-CN": "决策曲线分析",
+        "en": "Decision curve analysis",
+        "ja": "決定曲線分析",
+        "es": "Análisis de curvas de decisión",
+        "de": "Entscheidungskurvenanalyse",
+        "ko": "의사결정 곡선 분석",
+        "fr": "Analyse des courbes de décision",
+        "pt": "Análise de curva de decisão"
+      },
+      "formula": "net benefit = TPR × p_t − FPR × (1 − p_t) × w",
+      "definition": {
+        "en": "Decision curve analysis compares the net benefit of using a prediction model across a range of threshold probabilities.",
+        "zh-CN": "决策曲线分析比较在一系列阈值概率下使用预测模型的净获益。"
+      },
+      "scenario": {
+        "en": "Used to assess clinical utility of prediction models and diagnostic strategies.",
+        "zh-CN": "用于评估预测模型与诊断策略的临床效用。"
+      },
+      "pitfall": {
+        "en": "Net benefit depends on the specified harm-to-benefit ratio; state the threshold range and comparators.",
+        "zh-CN": "净获益取决于设定的害益比；应说明阈值范围与对照策略。"
+      },
+      "sentence": {
+        "en": "Decision curve analysis showed a positive net benefit across clinically relevant thresholds.",
+        "zh-CN": "决策曲线分析显示在临床相关阈值范围内净获益为正。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/decision-curve-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/decision-curve-analysis/"
+      }
+    },
+    {
+      "slug": "net-reclassification-index",
+      "category": "prediction",
+      "term": "Net reclassification index",
+      "abbreviations": [
+        "NRI"
+      ],
+      "names": {
+        "zh-CN": "净重分类指数",
+        "en": "Net reclassification index",
+        "ja": "純再分類指数",
+        "es": "Índice de reclasificación neta",
+        "de": "Net Reclassification Index",
+        "ko": "순재분류 지수",
+        "fr": "Indice de reclassification nette",
+        "pt": "Índice de reclassificação líquida"
+      },
+      "formula": "NRI = P(up|event) − P(down|event) + P(down|non-event) − P(up|non-event)",
+      "definition": {
+        "en": "The net reclassification index measures whether a new model correctly reclassifies participants into higher or lower risk categories.",
+        "zh-CN": "净重分类指数衡量新模型是否将参与者正确重分类到更高或更低风险类别。"
+      },
+      "scenario": {
+        "en": "Used to compare added predictors or models beyond discrimination and calibration.",
+        "zh-CN": "用于在区分度与校准之外比较新增预测因子或模型。"
+      },
+      "pitfall": {
+        "en": "NRI can be inflated by arbitrary risk categories and is sensitive to miscalibration; report continuous NRI and decision curves.",
+        "zh-CN": "NRI 可能因任意风险分类而虚高，且对校准不良敏感；应报告连续 NRI 与决策曲线。"
+      },
+      "sentence": {
+        "en": "The net reclassification index was 0.18 for events and 0.06 for non-events.",
+        "zh-CN": "事件组与非事件组的净重分类指数分别为 0.18 与 0.06。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/net-reclassification-index/",
+        "en": "https://global.jikeyan.cn/en/glossary/net-reclassification-index/"
+      }
+    },
+    {
+      "slug": "bootstrap-validation",
+      "category": "prediction",
+      "term": "Bootstrap validation",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Bootstrap 验证",
+        "en": "Bootstrap validation",
+        "ja": "ブートストラップ検証",
+        "es": "Validación bootstrap",
+        "de": "Bootstrap-Validierung",
+        "ko": "부트스트랩 검증",
+        "fr": "Validation par bootstrap",
+        "pt": "Validação por bootstrap"
+      },
+      "formula": "resample with replacement B times; optimism = mean(Δ)",
+      "definition": {
+        "en": "Bootstrap validation estimates and corrects optimism in model performance by repeatedly resampling the development data.",
+        "zh-CN": "Bootstrap 验证通过反复重抽样开发数据，估计并校正模型性能的乐观偏倚。"
+      },
+      "scenario": {
+        "en": "Used for internal validation of prediction models, especially with limited sample size.",
+        "zh-CN": "用于预测模型的内部验证，尤其样本量有限时。"
+      },
+      "pitfall": {
+        "en": "Bootstrap is not external validation; report the number of resamples and the optimism-corrected performance.",
+        "zh-CN": "Bootstrap 不是外部验证；应报告重抽样次数与校正后的性能。"
+      },
+      "sentence": {
+        "en": "Internal validation was performed with 500 bootstrap resamples to correct optimism.",
+        "zh-CN": "采用 500 次 Bootstrap 重抽样进行内部验证并校正乐观偏倚。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/bootstrap-validation/",
+        "en": "https://global.jikeyan.cn/en/glossary/bootstrap-validation/"
+      }
+    },
+    {
+      "slug": "cross-validation",
+      "category": "prediction",
+      "term": "Cross-validation",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "交叉验证",
+        "en": "Cross-validation",
+        "ja": "交差検証",
+        "es": "Validación cruzada",
+        "de": "Kreuzvalidierung",
+        "ko": "교차 검증",
+        "fr": "Validation croisée",
+        "pt": "Validação cruzada"
+      },
+      "formula": "K-fold: train on K−1 folds, test on held-out fold",
+      "definition": {
+        "en": "Cross-validation estimates out-of-sample performance by repeatedly splitting data into training and validation folds.",
+        "zh-CN": "交叉验证通过反复将数据划分为训练折与验证折，估计样本外性能。"
+      },
+      "scenario": {
+        "en": "Used for model selection and internal validation when data are limited.",
+        "zh-CN": "用于数据有限时的模型选择与内部验证。"
+      },
+      "pitfall": {
+        "en": "Data leakage and tuning on the validation folds inflate performance; use nested cross-validation when tuning.",
+        "zh-CN": "数据泄漏与在验证折上调参会使性能虚高；调参时应使用嵌套交叉验证。"
+      },
+      "sentence": {
+        "en": "Five-fold cross-validation was used to estimate out-of-sample discrimination.",
+        "zh-CN": "采用五折交叉验证估计样本外区分度。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/cross-validation/",
+        "en": "https://global.jikeyan.cn/en/glossary/cross-validation/"
+      }
+    },
+    {
+      "slug": "lasso-regression",
+      "category": "regression",
+      "term": "Lasso regression",
+      "abbreviations": [
+        "LASSO"
+      ],
+      "names": {
+        "zh-CN": "Lasso 回归",
+        "en": "Lasso regression",
+        "ja": "Lasso 回帰",
+        "es": "Regresión Lasso",
+        "de": "Lasso-Regression",
+        "ko": "라쏘 회귀",
+        "fr": "Régression Lasso",
+        "pt": "Regressão Lasso"
+      },
+      "formula": "β̂ = argmin ||y − Xβ||² + λ Σ |β_j|",
+      "definition": {
+        "en": "Lasso regression adds an L1 penalty that shrinks coefficients and can set some to exactly zero for variable selection.",
+        "zh-CN": "Lasso 回归加入 L1 惩罚，收缩系数并可将部分系数精确置零以实现变量选择。"
+      },
+      "scenario": {
+        "en": "Used for high-dimensional prediction and exploratory variable selection.",
+        "zh-CN": "用于高维预测与探索性变量选择。"
+      },
+      "pitfall": {
+        "en": "Penalty selection must be tuned by cross-validation; selected variables are not confirmatory causal findings.",
+        "zh-CN": "惩罚参数需通过交叉验证选择；被选变量不是确证性因果发现。"
+      },
+      "sentence": {
+        "en": "Lasso regression with ten-fold cross-validation was used for variable selection.",
+        "zh-CN": "采用十折交叉验证的 Lasso 回归进行变量选择。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/lasso-regression/",
+        "en": "https://global.jikeyan.cn/en/glossary/lasso-regression/"
+      }
+    },
+    {
+      "slug": "collinearity-vif",
+      "category": "regression",
+      "term": "Variance inflation factor",
+      "abbreviations": [
+        "VIF"
+      ],
+      "names": {
+        "zh-CN": "方差膨胀因子",
+        "en": "Variance inflation factor",
+        "ja": "分散膨張因子",
+        "es": "Factor de inflación de la varianza",
+        "de": "Varianzinflationsfaktor",
+        "ko": "분산팽창계수",
+        "fr": "Facteur d'inflation de la variance",
+        "pt": "Fator de inflação da variância"
+      },
+      "formula": "VIF_j = 1 / (1 − R_j²)",
+      "definition": {
+        "en": "The variance inflation factor quantifies how much the variance of an estimated coefficient is inflated by correlation with other predictors.",
+        "zh-CN": "方差膨胀因子量化估计系数方差因与其他预测变量相关而被放大的程度。"
+      },
+      "scenario": {
+        "en": "Used to diagnose multicollinearity in regression models.",
+        "zh-CN": "用于诊断回归模型中的多重共线性。"
+      },
+      "pitfall": {
+        "en": "High VIF does not always invalidate prediction; do not drop variables solely by a threshold without clinical reasoning.",
+        "zh-CN": "高 VIF 不一定使预测失效；不要仅凭阈值而脱离临床理由删除变量。"
+      },
+      "sentence": {
+        "en": "Collinearity was assessed with variance inflation factors; all values were below 2.5.",
+        "zh-CN": "采用方差膨胀因子评估共线性，所有值均低于 2.5。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/collinearity-vif/",
+        "en": "https://global.jikeyan.cn/en/glossary/collinearity-vif/"
+      }
+    },
+    {
+      "slug": "confounding",
+      "category": "causal",
+      "term": "Confounding",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "混杂",
+        "en": "Confounding",
+        "ja": "交絡",
+        "es": "Confusión",
+        "de": "Confounding",
+        "ko": "교란",
+        "fr": "Confusion",
+        "pt": "Confusão"
+      },
+      "formula": "crude association ≠ adjusted association",
+      "definition": {
+        "en": "Confounding occurs when a third variable is associated with both exposure and outcome and distorts their observed relationship.",
+        "zh-CN": "当第三变量同时与暴露和结局相关并扭曲其观察关系时，即发生混杂。"
+      },
+      "scenario": {
+        "en": "Addressed by randomisation, restriction, matching, stratification or multivariable adjustment.",
+        "zh-CN": "可通过随机化、限制、匹配、分层或多变量校正处理。"
+      },
+      "pitfall": {
+        "en": "Adjustment can introduce bias if the covariate is a mediator or collider; use a causal diagram to guide selection.",
+        "zh-CN": "若协变量是中介或碰撞变量，校正反而引入偏倚；应使用因果图指导变量选择。"
+      },
+      "sentence": {
+        "en": "Analyses were adjusted for age, sex and baseline severity to reduce confounding.",
+        "zh-CN": "分析对年龄、性别与基线严重程度进行校正，以减少混杂。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/confounding/",
+        "en": "https://global.jikeyan.cn/en/glossary/confounding/"
+      }
+    },
+    {
+      "slug": "interaction-effect",
+      "category": "causal",
+      "term": "Interaction effect",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "交互作用",
+        "en": "Interaction effect",
+        "ja": "交互作用",
+        "es": "Efecto de interacción",
+        "de": "Interaktionseffekt",
+        "ko": "상호작용 효과",
+        "fr": "Effet d'interaction",
+        "pt": "Efeito de interação"
+      },
+      "formula": "θ₁ ≠ θ₀ across strata",
+      "definition": {
+        "en": "An interaction exists when the effect of an exposure or treatment differs across levels of another variable.",
+        "zh-CN": "当暴露或治疗效应随另一变量水平不同而变化时，存在交互作用。"
+      },
+      "scenario": {
+        "en": "Assessed in trials and observational studies to identify subgroups with different treatment effects.",
+        "zh-CN": "在试验与观察性研究中评估，以识别疗效不同的亚组。"
+      },
+      "pitfall": {
+        "en": "Interaction tests are underpowered; do not claim subgroup-specific effects from a nonsignificant overall test without prespecification.",
+        "zh-CN": "交互检验效能不足；没有预设时不要仅凭总体检验不显著就宣称亚组效应。"
+      },
+      "sentence": {
+        "en": "A prespecified interaction test examined whether treatment effect differed by baseline risk.",
+        "zh-CN": "预设交互检验评估治疗效果是否随基线风险不同而变化。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/interaction-effect/",
+        "en": "https://global.jikeyan.cn/en/glossary/interaction-effect/"
+      }
+    },
+    {
+      "slug": "mediation-analysis",
+      "category": "causal",
+      "term": "Mediation analysis",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "中介分析",
+        "en": "Mediation analysis",
+        "ja": "媒介分析",
+        "es": "Análisis de mediación",
+        "de": "Mediationsanalyse",
+        "ko": "매개 분석",
+        "fr": "Analyse de médiation",
+        "pt": "Análise de mediação"
+      },
+      "formula": "indirect effect = a × b; total = direct + indirect",
+      "definition": {
+        "en": "Mediation analysis decomposes the effect of an exposure on an outcome into pathways through one or more intermediate variables.",
+        "zh-CN": "中介分析将暴露对结局的效应分解为通过一个或多个中间变量的路径。"
+      },
+      "scenario": {
+        "en": "Used to explore mechanisms and pathways in observational and experimental research.",
+        "zh-CN": "用于观察性与实验研究中探索机制与路径。"
+      },
+      "pitfall": {
+        "en": "Mediation requires strong assumptions about no unmeasured confounding of mediator–outcome and exposure–mediator paths.",
+        "zh-CN": "中介分析需要关于中介-结局与暴露-中介路径无未测混杂的强假设。"
+      },
+      "sentence": {
+        "en": "Mediation analysis estimated the indirect effect through the biomarker, with bootstrapped confidence intervals.",
+        "zh-CN": "中介分析估计了通过该生物标志物的间接效应，并使用 Bootstrap 置信区间。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/mediation-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/mediation-analysis/"
+      }
+    },
+    {
+      "slug": "sensitivity-analysis",
+      "category": "missing",
+      "term": "Sensitivity analysis",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "敏感性分析",
+        "en": "Sensitivity analysis",
+        "ja": "感度分析",
+        "es": "Análisis de sensibilidad",
+        "de": "Sensitivitätsanalyse",
+        "ko": "민감도 분석",
+        "fr": "Analyse de sensibilité",
+        "pt": "Análise de sensibilidade"
+      },
+      "formula": "primary result vs alternative assumptions",
+      "definition": {
+        "en": "A sensitivity analysis repeats the primary analysis under alternative assumptions to test the robustness of conclusions.",
+        "zh-CN": "敏感性分析在替代假设下重复主要分析，以检验结论的稳健性。"
+      },
+      "scenario": {
+        "en": "Used for missing data, unmeasured confounding, outlier handling and model specification.",
+        "zh-CN": "用于缺失数据、未测混杂、异常值处理与模型设定。"
+      },
+      "pitfall": {
+        "en": "Sensitivity analyses must be prespecified and reported transparently; do not present only the most favourable result.",
+        "zh-CN": "敏感性分析应预设并透明报告；不要只呈现最有利的结果。"
+      },
+      "sentence": {
+        "en": "Sensitivity analyses excluding participants with missing baseline data produced similar estimates.",
+        "zh-CN": "排除基线数据缺失参与者的敏感性分析得到相似估计。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/sensitivity-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/sensitivity-analysis/"
+      }
+    },
+    {
+      "slug": "subgroup-analysis",
+      "category": "missing",
+      "term": "Subgroup analysis",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "亚组分析",
+        "en": "Subgroup analysis",
+        "ja": "サブグループ分析",
+        "es": "Análisis de subgrupos",
+        "de": "Subgruppenanalyse",
+        "ko": "하위군 분석",
+        "fr": "Analyse de sous-groupes",
+        "pt": "Análise de subgrupos"
+      },
+      "formula": "effect in subgroup k vs overall",
+      "definition": {
+        "en": "Subgroup analysis estimates treatment effects within predefined participant subsets to explore effect modification.",
+        "zh-CN": "亚组分析在预设参与者子集中估计治疗效果，以探索效应修饰。"
+      },
+      "scenario": {
+        "en": "Used in trials and meta-analyses to assess consistency of effects across clinically relevant groups.",
+        "zh-CN": "用于试验与 Meta 分析，评估效应在临床相关组间的一致性。"
+      },
+      "pitfall": {
+        "en": "Multiplicity and low power make subgroup findings exploratory; report interaction tests and label them as hypothesis-generating.",
+        "zh-CN": "多重性与低效能使亚组发现具有探索性；应报告交互检验并标注为假设生成。"
+      },
+      "sentence": {
+        "en": "Prespecified subgroup analyses showed consistent effects across age groups.",
+        "zh-CN": "预设亚组分析显示各年龄组效应一致。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/subgroup-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/subgroup-analysis/"
+      }
+    },
+    {
+      "slug": "immortal-time-bias",
+      "category": "causal",
+      "term": "Immortal time bias",
+      "abbreviations": [
+        "immortal time"
+      ],
+      "names": {
+        "zh-CN": "永恒时间偏倚",
+        "en": "Immortal time bias",
+        "ja": "不死時間バイアス",
+        "es": "Sesgo de tiempo inmortal",
+        "de": "Immortal-Time-Bias",
+        "ko": "불멸 시간 편향",
+        "fr": "Biais du temps immortel",
+        "pt": "Viés de tempo imortal"
+      },
+      "formula": "exposure defined after time zero → immortal person-time",
+      "definition": {
+        "en": "Immortal time bias arises when exposure status is defined using information from a period during which the outcome could not have occurred.",
+        "zh-CN": "当暴露状态使用结局不可能发生期间的信息来定义时，即产生永恒时间偏倚。"
+      },
+      "scenario": {
+        "en": "Common in pharmacoepidemiology when treatment initiation is used to classify exposure after cohort entry.",
+        "zh-CN": "在药物流行病学中常见，尤其是以队列进入后开始治疗来划分暴露时。"
+      },
+      "pitfall": {
+        "en": "Use time-varying exposure and landmark analyses; do not assign future treatment status at baseline.",
+        "zh-CN": "应使用时变暴露与 landmark 分析；不要在基线时赋予未来治疗状态。"
+      },
+      "sentence": {
+        "en": "Time-varying Cox models were used to avoid immortal time bias.",
+        "zh-CN": "采用时变 Cox 模型以避免永恒时间偏倚。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/immortal-time-bias/",
+        "en": "https://global.jikeyan.cn/en/glossary/immortal-time-bias/"
+      }
+    },
+    {
+      "slug": "selection-bias",
+      "category": "causal",
+      "term": "Selection bias",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "选择偏倚",
+        "en": "Selection bias",
+        "ja": "選択バイアス",
+        "es": "Sesgo de selección",
+        "de": "Selektionsbias",
+        "ko": "선택 편향",
+        "fr": "Biais de sélection",
+        "pt": "Viés de seleção"
+      },
+      "formula": "sample ≠ target population",
+      "definition": {
+        "en": "Selection bias occurs when the studied sample or the analysed subset differs systematically from the target population.",
+        "zh-CN": "当研究样本或分析子集与目标人群存在系统差异时，即发生选择偏倚。"
+      },
+      "scenario": {
+        "en": "Arises from eligibility criteria, volunteer participation, loss to follow-up or outcome-dependent sampling.",
+        "zh-CN": "可源于入选标准、自愿参与、失访或结局依赖抽样。"
+      },
+      "pitfall": {
+        "en": "Report participant flow and compare included with excluded participants; do not generalise beyond the sampled population.",
+        "zh-CN": "应报告参与者流程并比较纳入与排除者；不要外推到抽样人群之外。"
+      },
+      "sentence": {
+        "en": "Selection bias was minimised by consecutive enrolment and complete follow-up.",
+        "zh-CN": "通过连续入组与完整随访将选择偏倚降至最低。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/selection-bias/",
+        "en": "https://global.jikeyan.cn/en/glossary/selection-bias/"
+      }
+    },
+    {
+      "slug": "recall-bias",
+      "category": "bias",
+      "term": "Recall bias",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "回忆偏倚",
+        "en": "Recall bias",
+        "ja": "思い出しバイアス",
+        "es": "Sesgo de recuerdo",
+        "de": "Erinnerungsbias",
+        "ko": "회상 편향",
+        "fr": "Biais de mémorisation",
+        "pt": "Viés de memória"
+      },
+      "formula": "reported exposure ≠ true exposure",
+      "definition": {
+        "en": "Recall bias occurs when participants with different outcomes remember or report past exposures differently.",
+        "zh-CN": "当不同结局的参与者对既往暴露的回忆或报告存在差异时，即发生回忆偏倚。"
+      },
+      "scenario": {
+        "en": "Most relevant in retrospective case-control studies relying on self-report.",
+        "zh-CN": "最常见于依赖自我报告的回顾性病例对照研究。"
+      },
+      "pitfall": {
+        "en": "Use objective records, standardised interviews and blinding where possible; validate self-reported exposure.",
+        "zh-CN": "尽可能使用客观记录、标准化访谈与盲法；验证自我报告的暴露。"
+      },
+      "sentence": {
+        "en": "Objective prescription records were used to reduce recall bias.",
+        "zh-CN": "采用客观处方记录以减少回忆偏倚。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/recall-bias/",
+        "en": "https://global.jikeyan.cn/en/glossary/recall-bias/"
+      }
+    },
+    {
+      "slug": "publication-bias",
+      "category": "meta",
+      "term": "Publication bias",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "发表偏倚",
+        "en": "Publication bias",
+        "ja": "出版バイアス",
+        "es": "Sesgo de publicación",
+        "de": "Publikationsbias",
+        "ko": "출판 편향",
+        "fr": "Biais de publication",
+        "pt": "Viés de publicação"
+      },
+      "formula": "published studies ≠ all conducted studies",
+      "definition": {
+        "en": "Publication bias occurs when studies with positive or statistically significant results are more likely to be published.",
+        "zh-CN": "当阳性或统计学显著结果的研究更可能被发表时，即发生发表偏倚。"
+      },
+      "scenario": {
+        "en": "Assessed in meta-analyses through funnel plots, Egger's test and trim-and-fill.",
+        "zh-CN": "在 Meta 分析中通过漏斗图、Egger 检验与剪补法评估。"
+      },
+      "pitfall": {
+        "en": "Tests for asymmetry have low power and can confuse heterogeneity with bias; interpret alongside study size and reporting practices.",
+        "zh-CN": "不对称性检验效能低，且可能混淆异质性与偏倚；应结合研究规模与报告实践解释。"
+      },
+      "sentence": {
+        "en": "Publication bias was explored with a funnel plot and Egger's test.",
+        "zh-CN": "采用漏斗图与 Egger 检验探索发表偏倚。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/publication-bias/",
+        "en": "https://global.jikeyan.cn/en/glossary/publication-bias/"
+      }
+    },
+    {
+      "slug": "egger-test",
+      "category": "meta",
+      "term": "Egger's test",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Egger 检验",
+        "en": "Egger's test",
+        "ja": "Egger 検定",
+        "es": "Prueba de Egger",
+        "de": "Egger-Test",
+        "ko": "에거 검정",
+        "fr": "Test d'Egger",
+        "pt": "Teste de Egger"
+      },
+      "formula": "standardised effect = β₀ + β₁ × precision",
+      "definition": {
+        "en": "Egger's test regresses standardised effect estimates on their precision to detect funnel-plot asymmetry.",
+        "zh-CN": "Egger 检验将标准化效应估计对其精确度回归，以检测漏斗图不对称。"
+      },
+      "scenario": {
+        "en": "Used in meta-analyses with enough studies, typically at least ten.",
+        "zh-CN": "用于研究数量足够（通常至少十项）的 Meta 分析。"
+      },
+      "pitfall": {
+        "en": "A significant result suggests asymmetry, not proof of publication bias; it is sensitive to heterogeneity and small-study effects.",
+        "zh-CN": "显著结果提示不对称，而非发表偏倚的确证；它对异质性与小样本效应敏感。"
+      },
+      "sentence": {
+        "en": "Egger's test showed no clear evidence of funnel-plot asymmetry (P = 0.21).",
+        "zh-CN": "Egger 检验未显示明确的漏斗图不对称证据（P = 0.21）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/egger-test/",
+        "en": "https://global.jikeyan.cn/en/glossary/egger-test/"
+      }
+    },
+    {
+      "slug": "trim-and-fill",
+      "category": "meta",
+      "term": "Trim-and-fill method",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "剪补法",
+        "en": "Trim-and-fill method",
+        "ja": "Trim-and-fill 法",
+        "es": "Método trim-and-fill",
+        "de": "Trim-and-fill-Methode",
+        "ko": "트림-필 방법",
+        "fr": "Méthode trim-and-fill",
+        "pt": "Método trim-and-fill"
+      },
+      "formula": "impute missing studies, then re-pool",
+      "definition": {
+        "en": "The trim-and-fill method estimates the number of missing studies that would make a funnel plot symmetric and adjusts the pooled effect.",
+        "zh-CN": "剪补法估计使漏斗图对称所需的缺失研究数量，并校正汇总效应。"
+      },
+      "scenario": {
+        "en": "Used as a sensitivity analysis for publication bias in meta-analysis.",
+        "zh-CN": "在 Meta 分析中作为发表偏倚的敏感性分析。"
+      },
+      "pitfall": {
+        "en": "The adjusted estimate is imputed, not observed; do not present it as the primary result without justification.",
+        "zh-CN": "校正估计是插补而非观察所得；无充分理由不要作为主要结果。"
+      },
+      "sentence": {
+        "en": "Trim-and-fill analysis suggested that the pooled effect might be slightly overstated.",
+        "zh-CN": "剪补法分析提示汇总效应可能略有高估。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/trim-and-fill/",
+        "en": "https://global.jikeyan.cn/en/glossary/trim-and-fill/"
+      }
+    },
+    {
+      "slug": "sample-size-dropout",
+      "category": "trial",
+      "term": "Sample size inflation for dropout",
+      "abbreviations": [
+        "dropout"
+      ],
+      "names": {
+        "zh-CN": "脱落样本量膨胀",
+        "en": "Sample size inflation for dropout",
+        "ja": "脱落を見込んだサンプルサイズ",
+        "es": "Inflación del tamaño muestral por abandono",
+        "de": "Fallzahlaufblähung für Dropout",
+        "ko": "탈락을 고려한 표본수",
+        "fr": "Inflation de la taille d'échantillon pour les abandons",
+        "pt": "Inflação do tamanho amostral por perda"
+      },
+      "formula": "N_inflated = N / (1 − dropout)",
+      "definition": {
+        "en": "Sample size inflation for dropout increases the planned enrolment to ensure the target number of evaluable participants.",
+        "zh-CN": "脱落样本量膨胀通过增加计划入组数，确保可评估参与者达到目标数量。"
+      },
+      "scenario": {
+        "en": "Used in trial planning when dropout or missing outcome data are expected.",
+        "zh-CN": "用于预期存在脱落或结局缺失的试验设计。"
+      },
+      "pitfall": {
+        "en": "Dropout assumptions must be justified; inflating for dropout does not fix informative missingness.",
+        "zh-CN": "脱落假设需有依据；为脱落膨胀样本量并不能解决信息性缺失。"
+      },
+      "sentence": {
+        "en": "The sample size was inflated by 15% to account for expected dropout.",
+        "zh-CN": "样本量增加 15% 以考虑预期脱落。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/sample-size-dropout/",
+        "en": "https://global.jikeyan.cn/en/glossary/sample-size-dropout/"
+      }
+    },
+    {
+      "slug": "allocation-ratio",
+      "category": "trial",
+      "term": "Allocation ratio",
+      "abbreviations": [
+        "allocation ratio"
+      ],
+      "names": {
+        "zh-CN": "分配比",
+        "en": "Allocation ratio",
+        "ja": "割付比",
+        "es": "Razón de asignación",
+        "de": "Zuteilungsverhältnis",
+        "ko": "배분 비율",
+        "fr": "Ratio d'allocation",
+        "pt": "Razão de alocação"
+      },
+      "formula": "n₁:n₂ = k:1",
+      "definition": {
+        "en": "The allocation ratio specifies how participants are divided between treatment arms in a randomised trial.",
+        "zh-CN": "分配比规定随机试验中各治疗组之间参与者如何划分。"
+      },
+      "scenario": {
+        "en": "Used in trial design to balance statistical efficiency, ethics and recruitment.",
+        "zh-CN": "用于试验设计，在统计效率、伦理与招募之间取得平衡。"
+      },
+      "pitfall": {
+        "en": "Unequal allocation reduces power for a fixed total sample; report the planned and achieved ratios.",
+        "zh-CN": "在固定总样本量下，不等分配会降低效能；应报告计划与实际分配比。"
+      },
+      "sentence": {
+        "en": "Participants were allocated in a 2:1 ratio to the intervention and control arms.",
+        "zh-CN": "参与者按 2:1 比例分配到干预组与对照组。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/allocation-ratio/",
+        "en": "https://global.jikeyan.cn/en/glossary/allocation-ratio/"
+      }
+    },
+    {
+      "slug": "stratified-randomization",
+      "category": "trial",
+      "term": "Stratified randomisation",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "分层随机化",
+        "en": "Stratified randomisation",
+        "ja": "層別ランダム化",
+        "es": "Aleatorización estratificada",
+        "de": "Stratifizierte Randomisierung",
+        "ko": "층화 무작위화",
+        "fr": "Randomisation stratifiée",
+        "pt": "Randomização estratificada"
+      },
+      "formula": "randomise within strata of prognostic factors",
+      "definition": {
+        "en": "Stratified randomisation generates separate randomisation sequences within strata defined by prognostic variables.",
+        "zh-CN": "分层随机化在由预后变量定义的分层内分别生成随机化序列。"
+      },
+      "scenario": {
+        "en": "Used in trials to improve baseline balance for important prognostic factors.",
+        "zh-CN": "用于试验中改善重要预后因素的基线均衡。"
+      },
+      "pitfall": {
+        "en": "Report the stratification factors and any centre effects; do not analyse as if no strata existed.",
+        "zh-CN": "应报告分层因素与中心效应；分析时不要忽略分层。"
+      },
+      "sentence": {
+        "en": "Randomisation was stratified by centre and baseline severity.",
+        "zh-CN": "随机化按中心与基线严重程度分层。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/stratified-randomization/",
+        "en": "https://global.jikeyan.cn/en/glossary/stratified-randomization/"
+      }
+    },
+    {
+      "slug": "cluster-rct",
+      "category": "trial",
+      "term": "Cluster randomised trial",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "整群随机试验",
+        "en": "Cluster randomised trial",
+        "ja": "クラスターランダム化試験",
+        "es": "Ensayo aleatorizado por conglomerados",
+        "de": "Cluster-randomisierte Studie",
+        "ko": "군집 무작위 시험",
+        "fr": "Essai randomisé en grappes",
+        "pt": "Ensaio randomizado por conglomerados"
+      },
+      "formula": "design effect = 1 + (m − 1)ICC",
+      "definition": {
+        "en": "A cluster randomised trial assigns groups such as clinics or schools, rather than individuals, to interventions.",
+        "zh-CN": "整群随机试验将诊所、学校等群体而非个体分配到干预组。"
+      },
+      "scenario": {
+        "en": "Used when individual randomisation is impractical or risks contamination.",
+        "zh-CN": "用于个体随机化不可行或存在污染风险的情形。"
+      },
+      "pitfall": {
+        "en": "The design effect from clustering must be accounted for in sample size and analysis; do not analyse clusters as independent individuals.",
+        "zh-CN": "样本量与分析必须考虑聚集带来的设计效应；不要把群内个体当作独立观测。"
+      },
+      "sentence": {
+        "en": "The trial was cluster randomised by clinic, and analyses accounted for the design effect.",
+        "zh-CN": "该试验按诊所整群随机化，分析考虑了设计效应。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/cluster-rct/",
+        "en": "https://global.jikeyan.cn/en/glossary/cluster-rct/"
+      }
+    },
+    {
+      "slug": "stepped-wedge",
+      "category": "trial",
+      "term": "Stepped-wedge trial",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "阶梯楔形试验",
+        "en": "Stepped-wedge trial",
+        "ja": "ステップウェッジ試験",
+        "es": "Ensayo escalonado",
+        "de": "Stepped-Wedge-Studie",
+        "ko": "계단식 쐐기 시험",
+        "fr": "Essai en coin étagé",
+        "pt": "Ensaio escalonado"
+      },
+      "formula": "all clusters start control, cross over in steps",
+      "definition": {
+        "en": "A stepped-wedge cluster trial introduces the intervention to all clusters in a randomised sequence over time.",
+        "zh-CN": "阶梯楔形整群试验按随机顺序随时间将所有群组逐步引入干预。"
+      },
+      "scenario": {
+        "en": "Used when withholding the intervention from some clusters indefinitely is unacceptable.",
+        "zh-CN": "用于长期不给予某些群组干预不可接受的情形。"
+      },
+      "pitfall": {
+        "en": "Time trends and secular changes can confound the stepped effect; include time as a fixed effect and check assumptions.",
+        "zh-CN": "时间趋势与长期变化可能混杂阶梯效应；应将时间作为固定效应并检查假设。"
+      },
+      "sentence": {
+        "en": "A stepped-wedge design was used, with clusters crossing over at randomly assigned time points.",
+        "zh-CN": "采用阶梯楔形设计，各群组在随机分配的时间点交叉进入干预。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/stepped-wedge/",
+        "en": "https://global.jikeyan.cn/en/glossary/stepped-wedge/"
+      }
+    },
+    {
+      "slug": "adaptive-design",
+      "category": "trial",
+      "term": "Adaptive design",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "适应性设计",
+        "en": "Adaptive design",
+        "ja": "適応的デザイン",
+        "es": "Diseño adaptativo",
+        "de": "Adaptives Design",
+        "ko": "적응형 설계",
+        "fr": "Plan adaptatif",
+        "pt": "Desenho adaptativo"
+      },
+      "formula": "prespecified modification based on interim data",
+      "definition": {
+        "en": "An adaptive design allows prespecified modifications to trial features based on accumulating data while controlling operating characteristics.",
+        "zh-CN": "适应性设计允许根据累积数据对试验特征进行预设修改，同时控制操作特性。"
+      },
+      "scenario": {
+        "en": "Used to improve efficiency, such as sample-size re-estimation or adaptive randomisation.",
+        "zh-CN": "用于提高效率，例如样本量重估或适应性随机化。"
+      },
+      "pitfall": {
+        "en": "Adaptations must be prespecified and type I error controlled; do not change endpoints or analyses ad hoc.",
+        "zh-CN": "适应方案必须预设并控制 I 类错误；不要临时更改终点或分析。"
+      },
+      "sentence": {
+        "en": "The trial used a prespecified adaptive design with sample-size re-estimation.",
+        "zh-CN": "该试验采用预设的样本量重估适应性设计。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/adaptive-design/",
+        "en": "https://global.jikeyan.cn/en/glossary/adaptive-design/"
+      }
+    },
+    {
+      "slug": "interim-analysis",
+      "category": "trial",
+      "term": "Interim analysis",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "期中分析",
+        "en": "Interim analysis",
+        "ja": "中間解析",
+        "es": "Análisis intermedio",
+        "de": "Interimsanalyse",
+        "ko": "중간 분석",
+        "fr": "Analyse intermédiaire",
+        "pt": "Análise interina"
+      },
+      "formula": "alpha spending across sequential looks",
+      "definition": {
+        "en": "An interim analysis evaluates accumulating trial data before the planned end, often with stopping rules for efficacy or futility.",
+        "zh-CN": "期中分析在计划结束前评估累积试验数据，通常设有疗效或无效停止规则。"
+      },
+      "scenario": {
+        "en": "Used in trials with planned sequential monitoring by an independent data monitoring committee.",
+        "zh-CN": "用于由独立数据监查委员会进行计划性序贯监测的试验。"
+      },
+      "pitfall": {
+        "en": "Repeated looks inflate type I error unless alpha spending is prespecified; report all looks and stopping boundaries.",
+        "zh-CN": "重复查看会抬高 I 类错误，除非预设 α 消耗函数；应报告全部查看与停止界值。"
+      },
+      "sentence": {
+        "en": "One interim analysis was planned with an O'Brien–Fleming alpha-spending function.",
+        "zh-CN": "计划进行一次期中分析，采用 O'Brien–Fleming α 消耗函数。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/interim-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/interim-analysis/"
+      }
+    },
+    {
+      "slug": "survival-median",
+      "category": "survival",
+      "term": "Median survival",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "中位生存期",
+        "en": "Median survival",
+        "ja": "中央生存期間",
+        "es": "Supervivencia mediana",
+        "de": "Mediane Überlebenszeit",
+        "ko": "중앙 생존기간",
+        "fr": "Survie médiane",
+        "pt": "Sobrevida mediana"
+      },
+      "formula": "S(t) = 0.5 → t = median survival",
+      "definition": {
+        "en": "Median survival is the time at which the estimated survival probability reaches 50%.",
+        "zh-CN": "中位生存期是估计生存概率降至 50% 的时间。"
+      },
+      "scenario": {
+        "en": "Used to summarise survival curves when follow-up is sufficient to reach the median.",
+        "zh-CN": "用于随访足以达到中位数时汇总生存曲线。"
+      },
+      "pitfall": {
+        "en": "If survival remains above 50%, the median is not reached and should be reported as such, not extrapolated.",
+        "zh-CN": "若生存率仍高于 50%，中位生存期未达到，应如实报告而非外推。"
+      },
+      "sentence": {
+        "en": "Median overall survival was 18.4 months (95% CI 15.2–22.1).",
+        "zh-CN": "中位总生存期为 18.4 个月（95% CI 15.2–22.1）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/survival-median/",
+        "en": "https://global.jikeyan.cn/en/glossary/survival-median/"
+      }
+    },
+    {
+      "slug": "log-rank-test",
+      "category": "survival",
+      "term": "Log-rank test",
+      "abbreviations": [
+        "log-rank"
+      ],
+      "names": {
+        "zh-CN": "Log-rank 检验",
+        "en": "Log-rank test",
+        "ja": "Log-rank 検定",
+        "es": "Prueba de log-rank",
+        "de": "Log-Rank-Test",
+        "ko": "로그순위 검정",
+        "fr": "Test du log-rank",
+        "pt": "Teste de log-rank"
+      },
+      "formula": "χ² = Σ (O − E)² / E across time",
+      "definition": {
+        "en": "The log-rank test compares survival distributions between groups by weighting event times equally.",
+        "zh-CN": "Log-rank 检验通过等权处理事件时间，比较组间生存分布。"
+      },
+      "scenario": {
+        "en": "Used as the primary or supportive test for comparing Kaplan–Meier curves.",
+        "zh-CN": "用于比较 Kaplan–Meier 曲线的主要或支持性检验。"
+      },
+      "pitfall": {
+        "en": "It is most powerful under proportional hazards; with crossing curves or heavy censoring, consider alternative tests.",
+        "zh-CN": "在比例风险下效能最高；曲线交叉或删失严重时应考虑替代检验。"
+      },
+      "sentence": {
+        "en": "Survival curves were compared with the log-rank test (P = 0.003).",
+        "zh-CN": "采用 log-rank 检验比较生存曲线（P = 0.003）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/log-rank-test/",
+        "en": "https://global.jikeyan.cn/en/glossary/log-rank-test/"
+      }
+    },
+    {
+      "slug": "schoenfeld-residuals",
+      "category": "survival",
+      "term": "Schoenfeld residuals",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Schoenfeld 残差",
+        "en": "Schoenfeld residuals",
+        "ja": "Schoenfeld 残差",
+        "es": "Residuos de Schoenfeld",
+        "de": "Schoenfeld-Residuen",
+        "ko": "쇤펠트 잔차",
+        "fr": "Résidus de Schoenfeld",
+        "pt": "Resíduos de Schoenfeld"
+      },
+      "formula": "residual vs time; nonzero slope → non-proportional hazards",
+      "definition": {
+        "en": "Schoenfeld residuals are used to check the proportional hazards assumption by examining whether covariate effects change over time.",
+        "zh-CN": "Schoenfeld 残差用于检查比例风险假设，即协变量效应是否随时间变化。"
+      },
+      "scenario": {
+        "en": "Used after fitting a Cox model to diagnose non-proportional hazards.",
+        "zh-CN": "用于拟合 Cox 模型后诊断非比例风险。"
+      },
+      "pitfall": {
+        "en": "A global test can miss time-specific departures; inspect plots and consider time-varying coefficients.",
+        "zh-CN": "全局检验可能遗漏特定时间的偏离；应检查图形并考虑时变系数。"
+      },
+      "sentence": {
+        "en": "Schoenfeld residuals showed no evidence of non-proportional hazards for the treatment effect.",
+        "zh-CN": "Schoenfeld 残差未显示治疗效应存在非比例风险的证据。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/schoenfeld-residuals/",
+        "en": "https://global.jikeyan.cn/en/glossary/schoenfeld-residuals/"
+      }
+    },
+    {
+      "slug": "landmark-analysis",
+      "category": "survival",
+      "term": "Landmark analysis",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Landmark 分析",
+        "en": "Landmark analysis",
+        "ja": "ランドマーク分析",
+        "es": "Análisis de landmark",
+        "de": "Landmark-Analyse",
+        "ko": "랜드마크 분석",
+        "fr": "Analyse landmark",
+        "pt": "Análise de landmark"
+      },
+      "formula": "condition on survival to landmark time L",
+      "definition": {
+        "en": "A landmark analysis starts follow-up at a fixed time point to avoid immortal time and guarantee-time bias when defining groups.",
+        "zh-CN": "Landmark 分析在固定时间点开始随访，以避免定义组别时的永恒时间与保证时间偏倚。"
+      },
+      "scenario": {
+        "en": "Used in survival studies when response or exposure status is assessed after baseline.",
+        "zh-CN": "用于基线后评估反应或暴露状态的生存研究。"
+      },
+      "pitfall": {
+        "en": "The landmark must be prespecified and clinically meaningful; participants lost before it are excluded and this can bias results.",
+        "zh-CN": "Landmark 时间点应预设且具有临床意义；此前失访者被排除可能带来偏倚。"
+      },
+      "sentence": {
+        "en": "A landmark analysis at six months was performed to avoid immortal time bias.",
+        "zh-CN": "在六个月时进行 landmark 分析，以避免永恒时间偏倚。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/landmark-analysis/",
+        "en": "https://global.jikeyan.cn/en/glossary/landmark-analysis/"
+      }
+    },
+    {
+      "slug": "time-dependent-cox",
+      "category": "survival",
+      "term": "Time-dependent Cox model",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "时变 Cox 模型",
+        "en": "Time-dependent Cox model",
+        "ja": "時間依存 Cox モデル",
+        "es": "Modelo de Cox dependiente del tiempo",
+        "de": "Zeitabhängiges Cox-Modell",
+        "ko": "시간의존 Cox 모형",
+        "fr": "Modèle de Cox dépendant du temps",
+        "pt": "Modelo de Cox dependente do tempo"
+      },
+      "formula": "h(t) = h₀(t) exp(βᵀX(t))",
+      "definition": {
+        "en": "A time-dependent Cox model allows covariate values to change during follow-up, using the value at each event time.",
+        "zh-CN": "时变 Cox 模型允许协变量在随访期间变化，并在每个事件时间使用当时取值。"
+      },
+      "scenario": {
+        "en": "Used for treatment switching, cumulative exposure or repeatedly measured predictors.",
+        "zh-CN": "用于治疗转换、累积暴露或重复测量的预测变量。"
+      },
+      "pitfall": {
+        "en": "Time-dependent covariates must be coded from data known at each time; future information creates bias.",
+        "zh-CN": "时变协变量必须使用每个时间点已知的数据编码；使用未来信息会引入偏倚。"
+      },
+      "sentence": {
+        "en": "A time-dependent Cox model was fitted with treatment updated at each visit.",
+        "zh-CN": "拟合时变 Cox 模型，并在每次访视更新治疗状态。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/time-dependent-cox/",
+        "en": "https://global.jikeyan.cn/en/glossary/time-dependent-cox/"
+      }
+    },
+    {
+      "slug": "ordinal-logistic",
+      "category": "regression",
+      "term": "Ordinal logistic regression",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "有序 logistic 回归",
+        "en": "Ordinal logistic regression",
+        "ja": "順序ロジスティック回帰",
+        "es": "Regresión logística ordinal",
+        "de": "Ordinale logistische Regression",
+        "ko": "순서형 로지스틱 회귀",
+        "fr": "Régression logistique ordinale",
+        "pt": "Regressão logística ordinal"
+      },
+      "formula": "logit(P(Y ≤ j)) = α_j − βᵀX",
+      "definition": {
+        "en": "Ordinal logistic regression models ordered categorical outcomes under a proportional odds assumption.",
+        "zh-CN": "有序 logistic 回归在比例优势假设下建模有序分类结局。"
+      },
+      "scenario": {
+        "en": "Used for Likert scales, severity grades and ordered clinical outcomes.",
+        "zh-CN": "用于 Likert 量表、严重程度分级与有序临床结局。"
+      },
+      "pitfall": {
+        "en": "Check the proportional odds assumption; if violated, use a partial proportional odds or multinomial model.",
+        "zh-CN": "应检查比例优势假设；若违反，使用部分比例优势或多分类模型。"
+      },
+      "sentence": {
+        "en": "Ordinal logistic regression was used to estimate the common odds ratio across severity levels.",
+        "zh-CN": "采用有序 logistic 回归估计跨严重程度等级的共同比值比。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/ordinal-logistic/",
+        "en": "https://global.jikeyan.cn/en/glossary/ordinal-logistic/"
+      }
+    },
+    {
+      "slug": "spearman-correlation",
+      "category": "hypothesis",
+      "term": "Spearman's rank correlation",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Spearman 秩相关",
+        "en": "Spearman's rank correlation",
+        "ja": "Spearman の順位相関",
+        "es": "Correlación de rangos de Spearman",
+        "de": "Spearman-Rangkorrelation",
+        "ko": "스피어만 순위상관",
+        "fr": "Corrélation des rangs de Spearman",
+        "pt": "Correlação de postos de Spearman"
+      },
+      "formula": "ρ = 1 − 6Σd_i² / (n(n²−1))",
+      "definition": {
+        "en": "Spearman's rank correlation measures the monotonic association between two variables using ranks.",
+        "zh-CN": "Spearman 秩相关利用秩衡量两个变量之间的单调关联。"
+      },
+      "scenario": {
+        "en": "Used for skewed, ordinal or outlier-prone continuous data.",
+        "zh-CN": "用于偏态、有序或易受异常值影响的连续数据。"
+      },
+      "pitfall": {
+        "en": "It captures monotonic, not necessarily linear, association; do not interpret rho as proportion of variance explained.",
+        "zh-CN": "它反映单调关联而非必然线性关联；不要把 rho 解释为方差解释比例。"
+      },
+      "sentence": {
+        "en": "Spearman's correlation showed a moderate monotonic association (rho = 0.46).",
+        "zh-CN": "Spearman 相关显示中等程度的单调关联（rho = 0.46）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/spearman-correlation/",
+        "en": "https://global.jikeyan.cn/en/glossary/spearman-correlation/"
+      }
+    },
+    {
+      "slug": "pearson-correlation",
+      "category": "hypothesis",
+      "term": "Pearson correlation",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Pearson 相关",
+        "en": "Pearson correlation",
+        "ja": "Pearson 相関",
+        "es": "Correlación de Pearson",
+        "de": "Pearson-Korrelation",
+        "ko": "피어슨 상관",
+        "fr": "Corrélation de Pearson",
+        "pt": "Correlação de Pearson"
+      },
+      "formula": "r = Σ(x−x̄)(y−ȳ) / √Σ(x−x̄)²Σ(y−ȳ)²",
+      "definition": {
+        "en": "Pearson's correlation coefficient measures the strength and direction of a linear relationship between two continuous variables.",
+        "zh-CN": "Pearson 相关系数衡量两个连续变量之间线性关系的强度与方向。"
+      },
+      "scenario": {
+        "en": "Used when both variables are approximately continuous and linearly related without influential outliers.",
+        "zh-CN": "用于两个变量近似连续、呈线性关系且无强影响异常值时。"
+      },
+      "pitfall": {
+        "en": "Correlation does not imply agreement or causation; outliers and restricted range can distort r.",
+        "zh-CN": "相关不代表一致或因果；异常值与取值范围受限会扭曲 r。"
+      },
+      "sentence": {
+        "en": "Pearson's correlation between the two measurements was 0.62 (P < 0.001).",
+        "zh-CN": "两项测量之间的 Pearson 相关系数为 0.62（P < 0.001）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/pearson-correlation/",
+        "en": "https://global.jikeyan.cn/en/glossary/pearson-correlation/"
+      }
+    },
+    {
+      "slug": "shapiro-wilk",
+      "category": "hypothesis",
+      "term": "Shapiro–Wilk test",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Shapiro–Wilk 检验",
+        "en": "Shapiro–Wilk test",
+        "ja": "Shapiro–Wilk 検定",
+        "es": "Prueba de Shapiro–Wilk",
+        "de": "Shapiro–Wilk-Test",
+        "ko": "샤피로–윌크 검정",
+        "fr": "Test de Shapiro–Wilk",
+        "pt": "Teste de Shapiro–Wilk"
+      },
+      "formula": "W = (Σ a_i x_(i))² / Σ(x_i − x̄)²",
+      "definition": {
+        "en": "The Shapiro–Wilk test assesses whether a sample is consistent with a normal distribution.",
+        "zh-CN": "Shapiro–Wilk 检验评估样本是否与正态分布一致。"
+      },
+      "scenario": {
+        "en": "Used as one diagnostic before choosing parametric methods, especially in small samples.",
+        "zh-CN": "用于选择参数方法前的一种诊断，尤其在小样本中。"
+      },
+      "pitfall": {
+        "en": "It is sensitive to sample size and does not replace graphical inspection; large samples may reject trivial deviations.",
+        "zh-CN": "它对样本量敏感且不能替代图形检查；大样本可能拒绝微小偏离。"
+      },
+      "sentence": {
+        "en": "Normality was assessed with the Shapiro–Wilk test and Q–Q plots.",
+        "zh-CN": "采用 Shapiro–Wilk 检验与 Q–Q 图评估正态性。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/shapiro-wilk/",
+        "en": "https://global.jikeyan.cn/en/glossary/shapiro-wilk/"
+      }
+    },
+    {
+      "slug": "levene-test",
+      "category": "hypothesis",
+      "term": "Levene's test",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Levene 检验",
+        "en": "Levene's test",
+        "ja": "Levene 検定",
+        "es": "Prueba de Levene",
+        "de": "Levene-Test",
+        "ko": "레빈 검정",
+        "fr": "Test de Levene",
+        "pt": "Teste de Levene"
+      },
+      "formula": "F = between-group variance of absolute deviations",
+      "definition": {
+        "en": "Levene's test assesses equality of variances across groups.",
+        "zh-CN": "Levene 检验评估各组方差是否相等。"
+      },
+      "scenario": {
+        "en": "Used before ANOVA or t-tests to check the homogeneity-of-variance assumption.",
+        "zh-CN": "用于 ANOVA 或 t 检验前检查方差齐性假设。"
+      },
+      "pitfall": {
+        "en": "It is sensitive to non-normality and sample size; use Welch methods when variances differ.",
+        "zh-CN": "它对非正态与样本量敏感；方差不齐时应使用 Welch 方法。"
+      },
+      "sentence": {
+        "en": "Levene's test indicated no significant departure from variance homogeneity (P = 0.34).",
+        "zh-CN": "Levene 检验未显示方差齐性显著偏离（P = 0.34）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/levene-test/",
+        "en": "https://global.jikeyan.cn/en/glossary/levene-test/"
+      }
+    },
+    {
+      "slug": "welch-t-test",
+      "category": "hypothesis",
+      "term": "Welch's t-test",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Welch t 检验",
+        "en": "Welch's t-test",
+        "ja": "Welch の t 検定",
+        "es": "Prueba t de Welch",
+        "de": "Welch-t-Test",
+        "ko": "웰치 t 검정",
+        "fr": "Test t de Welch",
+        "pt": "Teste t de Welch"
+      },
+      "formula": "t = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)",
+      "definition": {
+        "en": "Welch's t-test compares two independent means without assuming equal variances.",
+        "zh-CN": "Welch t 检验比较两个独立均值，不假设方差相等。"
+      },
+      "scenario": {
+        "en": "Used for two-group continuous comparisons when variances may differ.",
+        "zh-CN": "用于方差可能不同的两组连续变量比较。"
+      },
+      "pitfall": {
+        "en": "Report Welch degrees of freedom and do not switch to Student's t-test solely based on a variance test.",
+        "zh-CN": "应报告 Welch 自由度；不要仅凭方差检验结果切换为 Student t 检验。"
+      },
+      "sentence": {
+        "en": "Welch's t-test was used because the group variances were unequal.",
+        "zh-CN": "由于组间方差不等，采用 Welch t 检验。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/welch-t-test/",
+        "en": "https://global.jikeyan.cn/en/glossary/welch-t-test/"
+      }
+    },
+    {
+      "slug": "ancova",
+      "category": "hypothesis",
+      "term": "Analysis of covariance",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "协方差分析",
+        "en": "Analysis of covariance",
+        "ja": "共分散分析",
+        "es": "Análisis de covarianza",
+        "de": "Kovarianzanalyse",
+        "ko": "공분산분석",
+        "fr": "Analyse de covariance",
+        "pt": "Análise de covariância"
+      },
+      "formula": "Y = β₀ + β₁group + β₂baseline + ε",
+      "definition": {
+        "en": "Analysis of covariance compares group means while adjusting for continuous covariates such as baseline values.",
+        "zh-CN": "协方差分析在比较组均值时校正基线值等连续协变量。"
+      },
+      "scenario": {
+        "en": "Used in trials and observational studies to improve precision and adjust for baseline imbalance.",
+        "zh-CN": "用于试验与观察性研究，提高精确度并校正基线不平衡。"
+      },
+      "pitfall": {
+        "en": "Do not adjust for post-randomisation variables affected by treatment; check the homogeneity of regression slopes.",
+        "zh-CN": "不要校正受治疗影响的随机化后变量；应检查回归斜率同质性。"
+      },
+      "sentence": {
+        "en": "ANCOVA adjusted for baseline score and centre was used for the primary comparison.",
+        "zh-CN": "主要比较采用校正基线评分与中心的协方差分析。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/ancova/",
+        "en": "https://global.jikeyan.cn/en/glossary/ancova/"
+      }
+    },
+    {
+      "slug": "repeated-measures-anova",
+      "category": "hypothesis",
+      "term": "Repeated-measures ANOVA",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "重复测量方差分析",
+        "en": "Repeated-measures ANOVA",
+        "ja": "反復測定分散分析",
+        "es": "ANOVA de medidas repetidas",
+        "de": "Varianzanalyse mit Messwiederholung",
+        "ko": "반복측정 분산분석",
+        "fr": "ANOVA à mesures répétées",
+        "pt": "ANOVA de medidas repetidas"
+      },
+      "formula": "F = MS_time / MS_error within subjects",
+      "definition": {
+        "en": "Repeated-measures ANOVA compares means across three or more time points or conditions measured in the same participants.",
+        "zh-CN": "重复测量方差分析比较同一参与者在三个或以上时间点或条件下的均值。"
+      },
+      "scenario": {
+        "en": "Used for longitudinal continuous outcomes with complete or balanced data.",
+        "zh-CN": "用于数据完整或平衡的纵向连续结局。"
+      },
+      "pitfall": {
+        "en": "Sphericity must be checked; missing data and unbalanced designs are better handled by mixed models.",
+        "zh-CN": "应检查球形性；缺失数据与非平衡设计更适合混合模型。"
+      },
+      "sentence": {
+        "en": "Repeated-measures ANOVA showed a significant time-by-group interaction.",
+        "zh-CN": "重复测量方差分析显示时间与组别交互作用显著。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/repeated-measures-anova/",
+        "en": "https://global.jikeyan.cn/en/glossary/repeated-measures-anova/"
+      }
+    },
+    {
+      "slug": "friedman-test",
+      "category": "hypothesis",
+      "term": "Friedman test",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Friedman 检验",
+        "en": "Friedman test",
+        "ja": "Friedman 検定",
+        "es": "Prueba de Friedman",
+        "de": "Friedman-Test",
+        "ko": "프리드먼 검정",
+        "fr": "Test de Friedman",
+        "pt": "Teste de Friedman"
+      },
+      "formula": "χ²_F = 12/(nk(k+1)) Σ R_j² − 3n(k+1)",
+      "definition": {
+        "en": "The Friedman test compares three or more related samples using ranks, the nonparametric analogue of repeated-measures ANOVA.",
+        "zh-CN": "Friedman 检验利用秩比较三个或以上相关样本，是重复测量方差分析的非参数对应方法。"
+      },
+      "scenario": {
+        "en": "Used for repeated ordinal or non-normal continuous outcomes.",
+        "zh-CN": "用于重复有序或非正态连续结局。"
+      },
+      "pitfall": {
+        "en": "A significant result requires post-hoc pairwise tests with multiplicity control; it does not identify which conditions differ.",
+        "zh-CN": "显著结果需进行带多重性控制的事后两两比较；它不能指出哪些条件不同。"
+      },
+      "sentence": {
+        "en": "The Friedman test showed a significant change across the four time points (P = 0.008).",
+        "zh-CN": "Friedman 检验显示四个时间点之间变化显著（P = 0.008）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/friedman-test/",
+        "en": "https://global.jikeyan.cn/en/glossary/friedman-test/"
+      }
+    },
+    {
+      "slug": "mcnemar-test",
+      "category": "hypothesis",
+      "term": "McNemar's test",
+      "abbreviations": [
+        "McNemar"
+      ],
+      "names": {
+        "zh-CN": "McNemar 检验",
+        "en": "McNemar's test",
+        "ja": "McNemar 検定",
+        "es": "Prueba de McNemar",
+        "de": "McNemar-Test",
+        "ko": "맥니마 검정",
+        "fr": "Test de McNemar",
+        "pt": "Teste de McNemar"
+      },
+      "formula": "χ² = (b − c)² / (b + c)",
+      "definition": {
+        "en": "McNemar's test compares paired binary outcomes, focusing on discordant pairs.",
+        "zh-CN": "McNemar 检验比较配对二分类结局，重点关注不一致对。"
+      },
+      "scenario": {
+        "en": "Used for before–after binary measurements or matched case-control pairs.",
+        "zh-CN": "用于前后二分类测量或匹配病例对照对。"
+      },
+      "pitfall": {
+        "en": "Use the exact version with small discordant counts; concordant pairs do not contribute to the test.",
+        "zh-CN": "不一致对数较少时应使用精确版本；一致对不参与检验。"
+      },
+      "sentence": {
+        "en": "McNemar's test showed a significant change in the proportion of positive results (P = 0.02).",
+        "zh-CN": "McNemar 检验显示阳性结果比例显著变化（P = 0.02）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/mcnemar-test/",
+        "en": "https://global.jikeyan.cn/en/glossary/mcnemar-test/"
+      }
+    },
+    {
+      "slug": "cochran-q",
+      "category": "hypothesis",
+      "term": "Cochran's Q test",
+      "abbreviations": [
+        "Cochran Q"
+      ],
+      "names": {
+        "zh-CN": "Cochran's Q 检验",
+        "en": "Cochran's Q test",
+        "ja": "Cochran の Q 検定",
+        "es": "Prueba Q de Cochran",
+        "de": "Cochran-Q-Test",
+        "ko": "코크란 Q 검정",
+        "fr": "Test Q de Cochran",
+        "pt": "Teste Q de Cochran"
+      },
+      "formula": "Q = (k−1) [kΣT_j² − (ΣT_j)²] / (kΣB_i − ΣB_i²)",
+      "definition": {
+        "en": "Cochran's Q test compares three or more related binary outcomes, extending McNemar's test.",
+        "zh-CN": "Cochran's Q 检验比较三个或以上相关二分类结局，是 McNemar 检验的扩展。"
+      },
+      "scenario": {
+        "en": "Used for repeated binary measurements in the same participants.",
+        "zh-CN": "用于同一参与者的重复二分类测量。"
+      },
+      "pitfall": {
+        "en": "It only tests an overall difference; use post-hoc McNemar tests with correction to locate differences.",
+        "zh-CN": "它只检验总体差异；应使用带校正的事后 McNemar 检验定位差异。"
+      },
+      "sentence": {
+        "en": "Cochran's Q test indicated a significant difference across the three assessment points.",
+        "zh-CN": "Cochran's Q 检验显示三个评估点之间存在显著差异。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/cochran-q/",
+        "en": "https://global.jikeyan.cn/en/glossary/cochran-q/"
+      }
+    },
+    {
+      "slug": "mantel-haenszel",
+      "category": "meta",
+      "term": "Mantel–Haenszel estimator",
+      "abbreviations": [
+        "Mantel-Haenszel"
+      ],
+      "names": {
+        "zh-CN": "Mantel–Haenszel 估计",
+        "en": "Mantel–Haenszel estimator",
+        "ja": "Mantel–Haenszel 推定量",
+        "es": "Estimador de Mantel–Haenszel",
+        "de": "Mantel–Haenszel-Schätzer",
+        "ko": "Mantel–Haenszel 추정량",
+        "fr": "Estimateur de Mantel–Haenszel",
+        "pt": "Estimador de Mantel–Haenszel"
+      },
+      "formula": "OR_MH = Σ(a_i d_i / n_i) / Σ(b_i c_i / n_i)",
+      "definition": {
+        "en": "The Mantel–Haenszel estimator pools stratum-specific effect estimates into a summary effect, commonly for odds ratios.",
+        "zh-CN": "Mantel–Haenszel 估计将各分层效应估计合并为汇总效应，常用于比值比。"
+      },
+      "scenario": {
+        "en": "Used in stratified analyses and meta-analyses of binary outcomes.",
+        "zh-CN": "用于二分类结局的分层分析与 Meta 分析。"
+      },
+      "pitfall": {
+        "en": "It assumes a common effect across strata; test homogeneity and report the stratification variables.",
+        "zh-CN": "它假设各分层效应相同；应检验同质性并报告分层变量。"
+      },
+      "sentence": {
+        "en": "A Mantel–Haenszel pooled odds ratio was calculated across study strata.",
+        "zh-CN": "跨研究分层计算了 Mantel–Haenszel 合并比值比。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/mantel-haenszel/",
+        "en": "https://global.jikeyan.cn/en/glossary/mantel-haenszel/"
+      }
+    },
+    {
+      "slug": "breslow-day",
+      "category": "meta",
+      "term": "Breslow–Day test",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "Breslow–Day 检验",
+        "en": "Breslow–Day test",
+        "ja": "Breslow–Day 検定",
+        "es": "Prueba de Breslow–Day",
+        "de": "Breslow–Day-Test",
+        "ko": "브레슬로–데이 검정",
+        "fr": "Test de Breslow–Day",
+        "pt": "Teste de Breslow–Day"
+      },
+      "formula": "test of homogeneity of OR across strata",
+      "definition": {
+        "en": "The Breslow–Day test assesses whether odds ratios are homogeneous across strata.",
+        "zh-CN": "Breslow–Day 检验评估各分层比值比是否同质。"
+      },
+      "scenario": {
+        "en": "Used before pooling stratified odds ratios to check effect modification.",
+        "zh-CN": "用于合并分层比值比前检查效应修饰。"
+      },
+      "pitfall": {
+        "en": "It has low power with few strata and is sensitive to sparse data; interpret alongside clinical plausibility.",
+        "zh-CN": "分层较少时效能低，且对稀疏数据敏感；应结合临床合理性解释。"
+      },
+      "sentence": {
+        "en": "The Breslow–Day test did not indicate significant heterogeneity across strata (P = 0.18).",
+        "zh-CN": "Breslow–Day 检验未显示各分层存在显著异质性（P = 0.18）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/breslow-day/",
+        "en": "https://global.jikeyan.cn/en/glossary/breslow-day/"
+      }
+    },
+    {
+      "slug": "diagnostic-odds-ratio",
+      "category": "diagnostic",
+      "term": "Diagnostic odds ratio",
+      "abbreviations": [
+        "DOR"
+      ],
+      "names": {
+        "zh-CN": "诊断比值比",
+        "en": "Diagnostic odds ratio",
+        "ja": "診断オッズ比",
+        "es": "Razón de momios diagnóstica",
+        "de": "Diagnostische Odds Ratio",
+        "ko": "진단 교차비",
+        "fr": "Rapport de cotes diagnostique",
+        "pt": "Razão de chances diagnóstica"
+      },
+      "formula": "DOR = (TP/FN) / (FP/TN) = LR⁺ / LR⁻",
+      "definition": {
+        "en": "The diagnostic odds ratio summarises the overall discriminatory performance of a test as the ratio of positive to negative likelihood ratios.",
+        "zh-CN": "诊断比值比以阳性与阴性似然比之比，汇总诊断试验的总体区分性能。"
+      },
+      "scenario": {
+        "en": "Used in diagnostic accuracy meta-analyses as a single summary measure.",
+        "zh-CN": "用于诊断准确性 Meta 分析，作为单一汇总指标。"
+      },
+      "pitfall": {
+        "en": "DOR depends on the threshold and can be high despite poor sensitivity or specificity; report both.",
+        "zh-CN": "DOR 取决于阈值，即使灵敏度或特异度较差也可能很高；应同时报告两者。"
+      },
+      "sentence": {
+        "en": "The pooled diagnostic odds ratio was 12.6 (95% CI 8.4–18.9).",
+        "zh-CN": "合并诊断比值比为 12.6（95% CI 8.4–18.9）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/diagnostic-odds-ratio/",
+        "en": "https://global.jikeyan.cn/en/glossary/diagnostic-odds-ratio/"
+      }
+    },
+    {
+      "slug": "likelihood-ratio",
+      "category": "diagnostic",
+      "term": "Likelihood ratio",
+      "abbreviations": [
+        "LR"
+      ],
+      "names": {
+        "zh-CN": "似然比",
+        "en": "Likelihood ratio",
+        "ja": "尤度比",
+        "es": "Razón de verosimilitud",
+        "de": "Likelihood-Ratio",
+        "ko": "우도비",
+        "fr": "Rapport de vraisemblance",
+        "pt": "Razão de verossimilhança"
+      },
+      "formula": "LR⁺ = Se/(1−Sp); LR⁻ = (1−Se)/Sp",
+      "definition": {
+        "en": "Positive and negative likelihood ratios quantify how much a test result changes the odds of disease.",
+        "zh-CN": "阳性与阴性似然比量化检测结果改变患病比值的程度。"
+      },
+      "scenario": {
+        "en": "Used to translate sensitivity and specificity into post-test probability at a given pre-test probability.",
+        "zh-CN": "用于在给定检验前概率下，将灵敏度与特异度转化为检验后概率。"
+      },
+      "pitfall": {
+        "en": "LRs are threshold-specific and assume stable sensitivity/specificity; they are not direct probabilities.",
+        "zh-CN": "似然比具有阈值特异性并假设灵敏度/特异度稳定；它们不是直接概率。"
+      },
+      "sentence": {
+        "en": "The positive likelihood ratio was 9.1, substantially increasing the post-test probability of disease.",
+        "zh-CN": "阳性似然比为 9.1，显著提高检验后患病概率。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/likelihood-ratio/",
+        "en": "https://global.jikeyan.cn/en/glossary/likelihood-ratio/"
+      }
+    },
+    {
+      "slug": "youden-index",
+      "category": "diagnostic",
+      "term": "Youden index",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "约登指数",
+        "en": "Youden index",
+        "ja": "Youden 指数",
+        "es": "Índice de Youden",
+        "de": "Youden-Index",
+        "ko": "유든 지수",
+        "fr": "Indice de Youden",
+        "pt": "Índice de Youden"
+      },
+      "formula": "J = Se + Sp − 1",
+      "definition": {
+        "en": "The Youden index identifies the threshold that maximises the sum of sensitivity and specificity minus one.",
+        "zh-CN": "约登指数寻找使灵敏度与特异度之和减一最大的阈值。"
+      },
+      "scenario": {
+        "en": "Used to select an optimal cut-off in ROC analysis when sensitivity and specificity are equally weighted.",
+        "zh-CN": "用于 ROC 分析中灵敏度与特异度等权时选择最佳截断值。"
+      },
+      "pitfall": {
+        "en": "The optimal statistical cut-off may not be clinically optimal; consider consequences of false positives and false negatives.",
+        "zh-CN": "统计最佳截断值未必是临床最佳；应考虑假阳性与假阴性的后果。"
+      },
+      "sentence": {
+        "en": "The Youden-optimal cut-off yielded a sensitivity of 78% and a specificity of 84%.",
+        "zh-CN": "约登最佳截断值的灵敏度为 78%，特异度为 84%。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/youden-index/",
+        "en": "https://global.jikeyan.cn/en/glossary/youden-index/"
+      }
+    },
+    {
+      "slug": "brier-score",
+      "category": "prediction",
+      "term": "Brier score",
+      "abbreviations": [
+        "Brier"
+      ],
+      "names": {
+        "zh-CN": "Brier 评分",
+        "en": "Brier score",
+        "ja": "Brier スコア",
+        "es": "Puntuación de Brier",
+        "de": "Brier-Score",
+        "ko": "브라이어 점수",
+        "fr": "Score de Brier",
+        "pt": "Escore de Brier"
+      },
+      "formula": "BS = (1/N) Σ (p_i − y_i)²",
+      "definition": {
+        "en": "The Brier score measures the mean squared difference between predicted probabilities and observed binary outcomes.",
+        "zh-CN": "Brier 评分衡量预测概率与观察二分类结局之间的均方误差。"
+      },
+      "scenario": {
+        "en": "Used to evaluate overall prediction accuracy, combining calibration and discrimination.",
+        "zh-CN": "用于评价预测的总体准确性，综合校准度与区分度。"
+      },
+      "pitfall": {
+        "en": "Lower is better, but the score depends on outcome prevalence; report a reference or null-model Brier score.",
+        "zh-CN": "数值越低越好，但评分依赖结局患病率；应报告参照或零模型 Brier 评分。"
+      },
+      "sentence": {
+        "en": "The model had a Brier score of 0.14, better than the null model's 0.18.",
+        "zh-CN": "该模型的 Brier 评分为 0.14，优于零模型的 0.18。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/brier-score/",
+        "en": "https://global.jikeyan.cn/en/glossary/brier-score/"
+      }
+    },
+    {
+      "slug": "nnh",
+      "category": "effect",
+      "term": "Number needed to harm",
+      "abbreviations": [
+        "NNH"
+      ],
+      "names": {
+        "zh-CN": "需伤害人数",
+        "en": "Number needed to harm",
+        "ja": "有害必要数",
+        "es": "Número necesario para dañar",
+        "de": "Number Needed to Harm",
+        "ko": "해 필요 인원",
+        "fr": "Nombre de sujets à traiter pour nuire",
+        "pt": "Número necessário para causar dano"
+      },
+      "formula": "NNH = 1 / ARI",
+      "definition": {
+        "en": "The number needed to harm is the average number of participants treated for one additional adverse outcome.",
+        "zh-CN": "需伤害人数是导致一名额外不良结局所需平均治疗的人数。"
+      },
+      "scenario": {
+        "en": "Used to communicate harms alongside benefits in evidence synthesis and shared decision-making.",
+        "zh-CN": "用于证据汇总与共同决策中，与获益一起传达伤害。"
+      },
+      "pitfall": {
+        "en": "NNH depends on baseline risk and follow-up duration; report the specific harm and time frame.",
+        "zh-CN": "NNH 取决于基线风险与随访时长；应报告具体伤害与时间范围。"
+      },
+      "sentence": {
+        "en": "The absolute increase in serious adverse events was 2%, corresponding to a number needed to harm of 50.",
+        "zh-CN": "严重不良事件绝对增加 2%，对应需伤害人数为 50。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/nnh/",
+        "en": "https://global.jikeyan.cn/en/glossary/nnh/"
+      }
+    },
+    {
+      "slug": "absolute-risk-reduction",
+      "category": "effect",
+      "term": "Absolute risk reduction",
+      "abbreviations": [
+        "ARR"
+      ],
+      "names": {
+        "zh-CN": "绝对风险降低",
+        "en": "Absolute risk reduction",
+        "ja": "絶対リスク減少",
+        "es": "Reducción absoluta del riesgo",
+        "de": "Absolute Risikoreduktion",
+        "ko": "절대위험 감소",
+        "fr": "Réduction absolue du risque",
+        "pt": "Redução absoluta do risco"
+      },
+      "formula": "ARR = CER − EER",
+      "definition": {
+        "en": "Absolute risk reduction is the arithmetic difference in event risk between the control and intervention groups.",
+        "zh-CN": "绝对风险降低是对照组与干预组事件风险之间的算术差。"
+      },
+      "scenario": {
+        "en": "Used to express clinical benefit on the absolute scale, independent of baseline risk.",
+        "zh-CN": "用于在绝对尺度上表达临床获益，独立于基线风险。"
+      },
+      "pitfall": {
+        "en": "ARR alone lacks a time dimension; always state the follow-up period and baseline risk.",
+        "zh-CN": "ARR 本身缺少时间维度；必须说明随访期与基线风险。"
+      },
+      "sentence": {
+        "en": "The absolute risk reduction was 4.2 percentage points over 12 months.",
+        "zh-CN": "12 个月内的绝对风险降低为 4.2 个百分点。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/absolute-risk-reduction/",
+        "en": "https://global.jikeyan.cn/en/glossary/absolute-risk-reduction/"
+      }
+    },
+    {
+      "slug": "relative-risk-reduction",
+      "category": "effect",
+      "term": "Relative risk reduction",
+      "abbreviations": [
+        "RRR"
+      ],
+      "names": {
+        "zh-CN": "相对风险降低",
+        "en": "Relative risk reduction",
+        "ja": "相対リスク減少",
+        "es": "Reducción relativa del riesgo",
+        "de": "Relative Risikoreduktion",
+        "ko": "상대위험 감소",
+        "fr": "Réduction relative du risque",
+        "pt": "Redução relativa do risco"
+      },
+      "formula": "RRR = (CER − EER) / CER = 1 − RR",
+      "definition": {
+        "en": "Relative risk reduction expresses the proportional reduction in event risk compared with the control group.",
+        "zh-CN": "相对风险降低表达相对于对照组事件风险的比例下降。"
+      },
+      "scenario": {
+        "en": "Used to communicate treatment effect on a relative scale, often alongside ARR.",
+        "zh-CN": "用于以相对尺度传达治疗效果，通常与 ARR 并列。"
+      },
+      "pitfall": {
+        "en": "A large RRR can correspond to a tiny absolute benefit when baseline risk is low; never report RRR alone.",
+        "zh-CN": "基线风险很低时，较大的 RRR 可能对应极小的绝对获益；不要单独报告 RRR。"
+      },
+      "sentence": {
+        "en": "The relative risk reduction was 28%, with an absolute risk reduction of 3.1 percentage points.",
+        "zh-CN": "相对风险降低为 28%，绝对风险降低为 3.1 个百分点。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/relative-risk-reduction/",
+        "en": "https://global.jikeyan.cn/en/glossary/relative-risk-reduction/"
+      }
+    },
+    {
+      "slug": "incidence-rate-ratio",
+      "category": "effect",
+      "term": "Incidence rate ratio",
+      "abbreviations": [
+        "IRR"
+      ],
+      "names": {
+        "zh-CN": "发病率比",
+        "en": "Incidence rate ratio",
+        "ja": "発生率比",
+        "es": "Razón de tasas de incidencia",
+        "de": "Inzidenzratenverhältnis",
+        "ko": "발생률비",
+        "fr": "Rapport de taux d'incidence",
+        "pt": "Razão de taxas de incidência"
+      },
+      "formula": "IRR = (events₁/person-time₁) / (events₀/person-time₀)",
+      "definition": {
+        "en": "The incidence rate ratio compares the rate of events per unit of person-time between two groups.",
+        "zh-CN": "发病率比比较两组单位人时内的事件发生率。"
+      },
+      "scenario": {
+        "en": "Used in cohort studies and Poisson or negative binomial regression.",
+        "zh-CN": "用于队列研究以及 Poisson 或负二项回归。"
+      },
+      "pitfall": {
+        "en": "Person-time must be measured consistently; the IRR is not a risk ratio when follow-up differs.",
+        "zh-CN": "人时测量必须一致；随访不同时 IRR 不是风险比。"
+      },
+      "sentence": {
+        "en": "The incidence rate ratio was 0.64 (95% CI 0.51–0.80) after adjustment.",
+        "zh-CN": "校正后发病率比为 0.64（95% CI 0.51–0.80）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/incidence-rate-ratio/",
+        "en": "https://global.jikeyan.cn/en/glossary/incidence-rate-ratio/"
+      }
+    },
+    {
+      "slug": "person-years",
+      "category": "effect",
+      "term": "Person-years",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "人年",
+        "en": "Person-years",
+        "ja": "人年",
+        "es": "Personas-año",
+        "de": "Personenjahre",
+        "ko": "인년",
+        "fr": "Personnes-années",
+        "pt": "Pessoas-ano"
+      },
+      "formula": "person-years = Σ follow-up time at risk",
+      "definition": {
+        "en": "Person-years summarise total time at risk across participants and are the denominator for incidence rates.",
+        "zh-CN": "人年汇总参与者的总风险时间，是发病率的计算分母。"
+      },
+      "scenario": {
+        "en": "Used in cohort studies and vital statistics to calculate incidence density.",
+        "zh-CN": "用于队列研究与生命统计，计算发病密度。"
+      },
+      "pitfall": {
+        "en": "Time after the outcome or censoring must not be counted; report how person-time was accrued.",
+        "zh-CN": "结局发生或删失后的时间不应计入；应报告人时如何累积。"
+      },
+      "sentence": {
+        "en": "During 12,400 person-years of follow-up, 186 incident cases occurred.",
+        "zh-CN": "在 12,400 人年的随访中，发生 186 例新发病例。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/person-years/",
+        "en": "https://global.jikeyan.cn/en/glossary/person-years/"
+      }
+    },
+    {
+      "slug": "standardized-mortality-ratio",
+      "category": "effect",
+      "term": "Standardised mortality ratio",
+      "abbreviations": [
+        "SMR"
+      ],
+      "names": {
+        "zh-CN": "标准化死亡比",
+        "en": "Standardised mortality ratio",
+        "ja": "標準化死亡比",
+        "es": "Razón de mortalidad estandarizada",
+        "de": "Standardisierte Mortalitätsratio",
+        "ko": "표준화 사망비",
+        "fr": "Ratio de mortalité standardisé",
+        "pt": "Razão de mortalidade padronizada"
+      },
+      "formula": "SMR = observed deaths / expected deaths",
+      "definition": {
+        "en": "The standardised mortality ratio compares observed deaths in a cohort with the number expected from reference rates.",
+        "zh-CN": "标准化死亡比将队列中观察到的死亡数与参照率预期死亡数进行比较。"
+      },
+      "scenario": {
+        "en": "Used in occupational and population cohorts to adjust for age and sex structure.",
+        "zh-CN": "用于职业与人群队列，校正年龄与性别构成。"
+      },
+      "pitfall": {
+        "en": "The SMR depends on the reference population and can hide healthy-worker effects; report the standard population.",
+        "zh-CN": "SMR 依赖参照人群，并可能掩盖健康工人效应；应报告标准人群。"
+      },
+      "sentence": {
+        "en": "The standardised mortality ratio was 1.18 (95% CI 1.05–1.32).",
+        "zh-CN": "标准化死亡比为 1.18（95% CI 1.05–1.32）。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/standardized-mortality-ratio/",
+        "en": "https://global.jikeyan.cn/en/glossary/standardized-mortality-ratio/"
+      }
+    },
+    {
+      "slug": "prevalence-vs-incidence",
+      "category": "effect",
+      "term": "Prevalence versus incidence",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "患病率与发病率",
+        "en": "Prevalence versus incidence",
+        "ja": "有病率と発生率",
+        "es": "Prevalencia frente a incidencia",
+        "de": "Prävalenz versus Inzidenz",
+        "ko": "유병률과 발생률",
+        "fr": "Prévalence versus incidence",
+        "pt": "Prevalência versus incidência"
+      },
+      "formula": "prevalence = cases / population; incidence = new cases / person-time",
+      "definition": {
+        "en": "Prevalence is the proportion of existing cases at a point or period, while incidence is the rate of new cases over time.",
+        "zh-CN": "患病率是某一时点或时期现有病例的比例，发病率是随时间出现新病例的率。"
+      },
+      "scenario": {
+        "en": "Used to distinguish burden from risk when describing disease frequency.",
+        "zh-CN": "用于描述疾病频率时区分疾病负担与新发风险。"
+      },
+      "pitfall": {
+        "en": "Prevalence depends on both incidence and duration; do not use it as a risk measure in causal comparisons.",
+        "zh-CN": "患病率同时取决于发病率与病程；不要在因果比较中把它当作风险指标。"
+      },
+      "sentence": {
+        "en": "The point prevalence was 8%, while the annual incidence was 1.2 per 100 person-years.",
+        "zh-CN": "时点患病率为 8%，年发病率为每 100 人年 1.2 例。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/prevalence-vs-incidence/",
+        "en": "https://global.jikeyan.cn/en/glossary/prevalence-vs-incidence/"
+      }
+    },
+    {
+      "slug": "ecological-fallacy",
+      "category": "causal",
+      "term": "Ecological fallacy",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "生态学谬误",
+        "en": "Ecological fallacy",
+        "ja": "生態学的誤謬",
+        "es": "Falacia ecológica",
+        "de": "Ökologischer Fehlschluss",
+        "ko": "생태학적 오류",
+        "fr": "Sophisme écologique",
+        "pt": "Falácia ecológica"
+      },
+      "formula": "group-level association ≠ individual-level association",
+      "definition": {
+        "en": "The ecological fallacy is the error of inferring individual-level associations from group-level data.",
+        "zh-CN": "生态学谬误是从群体水平数据推断个体水平关联的错误。"
+      },
+      "scenario": {
+        "en": "Relevant when interpreting geographic, hospital-level or national aggregate analyses.",
+        "zh-CN": "在解释地理、医院或国家层面汇总分析时尤为重要。"
+      },
+      "pitfall": {
+        "en": "Group averages cannot support individual risk predictions; use individual-level data when individual inference is needed.",
+        "zh-CN": "群体均值不能支持个体风险预测；需要个体推断时应使用个体数据。"
+      },
+      "sentence": {
+        "en": "Because the analysis used regional averages, the results should not be interpreted at the individual level.",
+        "zh-CN": "由于分析使用地区平均值，结果不应在个体水平解释。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/ecological-fallacy/",
+        "en": "https://global.jikeyan.cn/en/glossary/ecological-fallacy/"
+      }
+    },
+    {
+      "slug": "simpsons-paradox",
+      "category": "causal",
+      "term": "Simpson's paradox",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "辛普森悖论",
+        "en": "Simpson's paradox",
+        "ja": "シンプソンのパラドックス",
+        "es": "Paradoja de Simpson",
+        "de": "Simpsons Paradoxon",
+        "ko": "심슨의 역설",
+        "fr": "Paradoxe de Simpson",
+        "pt": "Paradoxo de Simpson"
+      },
+      "formula": "pooled association can reverse within strata",
+      "definition": {
+        "en": "Simpson's paradox occurs when an association in aggregated data reverses or disappears after stratification.",
+        "zh-CN": "辛普森悖论指汇总数据中的关联在分层后反转或消失。"
+      },
+      "scenario": {
+        "en": "Relevant when a confounding variable is unevenly distributed across groups.",
+        "zh-CN": "在混杂变量于组间分布不均时尤为重要。"
+      },
+      "pitfall": {
+        "en": "Always inspect stratum-specific effects and adjust for the confounder; do not report only the crude association.",
+        "zh-CN": "应检查各分层效应并校正混杂；不要只报告粗关联。"
+      },
+      "sentence": {
+        "en": "The crude association reversed after stratification by baseline risk, illustrating Simpson's paradox.",
+        "zh-CN": "按基线风险分层后粗关联发生反转，体现了辛普森悖论。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/simpsons-paradox/",
+        "en": "https://global.jikeyan.cn/en/glossary/simpsons-paradox/"
+      }
+    },
+    {
+      "slug": "regression-to-the-mean",
+      "category": "causal",
+      "term": "Regression to the mean",
+      "abbreviations": [],
+      "names": {
+        "zh-CN": "均值回归",
+        "en": "Regression to the mean",
+        "ja": "平均への回帰",
+        "es": "Regresión a la media",
+        "de": "Regression zur Mitte",
+        "ko": "평균으로의 회귀",
+        "fr": "Régression vers la moyenne",
+        "pt": "Regressão à média"
+      },
+      "formula": "extreme baseline → less extreme follow-up",
+      "definition": {
+        "en": "Regression to the mean is the tendency of extreme measurements to move closer to the average on remeasurement.",
+        "zh-CN": "均值回归是指极端测量值在重复测量时趋向平均值的现象。"
+      },
+      "scenario": {
+        "en": "Relevant in before–after studies that select participants based on extreme baseline values.",
+        "zh-CN": "在根据极端基线值选择参与者的前后对照研究中尤为重要。"
+      },
+      "pitfall": {
+        "en": "Without a control group, improvement may reflect regression to the mean rather than treatment; use randomised or matched controls.",
+        "zh-CN": "没有对照组时，改善可能反映均值回归而非治疗效应；应使用随机或匹配对照。"
+      },
+      "sentence": {
+        "en": "A parallel control group was included to distinguish treatment effect from regression to the mean.",
+        "zh-CN": "设置平行对照组以区分治疗效应与均值回归。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/regression-to-the-mean/",
+        "en": "https://global.jikeyan.cn/en/glossary/regression-to-the-mean/"
+      }
+    },
+    {
+      "slug": "open-access-cc-by",
+      "category": "open",
+      "term": "CC BY 4.0 open access",
+      "abbreviations": [
+        "CC BY",
+        "CC-BY"
+      ],
+      "names": {
+        "zh-CN": "CC BY 4.0 开放获取",
+        "en": "CC BY 4.0 open access",
+        "ja": "CC BY 4.0 オープンアクセス",
+        "es": "Acceso abierto CC BY 4.0",
+        "de": "CC BY 4.0 Open Access",
+        "ko": "CC BY 4.0 오픈 액세스",
+        "fr": "Libre accès CC BY 4.0",
+        "pt": "Acesso aberto CC BY 4.0"
+      },
+      "formula": "CC BY 4.0: reuse with attribution",
+      "definition": {
+        "en": "CC BY 4.0 is an open licence that permits sharing and adaptation for any purpose provided appropriate attribution is given.",
+        "zh-CN": "CC BY 4.0 是一种开放许可，允许在任何目的下共享与改编，前提是给予适当署名。"
+      },
+      "scenario": {
+        "en": "Used for open-access articles, datasets and educational materials that permit lawful reuse.",
+        "zh-CN": "用于允许合法复用的开放获取论文、数据集与教育材料。"
+      },
+      "pitfall": {
+        "en": "Open access does not always mean CC BY; check the licence, attribution requirements and third-party rights.",
+        "zh-CN": "开放获取不一定等于 CC BY；应检查许可、署名要求与第三方权利。"
+      },
+      "sentence": {
+        "en": "The article is distributed under the Creative Commons Attribution 4.0 International licence.",
+        "zh-CN": "本文依据知识共享署名 4.0 国际许可协议分发。"
+      },
+      "links": {
+        "zh": "https://jikeyan.cn/glossary/open-access-cc-by/",
+        "en": "https://global.jikeyan.cn/en/glossary/open-access-cc-by/"
+      }
+    }
+  ],
+  "compliance_note": "Educational methodology reference only. Definitions, formulas and example sentences are not medical diagnosis, treatment, prescribing advice or a substitute for a qualified statistician or clinician. No patient-level data are included."
+}

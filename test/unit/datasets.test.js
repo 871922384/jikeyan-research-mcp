@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read, readJson, parseCsv, ROOT } from './helpers.js';
-import { loadPhrasebank, loadDecisionTree, loadChecklists, loadShiftTemplates } from '../../src/lib/data.js';
+import { loadPhrasebank, loadDecisionTree, loadChecklists, loadShiftTemplates, loadGlossary, loadStudyProtocols } from '../../src/lib/data.js';
 import { matchRule } from '../../src/tools/recommend-clinical-stat.js';
 
 const SECTIONS = ['Abstract', 'Introduction', 'Methods', 'Ethics & Statistics', 'Results',
@@ -110,12 +110,51 @@ test('shift templates: >= 16 templates, valid codes, honest hours', () => {
   }
 });
 
+test('glossary dataset: 120 bilingual terms, 15 categories, formulas, pitfalls and first-party links', () => {
+  const corpus = loadGlossary();
+  assert.equal(corpus.license, 'CC-BY-4.0');
+  assert.equal(corpus.term_count, 120);
+  assert.equal(corpus.terms.length, 120);
+  assert.equal(new Set(corpus.terms.map(t => t.slug)).size, 120);
+  assert.equal(corpus.categories.length, 15);
+  const categoryIds = new Set(corpus.categories.map(c => c.id));
+  for (const term of corpus.terms) {
+    assert.ok(categoryIds.has(term.category), term.slug);
+    assert.ok(term.term && term.formula && term.pitfall && term.sentence, term.slug);
+    assert.ok(term.definition.en.length > 30 && term.definition['zh-CN'].length > 10, term.slug);
+    assert.equal(term.links.zh, `https://jikeyan.cn/glossary/${term.slug}/`);
+    assert.equal(term.links.en, `https://global.jikeyan.cn/en/glossary/${term.slug}/`);
+  }
+});
+
+test('study protocol blueprints: eight designs with PICO, standards, methods, bias controls and timelines', () => {
+  const corpus = loadStudyProtocols();
+  assert.equal(corpus.license, 'CC-BY-4.0');
+  assert.equal(corpus.blueprint_count, 8);
+  assert.equal(corpus.blueprints.length, 8);
+  assert.deepEqual(corpus.study_types.sort(), ['case_control', 'case_report', 'cohort', 'cross_sectional',
+    'diagnostic', 'meta_analysis', 'prediction_model', 'rct']);
+  for (const bp of corpus.blueprints) {
+    assert.ok(bp.name.en && bp.name.zh, bp.id);
+    assert.ok(Object.keys(bp.elements).length >= 5, bp.id);
+    assert.ok(bp.reporting_standard.id && bp.reporting_standard.official_url, bp.id);
+    assert.ok(Object.keys(bp.recommended_methods).length >= 1, bp.id);
+    assert.ok(bp.sample_size.entry.en && bp.sample_size.formula_hint.zh, bp.id);
+    assert.ok(bp.bias_controls.length >= 3, bp.id);
+    assert.ok(bp.timeline.typical_weeks > 0 && bp.timeline.phases.length >= 3, bp.id);
+    assert.ok(bp.links.tool_zh.startsWith('https://jikeyan.cn/tools/'), bp.id);
+    assert.ok(bp.links.guideline_en.startsWith('https://global.jikeyan.cn/en/checklists/'), bp.id);
+  }
+  assert.match(corpus.compliance_note, /research methodology planning only/i);
+});
+
 test('datasets/README.md: HuggingFace card frontmatter, fields, compliance and BibTeX', () => {
   const card = read('datasets/README.md');
   assert.ok(card.startsWith('---\n'));
   assert.match(card, /license:\s*\n\s*- cc-by-4\.0/);
   assert.match(card, /language:\s*\n\s*- en\s*\n\s*- zh/);
   assert.match(card, /num_examples: 128/);
+  assert.match(card, /version: 1\.2\.0/);
   assert.match(card, /@misc\{jikeyan_research_mcp_datasets_2026/);
   assert.match(card, /No patient data|compliance statement/i);
   assert.match(card, /Field reference/);

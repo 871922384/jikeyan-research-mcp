@@ -9,17 +9,20 @@ import * as lookup from '../../src/tools/lookup-doi-pmid.js';
 import * as oa from '../../src/tools/search-open-access.js';
 import * as timeline from '../../src/tools/generate-submission-timeline.js';
 import * as shift from '../../src/tools/generate-shift-cycle.js';
+import * as glossary from '../../src/tools/lookup-clinical-glossary.js';
+import * as protocol from '../../src/tools/design-clinical-study-protocol.js';
 import { validateLink } from '../../src/lib/links.js';
 import { loadShiftTemplates } from '../../src/lib/data.js';
 import { CROSSREF_FIXTURE, EPMC_FIXTURE, NCBI_FIXTURE, OA_FIXTURES, makeFetchMock } from './helpers.js';
 
-test('all 10 tools expose name, description, zod schema and run()', () => {
-  assert.equal(TOOLS.length, 10);
+test('all 12 tools expose name, description, zod schema and run()', () => {
+  assert.equal(TOOLS.length, 12);
   assert.deepEqual(TOOL_NAMES, [
     'recommend_clinical_stat', 'calculate_sample_size', 'search_sci_phrasebank',
     'reporting_checklist', 'lookup_doi_pmid', 'search_open_access',
     'generate_submission_timeline', 'generate_shift_cycle',
-    'search_oa_medical_journals', 'get_2027_holiday_shift_calendar'
+    'search_oa_medical_journals', 'get_2027_holiday_shift_calendar',
+    'lookup_clinical_glossary', 'design_clinical_study_protocol'
   ]);
   for (const tool of TOOLS) {
     assert.match(tool.name, /^[a-z0-9_]+$/);
@@ -333,4 +336,88 @@ test('generate_shift_cycle: 31-day maximum and .ics validation for every templat
     assert.ok(data.ics.validation.crlf, t.id);
     assert.equal(data.statistics.nominal_hours_per_full_cycle, t.estimated_hours_per_cycle, t.id);
   }
+});
+
+// --------------------------------------------------------------- tool 11 ---
+test('lookup_clinical_glossary: English, abbreviation, Chinese and p-value queries', () => {
+  const hr = glossary.run({ query: 'hazard ratio', limit: 5 }).data;
+  assert.equal(hr.dataset.term_count, 120);
+  assert.equal(hr.dataset.category_count, 15);
+  assert.equal(hr.results[0].slug, 'hazard-ratio');
+  assert.ok(hr.results[0].definition.includes('hazard'));
+  assert.ok(hr.results[0].formula.includes('HR'));
+  assert.ok(hr.results[0].pitfall.length > 20);
+  assert.ok(hr.results[0].manuscript_sentence.length > 20);
+  assert.equal(hr.results[0].links.zh, 'https://jikeyan.cn/glossary/hazard-ratio/');
+  assert.equal(hr.results[0].links.en, 'https://global.jikeyan.cn/en/glossary/hazard-ratio/');
+
+  assert.equal(glossary.run({ query: 'HR', limit: 1 }).data.results[0].slug, 'hazard-ratio');
+  assert.equal(glossary.run({ query: 'ITT', limit: 1 }).data.results[0].slug, 'intention-to-treat');
+  assert.equal(glossary.run({ query: 'CONSORT', limit: 1 }).data.results[0].slug, 'consort-2010');
+  assert.equal(glossary.run({ query: 'p-value', limit: 1 }).data.results[0].slug, 'p-value');
+  assert.equal(glossary.run({ query: '随机对照', limit: 1 }).data.results[0].slug, 'consort-2010');
+});
+
+test('lookup_clinical_glossary: Chinese output, category filter, limits and schema', () => {
+  const zh = glossary.run({ query: 'hazard ratio', lang: 'zh', limit: 1 }).data.results[0];
+  assert.match(zh.definition, /风险比/);
+  assert.match(zh.pitfall, /HR/);
+  assert.equal(zh.term_zh, '风险比');
+
+  const category = glossary.run({ query: 'ratio', category: 'effect', limit: 20 }).data;
+  assert.ok(category.total_matches > 0);
+  assert.ok(category.results.every(r => r.category.id === 'effect'));
+  assert.equal(glossary.inputSchema.parse({ query: 'x' }).limit, 5);
+  assert.equal(glossary.run({ query: 'zzzz-no-such-term' }).data.total_matches, 0);
+  assert.throws(() => glossary.run({ query: 'x', limit: 21 }), /less than or equal to 20|Invalid/);
+  assert.throws(() => glossary.run({ query: 'x', category: 'astrology' }), /Invalid|enum/i);
+  assert.throws(() => glossary.run({ query: 'x', extra: true }), /Unrecognized|Invalid/);
+  const { markdown } = glossary.run({ query: 'HR', limit: 1 });
+  assert.match(markdown, /^# Clinical glossary/);
+  assert.ok(markdown.includes('https://jikeyan.cn/glossary/hazard-ratio/'));
+});
+
+// --------------------------------------------------------------- tool 12 ---
+test('design_clinical_study_protocol: all eight designs map to the right reporting standard', () => {
+  const expected = {
+    rct: 'CONSORT', cohort: 'STROBE', case_control: 'STROBE', cross_sectional: 'STROBE',
+    diagnostic: 'STARD', meta_analysis: 'PRISMA', case_report: 'CARE', prediction_model: 'TRIPOD'
+  };
+  for (const [studyType, standard] of Object.entries(expected)) {
+    const { data, markdown } = protocol.run({ study_type: studyType });
+    assert.equal(data.study_type, studyType);
+    assert.equal(data.reporting_standard.id, standard, studyType);
+    assert.ok(data.name && data.design_family, studyType);
+    assert.ok(data.elements.population && data.elements.outcome, studyType);
+    assert.ok(data.statistical_methods.length > 20, studyType);
+    assert.ok(data.sample_size.entry && data.sample_size.formula_hint, studyType);
+    assert.ok(data.bias_controls.length >= 3, studyType);
+    assert.ok(data.timeline.typical_weeks > 0 && data.timeline.phases.length >= 3, studyType);
+    assert.ok(data.links.tool_zh.startsWith('https://jikeyan.cn/tools/'));
+    assert.ok(data.links.guideline_en.startsWith('https://global.jikeyan.cn/en/checklists/'));
+    assert.match(markdown, /protocol blueprint/);
+    assert.match(markdown, /科研方法学规划/);
+  }
+});
+
+test('design_clinical_study_protocol: outcome-type methods, Chinese output and schema', () => {
+  const rctSurvival = protocol.run({ study_type: 'rct', outcome_type: 'survival' }).data;
+  assert.equal(rctSurvival.outcome_type, 'survival');
+  assert.equal(rctSurvival.outcome_supported, true);
+  assert.match(rctSurvival.statistical_methods, /Cox|Kaplan/i);
+
+  const diagnostic = protocol.run({ study_type: 'diagnostic', outcome_type: 'diagnostic_accuracy' }).data;
+  assert.match(diagnostic.statistical_methods, /Sensitivity|ROC/i);
+
+  const zh = protocol.run({ study_type: 'cohort', lang: 'zh' }).data;
+  assert.match(zh.name, /队列/);
+  assert.match(zh.elements.population, /人群/);
+  assert.match(zh.compliance, /不构成医疗诊断/);
+
+  const fallback = protocol.run({ study_type: 'case_report', outcome_type: 'survival' }).data;
+  assert.equal(fallback.outcome_supported, false);
+  assert.ok(fallback.statistical_methods.length > 20);
+
+  assert.throws(() => protocol.run({ study_type: 'not_a_design' }), /Invalid|enum/i);
+  assert.throws(() => protocol.run({ study_type: 'rct', extra: true }), /Unrecognized|Invalid/);
 });

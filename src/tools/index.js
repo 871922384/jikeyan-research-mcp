@@ -8,6 +8,8 @@ import * as generateSubmissionTimeline from './generate-submission-timeline.js';
 import * as generateShiftCycle from './generate-shift-cycle.js';
 import * as searchOaMedicalJournals from './search-oa-medical-journals.js';
 import * as get2027HolidayShiftCalendar from './get-2027-holiday-shift-calendar.js';
+import * as lookupClinicalGlossary from './lookup-clinical-glossary.js';
+import * as designClinicalStudyProtocol from './design-clinical-study-protocol.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -19,7 +21,9 @@ export const TOOLS = [
   generateSubmissionTimeline,
   generateShiftCycle,
   searchOaMedicalJournals,
-  get2027HolidayShiftCalendar
+  get2027HolidayShiftCalendar,
+  lookupClinicalGlossary,
+  designClinicalStudyProtocol
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

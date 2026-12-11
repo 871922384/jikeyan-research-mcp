@@ -3,9 +3,9 @@ import { loadOaMedicalJournals } from '../lib/data.js';
 import { buildLink } from '../lib/links.js';
 
 export const name = 'search_oa_medical_journals';
-export const title = 'Offline search of 5,000 open-access medical journals';
+export const title = 'Offline search of 7,500 open-access medical journals';
 
-export const description = 'Search a bundled, offline index of 5,000 real DOAJ- and OpenAlex-listed open-access medical journals in well under a second, with no network access and no API key. Filter by journal title / ISSN keyword, one of 40 medical discipline slugs, an explicit no-APC (diamond / no article processing charge) flag, and a result limit of 1-50; results are ranked by OpenAlex works_count. Every hit carries validated first-party journal pages (https://jikeyan.cn/journals/<slug>/ and https://global.jikeyan.cn/en/journals/<slug>/), a one-click OA finder link and a submission-timeline link. Contains directory and open-access/APC metadata only: no commercial metrics, no Impact Factor, no Clarivate JCR, no CAS partition data, and no paywall circumvention.';
+export const description = 'Search a bundled, offline index of 7,500 real DOAJ- and OpenAlex-listed open-access medical journals in well under a second, with no network access and no API key. Filter by journal title / ISSN keyword, one of 41 medical discipline slugs, an explicit no-APC (diamond / no article processing charge) flag, and a result limit of 1-50; results are ranked by OpenAlex works_count. Every hit carries validated first-party journal pages (https://jikeyan.cn/journals/<slug>/ and https://global.jikeyan.cn/en/journals/<slug>/), a one-click OA finder link and a submission-timeline link. Contains directory and open-access/APC metadata only: no commercial metrics, no Impact Factor, no Clarivate JCR, no CAS partition data, and no paywall circumvention.';
 
 export const COMPLIANCE = 'Offline open-access directory metadata only: journal title, ISSN/eISSN, discipline tags, APC status and publication volume. No commercial metrics or citation-ranking data, no paywall circumvention and no full-text redistribution.';
 
@@ -17,7 +17,7 @@ export const inputSchema = z.object({
   query: z.string().trim().min(1).max(160).optional()
     .describe('Optional keyword matched case-insensitively against journal title, ISSN, eISSN and slug (for example "cardiology" or "2365-6271").'),
   subject: z.enum(SUBJECT_SLUGS).optional()
-    .describe('Optional medical discipline slug, one of the 40 facets in the dataset (for example medicine, oncology, nursing, public-health).'),
+    .describe('Optional medical discipline slug, one of the 41 facets in the dataset (for example medicine, oncology, nursing, public-health).'),
   no_apc_only: z.boolean().default(false)
     .describe('When true, keep only journals explicitly recorded as charging no article processing charge (has_apc = false). Unknown APC status is excluded.'),
   limit: z.number().int().min(1).max(50).default(10)
@@ -54,7 +54,7 @@ export function run(params = {}) {
   const input = inputSchema.parse(params);
   const needle = normalize(input.query);
   if (input.subject && !SUBJECT_BY_SLUG.has(input.subject)) {
-    throw new Error(`Unknown subject "${input.subject}". Use one of the 40 dataset facets.`);
+    throw new Error(`Unknown subject "${input.subject}". Use one of the 41 dataset facets.`);
   }
 
   const matched = corpus.journals.filter(journal => {

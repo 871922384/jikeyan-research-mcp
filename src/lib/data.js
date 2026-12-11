@@ -22,8 +22,10 @@ function datasets() {
       decisionTree: readJson('clinical-biostatistics-decision-tree.json'),
       checklists: readJson('clinical-reporting-checklists.json'),
       shiftTemplates: readJson('shift-work-cycle-templates.json'),
-      oaMedicalJournals: readJson('oa-medical-journals-5000.json'),
-      publicHolidays2027: readJson('public-holidays-2027-12countries.json')
+      oaMedicalJournals: readJson('oa-medical-journals-7500.json'),
+      publicHolidays2027: readJson('public-holidays-2027-12countries.json'),
+      glossary: readJson('clinical-research-glossary-120.json'),
+      studyProtocols: readJson('study-protocol-blueprints.json')
     };
   }
   return cache;
@@ -35,3 +37,5 @@ export const loadChecklists = () => datasets().checklists;
 export const loadShiftTemplates = () => datasets().shiftTemplates;
 export const loadOaMedicalJournals = () => datasets().oaMedicalJournals;
 export const loadPublicHolidays2027 = () => datasets().publicHolidays2027;
+export const loadGlossary = () => datasets().glossary;
+export const loadStudyProtocols = () => datasets().studyProtocols;

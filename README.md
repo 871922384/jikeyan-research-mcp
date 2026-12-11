@@ -1,8 +1,8 @@
 # jikeyan-research-mcp
 
-An **MIT-licensed, no-authentication, install-and-run MCP server** plus **six open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
+An **MIT-licensed, no-authentication, install-and-run MCP server** plus **eight open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
 
-10 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
+12 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
 
 ```bash
 npm install
@@ -111,7 +111,7 @@ Local checkout instead of npm:
 
 ---
 
-## The 10 tools
+## The 12 tools
 
 | # | Tool | What it does | Network |
 | --- | --- | --- | --- |
@@ -123,8 +123,10 @@ Local checkout instead of npm:
 | 6 | `search_open_access` | Legal OA literature search via Europe PMC + OpenAlex + DOAJ, with explicit source and licence tagging (e.g. CC-BY). | Public no-auth APIs |
 | 7 | `generate_submission_timeline` | ISO-dated, phase-labelled manuscript timeline from project name, study type, ethics/submission dates and strict milestones, plus validated `https://jikeyan.cn/tools/submission-timeline/` and `jikeyan://open/jikeyan` import links. | None |
 | 8 | `generate_shift_cycle` | 1–31 day rota from 21 global presets (or a custom cycle), per-shift counts, nominal hours, RFC 5545 `.ics`, and validated `https://jipaiban.junshian.cn/open/cycle` / `jipaiban://open/cycle` import links. | None |
-| 9 | `search_oa_medical_journals` | Offline, sub-second search of 5,000 real DOAJ + OpenAlex medical OA journals; filter by title/ISSN keyword, 40 discipline slugs, explicit no-APC status and limit 1–50; ranked by `works_count`; returns first-party journal pages, OA finder and submission-timeline links. | Local dataset (5,000 journals) |
+| 9 | `search_oa_medical_journals` | Offline, sub-second search of 7,500 real DOAJ + OpenAlex medical OA journals; filter by title/ISSN keyword, 41 discipline slugs, explicit no-APC status and limit 1–50; ranked by `works_count`; returns first-party journal pages, OA finder and submission-timeline links. | Local dataset (7,500 journals) |
 | 10 | `get_2027_holiday_shift_calendar` | 2027 statutory holidays for 12 countries overlaid on a 1–31 day shift pattern (21 presets or custom codes); holiday-by-holiday day/night/rest overlap, monthly and yearly statistics, full RFC 5545 `.ics` with shift + holiday VEVENTs, and `https://jipaiban.junshian.cn/calendars-2027/country/<country>/` / `jipaiban://open/cycle` links. | Local dataset (141 holidays) |
+| 11 | `lookup_clinical_glossary` | Search 120 core clinical research, epidemiology, biostatistics and trial-methodology concepts by English/Chinese name, abbreviation or keyword (`hazard ratio`, `HR`, `CONSORT`, `ITT`, `随机对照`, `p-value`); return the standard definition, formula, reviewer pitfalls, manuscript sentence and first-party glossary links. | Local dataset (120 terms, 15 categories) |
+| 12 | `design_clinical_study_protocol` | Build a structured protocol skeleton for eight study designs (RCT, cohort, case-control, cross-sectional, diagnostic accuracy, systematic review/meta-analysis, case report, prediction model): PICO/PECO/CARE elements, matching reporting standard, statistical methods, sample-size entry point, bias controls, submission timeline and first-party tool/guideline links. | Local dataset (8 blueprints) |
 
 ### Example calls
 
@@ -139,11 +141,15 @@ Local checkout instead of npm:
 {"name":"generate_shift_cycle","arguments":{"days":14,"start_date":"2026-01-05","template":"four_crews_three_shifts"}}
 {"name":"search_oa_medical_journals","arguments":{"query":"cardiology","subject":"cardiology","no_apc_only":false,"limit":10}}
 {"name":"get_2027_holiday_shift_calendar","arguments":{"country":"china","template_slug":"two_shift_12h_2on2off","start_date":"2027-01-01"}}
+{"name":"lookup_clinical_glossary","arguments":{"query":"hazard ratio","lang":"en","limit":5}}
+{"name":"design_clinical_study_protocol","arguments":{"study_type":"rct","outcome_type":"survival","lang":"en"}}
 ```
 
 ---
 
 ## Open datasets (CC-BY-4.0)
+
+The eight datasets back 125,446+ 8-language reference pages on `jikeyan.cn` and `global.jikeyan.cn`.
 
 Ready for HuggingFace Datasets and Zenodo; see [`datasets/README.md`](datasets/README.md) for the HuggingFace Dataset Card with YAML frontmatter, full field reference, compliance statement and BibTeX citation.
 
@@ -153,8 +159,10 @@ Ready for HuggingFace Datasets and Zenodo; see [`datasets/README.md`](datasets/R
 | [`datasets/clinical-biostatistics-decision-tree.json`](datasets/clinical-biostatistics-decision-tree.json) | 49 ordered statistical decision rules |
 | [`datasets/clinical-reporting-checklists.json`](datasets/clinical-reporting-checklists.json) | 6 standards, 204 numbered checklist items |
 | [`datasets/shift-work-cycle-templates.json`](datasets/shift-work-cycle-templates.json) | 21 global shift-cycle templates |
-| [`datasets/oa-medical-journals-5000.json`](datasets/oa-medical-journals-5000.json) | 5,000 DOAJ + OpenAlex medical OA journals, 40 discipline slugs, APC status and works counts |
+| [`datasets/oa-medical-journals-7500.json`](datasets/oa-medical-journals-7500.json) | 7,500 DOAJ + OpenAlex medical OA journals, 41 discipline slugs, APC status and works counts |
 | [`datasets/public-holidays-2027-12countries.json`](datasets/public-holidays-2027-12countries.json) | 141 statutory 2027 public holidays across 12 countries |
+| [`datasets/clinical-research-glossary-120.json`](datasets/clinical-research-glossary-120.json) | 120 bilingual clinical research and biostatistics concepts with formulas, pitfalls and manuscript sentences |
+| [`datasets/study-protocol-blueprints.json`](datasets/study-protocol-blueprints.json) | 8 clinical study design blueprints with PICO/PECO, reporting standards, methods and timelines |
 
 ```python
 from datasets import load_dataset
@@ -196,7 +204,7 @@ npm run test:unit
 npm run test:e2e
 ```
 
-Layout: `bin/` (executable), `src/tools/` (10 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting), `src/server.js` (McpServer), `datasets/`, `test/`.
+Layout: `bin/` (executable), `src/tools/` (12 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting), `src/server.js` (McpServer), `datasets/`, `test/`.
 
 `lookup_doi_pmid` and `search_open_access` accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
 
@@ -204,8 +212,8 @@ Layout: `bin/` (executable), `src/tools/` (10 tools), `src/lib/` (data loading, 
 
 本项目是面向临床科研、医护与 AI Agent 的 MIT 开源 MCP Server + 公开结构化数据集，**免鉴权、即装即用**，Node.js >= 20，纯 ESM JavaScript，仅依赖 `@modelcontextprotocol/sdk` 与 `zod`。
 
-* **10 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、5,000 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历。
-* **6 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、5,000 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日，符合 HuggingFace Datasets / Zenodo 上传标准。
+* **12 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成。
+* **8 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、7,500 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日、120 条双语临床研究术语、8 类研究设计蓝图，符合 HuggingFace Datasets / Zenodo 上传标准。
 * **合规红线**：极排班不做任何薪资计算或医院背书；极阅 / OA / DOI 不宣称 JCR、影响因子、分区或 Zotero 官方合作，不绕过付费墙；极科研时间线不含患者、病例或 PHI 字段，不宣称医疗诊断工具或官方付费智能体。
 * 官网：<https://jikeyan.cn/tools/> · 英文站：<https://global.jikeyan.cn/en/tools/> · 句型库：<https://jikeyan.cn/phrasebank/>
 

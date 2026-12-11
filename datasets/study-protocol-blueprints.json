@@ -1,0 +1,1084 @@
+{
+  "name": "clinical-study-protocol-blueprints",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "description": "Eight structured clinical study design blueprints covering RCT, cohort, case-control, cross-sectional, diagnostic accuracy, systematic review/meta-analysis, case report and clinical prediction model studies. Each blueprint provides PICO/PECO/CARE elements, the matching reporting standard, recommended statistical methods, sample-size entry points, bias controls and a submission timeline.",
+  "updated": "2026-12-12",
+  "blueprint_count": 8,
+  "study_types": [
+    "rct",
+    "cohort",
+    "case_control",
+    "cross_sectional",
+    "diagnostic",
+    "meta_analysis",
+    "case_report",
+    "prediction_model"
+  ],
+  "outcome_types": [
+    "binary",
+    "continuous",
+    "survival",
+    "diagnostic_accuracy"
+  ],
+  "blueprints": [
+    {
+      "id": "rct",
+      "name": {
+        "en": "Randomised controlled trial",
+        "zh": "随机对照试验"
+      },
+      "design_family": {
+        "en": "Experimental",
+        "zh": "实验性研究"
+      },
+      "framework": "PICO",
+      "elements": {
+        "population": {
+          "en": "Adults or children who meet prespecified eligibility criteria and provide informed consent.",
+          "zh": "符合预设纳入排除标准并签署知情同意书的成人或儿童。"
+        },
+        "intervention": {
+          "en": "Protocol-specified experimental treatment, device or care pathway delivered with monitored adherence.",
+          "zh": "方案规定的试验性治疗、器械或照护路径，并监测依从性。"
+        },
+        "comparator": {
+          "en": "Placebo, usual care or an active control receiving the same assessments.",
+          "zh": "安慰剂、常规照护或接受相同评估的阳性对照。"
+        },
+        "outcome": {
+          "en": "One prespecified primary efficacy or safety endpoint with blinded adjudication.",
+          "zh": "一个预设的主要疗效或安全性终点，采用盲法判定。"
+        },
+        "timeframe": {
+          "en": "Recruitment, treatment and follow-up windows fixed before first enrolment.",
+          "zh": "首例入组前即固定招募、治疗和随访时间窗。"
+        }
+      },
+      "reporting_standard": {
+        "id": "CONSORT",
+        "name": "CONSORT 2010",
+        "checklist_slug": "consort",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/consort/"
+      },
+      "outcome_support": [
+        "binary",
+        "continuous",
+        "survival"
+      ],
+      "recommended_methods": {
+        "binary": {
+          "en": "Risk difference, risk ratio or odds ratio with 95% CI; log-binomial or logistic regression; intention-to-treat as primary analysis.",
+          "zh": "风险差、风险比或比值比及 95% CI；对数二项或 logistic 回归；以意向性治疗分析为主要分析。"
+        },
+        "continuous": {
+          "en": "ANCOVA adjusted for baseline value and randomisation strata; report adjusted mean difference with 95% CI.",
+          "zh": "以基线值和随机化分层因素校正的协方差分析；报告校正均数差及 95% CI。"
+        },
+        "survival": {
+          "en": "Kaplan–Meier curves, log-rank test and Cox proportional hazards model; report hazard ratio with 95% CI.",
+          "zh": "Kaplan–Meier 曲线、log-rank 检验和 Cox 比例风险模型；报告风险比及 95% CI。"
+        }
+      },
+      "default_methods": {
+        "en": "Predefine one primary analysis and a fixed sequence for secondary endpoints; keep intention-to-treat as the primary estimand.",
+        "zh": "预先定义一个主要分析和次要终点的固定检验顺序；主要估计目标采用意向性治疗。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Two-arm superiority or non-inferiority design; specify alpha, power, expected event or mean difference, variability, allocation ratio and dropout.",
+          "zh": "两组优效或非劣效设计；明确 α、把握度、预期事件率或均数差、变异、分配比和脱落率。"
+        },
+        "formula_hint": {
+          "en": "Continuous: n per arm = 2(z1-α/2 + z1-β)²σ²/Δ². Binary: use the two-proportion formula with pooled or anticipated risks. Survival: Schoenfeld event-count formula.",
+          "zh": "连续变量：每组 n = 2(z1-α/2 + z1-β)²σ²/Δ²。二分类：使用合并或预期风险的两比例公式。生存：Schoenfeld 事件数公式。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Central random sequence generation and allocation concealment.",
+          "zh": "中心随机序列生成与分配隐藏。"
+        },
+        {
+          "en": "Blinding of participants, care providers and outcome assessors where feasible.",
+          "zh": "在可行情况下对受试者、照护者和结局评估者实施盲法。"
+        },
+        {
+          "en": "Intention-to-treat analysis with prespecified handling of missing data.",
+          "zh": "意向性治疗分析，并预设缺失数据处理方案。"
+        },
+        {
+          "en": "Prospective trial registration and a published statistical analysis plan.",
+          "zh": "前瞻性试验注册并公开统计分析计划。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 52,
+        "phases": [
+          {
+            "phase": {
+              "en": "Protocol and SAP",
+              "zh": "方案与统计分析计划"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Ethics and regulatory approval",
+              "zh": "伦理与监管审批"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Recruitment and randomisation",
+              "zh": "招募与随机化"
+            },
+            "weeks": 16
+          },
+          {
+            "phase": {
+              "en": "Treatment and follow-up",
+              "zh": "治疗与随访"
+            },
+            "weeks": 12
+          },
+          {
+            "phase": {
+              "en": "Analysis and manuscript",
+              "zh": "分析与撰稿"
+            },
+            "weeks": 12
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/consort/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/consort/"
+      }
+    },
+    {
+      "id": "cohort",
+      "name": {
+        "en": "Prospective or retrospective cohort study",
+        "zh": "前瞻性或回顾性队列研究"
+      },
+      "design_family": {
+        "en": "Observational",
+        "zh": "观察性研究"
+      },
+      "framework": "PECO",
+      "elements": {
+        "population": {
+          "en": "A defined source population free of the outcome at baseline.",
+          "zh": "基线时未发生目标结局的明确定义源人群。"
+        },
+        "exposure": {
+          "en": "Measured exposure, treatment or risk factor with a prespecified definition and time zero.",
+          "zh": "按预设定义和时间零点测量的暴露、治疗或危险因素。"
+        },
+        "comparator": {
+          "en": "Unexposed or differently exposed participants from the same source population.",
+          "zh": "来自同一源人群的未暴露或不同暴露水平者。"
+        },
+        "outcome": {
+          "en": "Incident outcome ascertained with a validated and consistent definition.",
+          "zh": "采用经过验证且定义一致的方法确认新发结局。"
+        },
+        "timeframe": {
+          "en": "Follow-up starts at time zero and ends at the outcome, death, disenrolment or administrative censoring.",
+          "zh": "随访从时间零点开始，至结局、死亡、退出或行政删失结束。"
+        }
+      },
+      "reporting_standard": {
+        "id": "STROBE",
+        "name": "STROBE",
+        "checklist_slug": "strobe",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/strobe/"
+      },
+      "outcome_support": [
+        "binary",
+        "continuous",
+        "survival"
+      ],
+      "recommended_methods": {
+        "binary": {
+          "en": "Risk ratio from log-binomial or modified Poisson regression; odds ratio from logistic regression; propensity-score or inverse-probability weighting when confounding is strong.",
+          "zh": "对数二项或改良 Poisson 回归估计风险比；logistic 回归估计比值比；混杂较强时使用倾向性评分或逆概率加权。"
+        },
+        "continuous": {
+          "en": "Multivariable linear regression with prespecified confounders; report adjusted mean difference and 95% CI.",
+          "zh": "纳入预设混杂因素的多变量线性回归；报告校正均数差及 95% CI。"
+        },
+        "survival": {
+          "en": "Cox proportional hazards model with time zero and confounders prespecified; check proportional hazards and competing risks.",
+          "zh": "明确时间零点并预设混杂因素的 Cox 比例风险模型；检查比例风险假设和竞争风险。"
+        }
+      },
+      "default_methods": {
+        "en": "Draw a causal diagram before analysis, prespecify confounders and avoid adjusting for mediators or colliders.",
+        "zh": "分析前绘制因果图，预设混杂因素，避免校正中介或碰撞变量。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Power for the expected risk ratio or hazard ratio; state outcome incidence, exposure prevalence, follow-up time and loss to follow-up.",
+          "zh": "针对预期风险比或风险比进行把握度计算；说明结局发生率、暴露比例、随访时间和失访率。"
+        },
+        "formula_hint": {
+          "en": "Use the two-proportion or Schoenfeld formula with an inflation factor for confounding and missing data; events-per-variable should generally be at least 10-20.",
+          "zh": "使用两比例或 Schoenfeld 公式，并按混杂和缺失数据膨胀；每个自变量对应的事件数通常至少 10–20。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Define time zero identically for exposed and unexposed participants to prevent immortal time bias.",
+          "zh": "暴露组与非暴露组采用一致的时间零点，避免不死时间偏倚。"
+        },
+        {
+          "en": "Measure and prespecify confounders; consider negative-control outcomes.",
+          "zh": "测量并预设混杂因素；可考虑阴性对照结局。"
+        },
+        {
+          "en": "Minimise and report loss to follow-up; compare completers with non-completers.",
+          "zh": "尽量减少并报告失访；比较完成随访者与失访者。"
+        },
+        {
+          "en": "Use validated outcome definitions and blinded adjudication where possible.",
+          "zh": "尽可能使用经验证的结局定义和盲法判定。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 48,
+        "phases": [
+          {
+            "phase": {
+              "en": "Protocol and data dictionary",
+              "zh": "方案与数据字典"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Ethics and data access",
+              "zh": "伦理与数据使用审批"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Cohort assembly and exposure measurement",
+              "zh": "队列构建与暴露测量"
+            },
+            "weeks": 12
+          },
+          {
+            "phase": {
+              "en": "Follow-up and outcome ascertainment",
+              "zh": "随访与结局确认"
+            },
+            "weeks": 12
+          },
+          {
+            "phase": {
+              "en": "Analysis and manuscript",
+              "zh": "分析与撰稿"
+            },
+            "weeks": 12
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/strobe/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/strobe/"
+      }
+    },
+    {
+      "id": "case_control",
+      "name": {
+        "en": "Case-control study",
+        "zh": "病例对照研究"
+      },
+      "design_family": {
+        "en": "Observational",
+        "zh": "观察性研究"
+      },
+      "framework": "PECO",
+      "elements": {
+        "population": {
+          "en": "Cases with the outcome and controls sampled from the same underlying source population.",
+          "zh": "病例来自发生目标结局者，对照来自同一基础源人群。"
+        },
+        "exposure": {
+          "en": "Past exposure measured with the same instrument and recall window in cases and controls.",
+          "zh": "病例与对照采用相同工具和回忆窗口测量既往暴露。"
+        },
+        "comparator": {
+          "en": "Controls without the outcome, matched or unmatched on prespecified variables.",
+          "zh": "未发生结局的对照，按预设变量匹配或非匹配。"
+        },
+        "outcome": {
+          "en": "Outcome status defined by a validated diagnostic or registry criterion.",
+          "zh": "采用经验证的诊断或登记标准定义结局状态。"
+        },
+        "timeframe": {
+          "en": "Exposure window ends before outcome ascertainment to preserve temporality.",
+          "zh": "暴露窗口在结局确认前结束，以保证时间先后。"
+        }
+      },
+      "reporting_standard": {
+        "id": "STROBE",
+        "name": "STROBE",
+        "checklist_slug": "strobe",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/strobe/"
+      },
+      "outcome_support": [
+        "binary"
+      ],
+      "recommended_methods": {
+        "binary": {
+          "en": "Odds ratio with 95% CI; conditional logistic regression for matched designs and unconditional logistic regression with confounder adjustment for unmatched designs.",
+          "zh": "比值比及 95% CI；匹配设计使用条件 logistic 回归，非匹配设计使用校正混杂的无条件 logistic 回归。"
+        }
+      },
+      "default_methods": {
+        "en": "State the source population, case definition, control sampling and matching variables before analysis.",
+        "zh": "分析前明确源人群、病例定义、对照抽样和匹配变量。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Specify expected exposure prevalence in controls, target odds ratio, case-to-control ratio, alpha and power.",
+          "zh": "明确对照暴露率、目标比值比、病例对照比、α 和把握度。"
+        },
+        "formula_hint": {
+          "en": "Use the case-control odds-ratio sample-size formula; increase controls up to 4:1 when cases are scarce, with diminishing returns beyond that.",
+          "zh": "使用病例对照比值比样本量公式；病例稀少时对照可增至 4:1，超过后收益递减。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Sample cases and controls from the same source population and state eligibility identically.",
+          "zh": "病例与对照来自同一源人群，并采用一致入选标准。"
+        },
+        {
+          "en": "Use a structured exposure interview to reduce recall bias.",
+          "zh": "使用结构化暴露访询减少回忆偏倚。"
+        },
+        {
+          "en": "Avoid matching on variables that are consequences of exposure.",
+          "zh": "避免按暴露后果变量进行匹配。"
+        },
+        {
+          "en": "Validate a subset of exposure and outcome measurements.",
+          "zh": "对部分暴露和结局测量进行验证。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 40,
+        "phases": [
+          {
+            "phase": {
+              "en": "Protocol and case definition",
+              "zh": "方案与病例定义"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Ethics and record access",
+              "zh": "伦理与病历使用审批"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Case and control ascertainment",
+              "zh": "病例与对照确认"
+            },
+            "weeks": 10
+          },
+          {
+            "phase": {
+              "en": "Exposure measurement",
+              "zh": "暴露测量"
+            },
+            "weeks": 8
+          },
+          {
+            "phase": {
+              "en": "Analysis and manuscript",
+              "zh": "分析与撰稿"
+            },
+            "weeks": 10
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/strobe/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/strobe/"
+      }
+    },
+    {
+      "id": "cross_sectional",
+      "name": {
+        "en": "Cross-sectional study",
+        "zh": "横断面研究"
+      },
+      "design_family": {
+        "en": "Observational",
+        "zh": "观察性研究"
+      },
+      "framework": "PECO",
+      "elements": {
+        "population": {
+          "en": "A defined population sampled at one prespecified time point.",
+          "zh": "在预设时间点抽样的明确定义人群。"
+        },
+        "exposure": {
+          "en": "Current exposure, characteristic or risk factor measured at the same visit.",
+          "zh": "同一访视中测量的当前暴露、特征或危险因素。"
+        },
+        "comparator": {
+          "en": "Participants with a different exposure level or category.",
+          "zh": "不同暴露水平或类别的参与者。"
+        },
+        "outcome": {
+          "en": "Prevalent outcome or health state measured with a validated instrument.",
+          "zh": "采用经验证工具测量的现患结局或健康状态。"
+        },
+        "timeframe": {
+          "en": "Single cross-section; no incident events or temporal ordering can be inferred.",
+          "zh": "单一横断面；不能推断新发事件或时间先后。"
+        }
+      },
+      "reporting_standard": {
+        "id": "STROBE",
+        "name": "STROBE",
+        "checklist_slug": "strobe",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/strobe/"
+      },
+      "outcome_support": [
+        "binary",
+        "continuous"
+      ],
+      "recommended_methods": {
+        "binary": {
+          "en": "Prevalence with 95% CI; prevalence ratio from robust Poisson regression or logistic regression for odds ratios.",
+          "zh": "患病率及 95% CI；稳健 Poisson 回归估计患病率比，或 logistic 回归估计比值比。"
+        },
+        "continuous": {
+          "en": "Mean or median with dispersion; linear regression for adjusted associations.",
+          "zh": "均数或中位数及离散度；线性回归估计校正关联。"
+        }
+      },
+      "default_methods": {
+        "en": "Describe sampling, response and weighting; avoid causal language for cross-sectional associations.",
+        "zh": "说明抽样、应答和加权；横断面关联避免使用因果表述。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Precision-based sample size for the expected prevalence, or power for the target prevalence ratio.",
+          "zh": "基于预期患病率的精确度样本量，或针对目标患病率比的把握度计算。"
+        },
+        "formula_hint": {
+          "en": "Prevalence precision: n = z²p(1-p)/e², inflated for design effect and non-response.",
+          "zh": "患病率精确度：n = z²p(1-p)/e²，并按设计效应和无应答率膨胀。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Use probability sampling or state the sampling frame and weighting.",
+          "zh": "使用概率抽样，或说明抽样框和加权方法。"
+        },
+        {
+          "en": "Report response rate and compare respondents with the target population.",
+          "zh": "报告应答率，并将应答者与目标人群比较。"
+        },
+        {
+          "en": "Use validated instruments and standardised measurement.",
+          "zh": "使用经验证工具和标准化测量。"
+        },
+        {
+          "en": "Avoid reverse-causation claims from a single time point.",
+          "zh": "避免基于单一时间点作出反向因果推断。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 32,
+        "phases": [
+          {
+            "phase": {
+              "en": "Protocol and sampling plan",
+              "zh": "方案与抽样计划"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Ethics and instrument validation",
+              "zh": "伦理与工具验证"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Fieldwork and data collection",
+              "zh": "现场调查与数据采集"
+            },
+            "weeks": 8
+          },
+          {
+            "phase": {
+              "en": "Data cleaning and analysis",
+              "zh": "数据清理与分析"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Manuscript",
+              "zh": "撰稿"
+            },
+            "weeks": 6
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/strobe/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/strobe/"
+      }
+    },
+    {
+      "id": "diagnostic",
+      "name": {
+        "en": "Diagnostic accuracy study",
+        "zh": "诊断准确性研究"
+      },
+      "design_family": {
+        "en": "Observational diagnostic",
+        "zh": "观察性诊断研究"
+      },
+      "framework": "PICO",
+      "elements": {
+        "population": {
+          "en": "Consecutive or randomly sampled patients in whom the target condition is suspected.",
+          "zh": "连续或随机抽样的疑似目标疾病患者。"
+        },
+        "intervention": {
+          "en": "Index test performed and interpreted with a prespecified threshold.",
+          "zh": "按预设阈值实施和判读的待评价试验。"
+        },
+        "comparator": {
+          "en": "Reference standard applied to all participants, ideally blinded to the index result.",
+          "zh": "所有参与者均接受参考标准，且最好对 index test 结果设盲。"
+        },
+        "outcome": {
+          "en": "Target condition status and test positivity used to estimate sensitivity and specificity.",
+          "zh": "目标疾病状态和试验阳性结果，用于估计灵敏度和特异度。"
+        },
+        "timeframe": {
+          "en": "Index test and reference standard performed within a clinically acceptable interval.",
+          "zh": "待评价试验与参考标准在临床可接受的时间间隔内完成。"
+        }
+      },
+      "reporting_standard": {
+        "id": "STARD",
+        "name": "STARD 2015",
+        "checklist_slug": "stard",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/stard/"
+      },
+      "outcome_support": [
+        "diagnostic_accuracy",
+        "binary"
+      ],
+      "recommended_methods": {
+        "diagnostic_accuracy": {
+          "en": "Sensitivity, specificity, predictive values and likelihood ratios with 95% CI; ROC AUC with DeLong CI; report the STARD participant flow.",
+          "zh": "灵敏度、特异度、预测值和似然比及 95% CI；ROC AUC 及 DeLong 置信区间；报告 STARD 受试者流程。"
+        },
+        "binary": {
+          "en": "Cross-tabulate index test and reference standard; use exact methods for sparse cells.",
+          "zh": "将待评价试验与参考标准交叉制表；稀疏单元格使用精确方法。"
+        }
+      },
+      "default_methods": {
+        "en": "Prespecify the positivity threshold and reference standard; do not optimise the threshold on the same data used for evaluation.",
+        "zh": "预设阳性阈值和参考标准；不要在同一批数据上优化阈值并评价。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Precision of sensitivity and specificity at the expected prevalence, or power to detect a target AUC.",
+          "zh": "在预期患病率下灵敏度与特异度的精确度，或检测目标 AUC 的把握度。"
+        },
+        "formula_hint": {
+          "en": "Use the Buderer formula for sensitivity/specificity precision; inflate for indeterminate results and spectrum.",
+          "zh": "使用 Buderer 公式估计灵敏度/特异度精确度；按不确定结果和疾病谱膨胀。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Avoid case-control or spectrum bias by enrolling a clinically relevant consecutive sample.",
+          "zh": "避免病例对照或疾病谱偏倚，纳入临床相关的连续样本。"
+        },
+        {
+          "en": "Apply the reference standard to all participants, including test negatives.",
+          "zh": "所有参与者均接受参考标准，包括试验阴性者。"
+        },
+        {
+          "en": "Blind readers of the index test to the reference standard and vice versa.",
+          "zh": "待评价试验判读者与参考标准判读者相互设盲。"
+        },
+        {
+          "en": "Report indeterminate and missing test results rather than excluding them silently.",
+          "zh": "报告不确定和缺失的试验结果，不得静默排除。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 40,
+        "phases": [
+          {
+            "phase": {
+              "en": "Protocol and threshold",
+              "zh": "方案与阈值"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Ethics and reference-standard agreement",
+              "zh": "伦理与参考标准约定"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Participant enrolment and testing",
+              "zh": "入组与检测"
+            },
+            "weeks": 12
+          },
+          {
+            "phase": {
+              "en": "Adjudication and analysis",
+              "zh": "判定与分析"
+            },
+            "weeks": 8
+          },
+          {
+            "phase": {
+              "en": "Manuscript",
+              "zh": "撰稿"
+            },
+            "weeks": 8
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/stard/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/stard/"
+      }
+    },
+    {
+      "id": "meta_analysis",
+      "name": {
+        "en": "Systematic review and meta-analysis",
+        "zh": "系统综述与 Meta 分析"
+      },
+      "design_family": {
+        "en": "Evidence synthesis",
+        "zh": "证据合成"
+      },
+      "framework": "PICO",
+      "elements": {
+        "population": {
+          "en": "Participants defined by explicit inclusion and exclusion criteria across studies.",
+          "zh": "通过明确的跨研究纳入排除标准定义的参与者。"
+        },
+        "intervention": {
+          "en": "Index intervention or exposure compared with an eligible comparator.",
+          "zh": "待评价干预或暴露，与符合条件的对照比较。"
+        },
+        "comparator": {
+          "en": "Placebo, usual care, no intervention or another eligible active comparator.",
+          "zh": "安慰剂、常规照护、无干预或其他符合条件的阳性对照。"
+        },
+        "outcome": {
+          "en": "Prespecified primary and secondary outcomes with defined effect measures.",
+          "zh": "预设的主要和次要结局，并明确效应量指标。"
+        },
+        "timeframe": {
+          "en": "Search date, follow-up window and minimum study duration stated a priori.",
+          "zh": "预先说明检索日期、随访窗口和最短研究时长。"
+        }
+      },
+      "reporting_standard": {
+        "id": "PRISMA",
+        "name": "PRISMA 2020",
+        "checklist_slug": "prisma",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/prisma/"
+      },
+      "outcome_support": [
+        "binary",
+        "continuous",
+        "survival"
+      ],
+      "recommended_methods": {
+        "binary": {
+          "en": "Pooled risk ratio or odds ratio with random-effects model; report I², tau² and 95% prediction interval.",
+          "zh": "随机效应模型合并风险比或比值比；报告 I²、tau² 和 95% 预测区间。"
+        },
+        "continuous": {
+          "en": "Pooled mean difference or standardised mean difference with random-effects model.",
+          "zh": "随机效应模型合并均数差或标准化均数差。"
+        },
+        "survival": {
+          "en": "Pooled hazard ratio on the log scale; consider reconstructing HR from Kaplan–Meier curves when not reported.",
+          "zh": "在对数尺度合并风险比；未报告时考虑从 Kaplan–Meier 曲线重建 HR。"
+        }
+      },
+      "default_methods": {
+        "en": "Register the review, publish the search strategy and use GRADE to rate certainty.",
+        "zh": "注册综述、公开检索策略，并使用 GRADE 评价证据确定性。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Meta-analysis sample size is the number of eligible studies and participants, not a conventional power calculation; plan a search that can capture unpublished and non-English studies.",
+          "zh": "Meta 分析的样本量是符合条件的研究数和参与者数，而非传统把握度计算；检索计划应覆盖未发表及非英文研究。"
+        },
+        "formula_hint": {
+          "en": "Report the minimum detectable effect given the observed heterogeneity; use trial sequential analysis only when prespecified.",
+          "zh": "报告在观察到的异质性下的最小可检测效应；仅在预设时使用试验序贯分析。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Publish a PROSPERO or equivalent protocol before screening.",
+          "zh": "筛选前发布 PROSPERO 或同等注册方案。"
+        },
+        {
+          "en": "Dual independent screening, extraction and risk-of-bias assessment.",
+          "zh": "双人独立筛选、提取和偏倚风险评估。"
+        },
+        {
+          "en": "Assess publication bias with funnel plots and Egger test when at least 10 studies are available.",
+          "zh": "研究数≥10 时使用漏斗图和 Egger 检验评估发表偏倚。"
+        },
+        {
+          "en": "Explore heterogeneity with prespecified subgroups and meta-regression, not data-driven fishing.",
+          "zh": "使用预设亚组和 Meta 回归探索异质性，避免数据驱动式筛选。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 40,
+        "phases": [
+          {
+            "phase": {
+              "en": "Protocol and registration",
+              "zh": "方案与注册"
+            },
+            "weeks": 4
+          },
+          {
+            "phase": {
+              "en": "Search and deduplication",
+              "zh": "检索与去重"
+            },
+            "weeks": 4
+          },
+          {
+            "phase": {
+              "en": "Screening and extraction",
+              "zh": "筛选与提取"
+            },
+            "weeks": 10
+          },
+          {
+            "phase": {
+              "en": "Risk of bias and analysis",
+              "zh": "偏倚评估与分析"
+            },
+            "weeks": 10
+          },
+          {
+            "phase": {
+              "en": "GRADE and manuscript",
+              "zh": "GRADE 与撰稿"
+            },
+            "weeks": 12
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/prisma/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/prisma/"
+      }
+    },
+    {
+      "id": "case_report",
+      "name": {
+        "en": "Case report",
+        "zh": "病例报告"
+      },
+      "design_family": {
+        "en": "Descriptive",
+        "zh": "描述性研究"
+      },
+      "framework": "CARE",
+      "elements": {
+        "population": {
+          "en": "One or a small number of patients with a clinically instructive presentation; all identifiers removed.",
+          "zh": "一例或少量具有教学意义的患者；去除全部身份标识。"
+        },
+        "intervention": {
+          "en": "Diagnostic work-up, treatment or management actually delivered.",
+          "zh": "实际实施的诊断检查、治疗或管理措施。"
+        },
+        "comparator": {
+          "en": "Not applicable; the report describes a single clinical course.",
+          "zh": "不适用；报告描述单一临床过程。"
+        },
+        "outcome": {
+          "en": "Observed clinical course, follow-up and patient-relevant outcome.",
+          "zh": "观察到的临床过程、随访和患者相关结局。"
+        },
+        "timeframe": {
+          "en": "Presentation, intervention, follow-up and outcome dates described with relative timing.",
+          "zh": "以相对时间描述就诊、干预、随访和结局时间。"
+        }
+      },
+      "reporting_standard": {
+        "id": "CARE",
+        "name": "CARE",
+        "checklist_slug": "care",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/care/"
+      },
+      "outcome_support": [
+        "binary",
+        "continuous"
+      ],
+      "recommended_methods": {
+        "binary": {
+          "en": "Descriptive only; no hypothesis test or causal effect estimate is appropriate from a single case.",
+          "zh": "仅作描述；单一病例不适合进行假设检验或因果效应估计。"
+        },
+        "continuous": {
+          "en": "Report serial values with units and reference ranges; avoid inferential statistics.",
+          "zh": "报告带单位和参考范围的连续数值；避免推断统计。"
+        }
+      },
+      "default_methods": {
+        "en": "Follow the CARE timeline and obtain written patient consent for publication; remove all identifiers.",
+        "zh": "遵循 CARE 时间线，取得患者书面发表同意；去除全部身份标识。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Not applicable; case reports are selected for educational value, not statistical representativeness.",
+          "zh": "不适用；病例报告按教学价值选择，不以统计代表性为目的。"
+        },
+        "formula_hint": {
+          "en": "No sample-size formula; state explicitly that the report cannot establish prevalence, causality or treatment effect.",
+          "zh": "无样本量公式；明确说明病例报告不能确立患病率、因果关系或治疗效果。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Obtain written informed consent and remove direct and indirect identifiers.",
+          "zh": "取得书面知情同意并去除直接和间接身份标识。"
+        },
+        {
+          "en": "Report negative or inconclusive findings as well as positive ones.",
+          "zh": "同时报告阴性或不确定发现，而非仅报告阳性结果。"
+        },
+        {
+          "en": "Avoid causal or prevalence claims from a single observation.",
+          "zh": "避免从单一观察推断因果或患病率。"
+        },
+        {
+          "en": "State the follow-up duration and any loss to follow-up.",
+          "zh": "说明随访时长及失访情况。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 8,
+        "phases": [
+          {
+            "phase": {
+              "en": "Consent and ethics",
+              "zh": "知情同意与伦理"
+            },
+            "weeks": 2
+          },
+          {
+            "phase": {
+              "en": "Draft and image de-identification",
+              "zh": "初稿与图像去标识"
+            },
+            "weeks": 3
+          },
+          {
+            "phase": {
+              "en": "CARE checklist and submission",
+              "zh": "CARE 核对与投稿"
+            },
+            "weeks": 3
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/care/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/care/"
+      }
+    },
+    {
+      "id": "prediction_model",
+      "name": {
+        "en": "Clinical prediction model",
+        "zh": "临床预测模型"
+      },
+      "design_family": {
+        "en": "Prognostic or diagnostic modelling",
+        "zh": "预后或诊断建模"
+      },
+      "framework": "PICO",
+      "elements": {
+        "population": {
+          "en": "A clearly defined cohort or clinical sample in which the model will be used.",
+          "zh": "模型将被应用的明确定义队列或临床样本。"
+        },
+        "intervention": {
+          "en": "Candidate predictors measured at a prespecified prediction time point.",
+          "zh": "在预设预测时间点测量的候选预测因子。"
+        },
+        "comparator": {
+          "en": "Existing model, clinical judgement or no model as the reference strategy.",
+          "zh": "现有模型、临床判断或无模型作为参照策略。"
+        },
+        "outcome": {
+          "en": "Binary, continuous or time-to-event outcome defined with a consistent horizon.",
+          "zh": "具有一致预测时间窗的二分类、连续或生存结局。"
+        },
+        "timeframe": {
+          "en": "Prediction horizon fixed before modelling; validation data collected separately when possible.",
+          "zh": "建模前固定预测时间窗；尽可能单独收集验证数据。"
+        }
+      },
+      "reporting_standard": {
+        "id": "TRIPOD",
+        "name": "TRIPOD+AI",
+        "checklist_slug": "tripod",
+        "official_url": "https://www.equator-network.org/reporting-guidelines/tripod-statement/"
+      },
+      "outcome_support": [
+        "binary",
+        "continuous",
+        "survival"
+      ],
+      "recommended_methods": {
+        "binary": {
+          "en": "Logistic regression with penalisation when events are limited; report discrimination (c-index/AUC), calibration and decision-curve analysis.",
+          "zh": "事件数有限时使用带惩罚的 logistic 回归；报告区分度（c-index/AUC）、校准和决策曲线分析。"
+        },
+        "continuous": {
+          "en": "Linear regression with prespecified predictors; report calibration slope, intercept and residual error.",
+          "zh": "使用预设预测因子的线性回归；报告校准斜率、截距和残差误差。"
+        },
+        "survival": {
+          "en": "Cox or Fine–Gray model; report time-specific c-index, calibration and net benefit.",
+          "zh": "Cox 或 Fine–Gray 模型；报告特定时间点的 c-index、校准和净获益。"
+        }
+      },
+      "default_methods": {
+        "en": "Prespecify predictors, avoid univariable screening and report internal validation with bootstrap or cross-validation.",
+        "zh": "预设预测因子，避免单变量筛选，并使用 bootstrap 或交叉验证报告内部验证。"
+      },
+      "sample_size": {
+        "entry": {
+          "en": "Events per candidate predictor, or a Riley-type calculation for the target shrinkage and optimism.",
+          "zh": "每个候选预测因子对应的事件数，或按目标收缩和乐观度进行 Riley 型计算。"
+        },
+        "formula_hint": {
+          "en": "Plan at least 10–20 events per candidate predictor as a minimum; use Riley et al. criteria for a defensible sample size.",
+          "zh": "每个候选预测因子至少规划 10–20 个事件；采用 Riley 等标准获得可辩护的样本量。"
+        }
+      },
+      "bias_controls": [
+        {
+          "en": "Avoid predictor selection on the same data used to evaluate the model.",
+          "zh": "避免在评价模型的同一数据上筛选预测因子。"
+        },
+        {
+          "en": "Report apparent and optimism-corrected performance.",
+          "zh": "报告表观性能和乐观度校正后的性能。"
+        },
+        {
+          "en": "Assess calibration, not discrimination alone.",
+          "zh": "同时评估校准，而非仅报告区分度。"
+        },
+        {
+          "en": "Plan external validation in a separate setting before clinical claims.",
+          "zh": "在作出临床声明前，规划独立场景的外部验证。"
+        }
+      ],
+      "timeline": {
+        "typical_weeks": 52,
+        "phases": [
+          {
+            "phase": {
+              "en": "Protocol and predictor definitions",
+              "zh": "方案与预测因子定义"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Ethics and data access",
+              "zh": "伦理与数据使用审批"
+            },
+            "weeks": 6
+          },
+          {
+            "phase": {
+              "en": "Model development",
+              "zh": "模型开发"
+            },
+            "weeks": 12
+          },
+          {
+            "phase": {
+              "en": "Internal and external validation",
+              "zh": "内部与外部验证"
+            },
+            "weeks": 16
+          },
+          {
+            "phase": {
+              "en": "Manuscript and reporting",
+              "zh": "撰稿与报告"
+            },
+            "weeks": 12
+          }
+        ]
+      },
+      "links": {
+        "tool_zh": "https://jikeyan.cn/tools/",
+        "tool_en": "https://global.jikeyan.cn/en/tools/",
+        "guideline_zh": "https://jikeyan.cn/checklists/tripod/",
+        "guideline_en": "https://global.jikeyan.cn/en/checklists/tripod/"
+      }
+    }
+  ],
+  "compliance_note": "For research methodology planning only. Not medical diagnosis, treatment advice or patient data collection. No patient-level or protected health information is included, and no institutional or hospital endorsement is claimed."
+}

@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.1.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.2.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,22 +31,22 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (10) -> tools/call (7 local tools)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (12) -> tools/call (7 local tools)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.1.0');
+    assert.equal(server.version, '1.2.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 10);
+    assert.equal(tools.length, 12);
     assert.deepEqual(tools.map(t => t.name).sort(), [
-      'calculate_sample_size', 'generate_shift_cycle', 'generate_submission_timeline',
-      'get_2027_holiday_shift_calendar', 'lookup_doi_pmid', 'recommend_clinical_stat',
-      'reporting_checklist', 'search_oa_medical_journals', 'search_open_access',
-      'search_sci_phrasebank'
+      'calculate_sample_size', 'design_clinical_study_protocol', 'generate_shift_cycle',
+      'generate_submission_timeline', 'get_2027_holiday_shift_calendar', 'lookup_clinical_glossary',
+      'lookup_doi_pmid', 'recommend_clinical_stat', 'reporting_checklist',
+      'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank'
     ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
@@ -109,8 +109,8 @@ test('MCP stdio E2E: initialize -> tools/list (10) -> tools/call (7 local tools)
       name: 'search_oa_medical_journals',
       arguments: { query: 'cardiology', limit: 3, no_apc_only: false }
     }));
-    assert.equal(oaJournals.dataset.journal_count, 5000);
-    assert.equal(oaJournals.dataset.subject_count, 40);
+    assert.equal(oaJournals.dataset.journal_count, 7500);
+    assert.equal(oaJournals.dataset.subject_count, 41);
     assert.equal(oaJournals.returned, 3);
     assert.ok(oaJournals.results.every(hit =>
       hit.links.journal_zh.startsWith('https://jikeyan.cn/journals/') &&
@@ -130,6 +130,27 @@ test('MCP stdio E2E: initialize -> tools/list (10) -> tools/call (7 local tools)
     assert.equal(holidayCalendar.ics.validation.crlf, true);
     assert.equal(holidayCalendar.links.website, 'https://jipaiban.junshian.cn/calendars-2027/country/china/');
     assert.equal(holidayCalendar.links.deep_link.startsWith('jipaiban://open/cycle?'), true);
+
+    // tools/call 7: clinical glossary lookup
+    const glossaryHit = structured(await client.callTool({
+      name: 'lookup_clinical_glossary',
+      arguments: { query: 'HR', limit: 3 }
+    }));
+    assert.equal(glossaryHit.dataset.term_count, 120);
+    assert.equal(glossaryHit.results[0].slug, 'hazard-ratio');
+    assert.equal(glossaryHit.results[0].links.zh, 'https://jikeyan.cn/glossary/hazard-ratio/');
+    assert.equal(glossaryHit.results[0].links.en, 'https://global.jikeyan.cn/en/glossary/hazard-ratio/');
+
+    // tools/call 8: study protocol blueprint
+    const blueprint = structured(await client.callTool({
+      name: 'design_clinical_study_protocol',
+      arguments: { study_type: 'rct', outcome_type: 'survival', lang: 'zh' }
+    }));
+    assert.equal(blueprint.reporting_standard.id, 'CONSORT');
+    assert.equal(blueprint.outcome_supported, true);
+    assert.match(blueprint.statistical_methods, /Cox|Kaplan/);
+    assert.ok(blueprint.bias_controls.length >= 3);
+    assert.match(blueprint.compliance, /不构成医疗诊断/);
   });
 });
 

@@ -6,15 +6,15 @@ import { loadOaMedicalJournals } from '../../src/lib/data.js';
 
 const RED_LINE = /Impact Factor|Clarivate|JCR|影响因子|中科院分区|算薪|工资|加班费|三倍工资/;
 
-test('OA journal dataset: 5,000 real journals, 40 subjects, complete identifiers', () => {
+test('OA journal dataset: 7,500 real journals, 41 subjects, complete identifiers', () => {
   const corpus = loadOaMedicalJournals();
-  const raw = readJson('datasets/oa-medical-journals-5000.json');
-  assert.equal(corpus.journal_count, 5000);
-  assert.equal(corpus.journals.length, 5000);
-  assert.equal(corpus.subject_count, 40);
-  assert.equal(corpus.subjects.length, 40);
-  assert.equal(new Set(corpus.subjects.map(s => s.slug)).size, 40);
-  assert.equal(new Set(corpus.journals.map(j => j.slug)).size, 5000);
+  const raw = readJson('datasets/oa-medical-journals-7500.json');
+  assert.equal(corpus.journal_count, 7500);
+  assert.equal(corpus.journals.length, 7500);
+  assert.equal(corpus.subject_count, 41);
+  assert.equal(corpus.subjects.length, 41);
+  assert.equal(new Set(corpus.subjects.map(s => s.slug)).size, 41);
+  assert.equal(new Set(corpus.journals.map(j => j.slug)).size, 7500);
   assert.equal(raw.license, 'CC-BY-4.0');
   const slugs = new Set(corpus.subjects.map(s => s.slug));
   for (const journal of corpus.journals) {
