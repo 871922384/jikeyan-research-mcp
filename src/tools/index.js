@@ -6,6 +6,8 @@ import * as lookupDoiPmid from './lookup-doi-pmid.js';
 import * as searchOpenAccess from './search-open-access.js';
 import * as generateSubmissionTimeline from './generate-submission-timeline.js';
 import * as generateShiftCycle from './generate-shift-cycle.js';
+import * as searchOaMedicalJournals from './search-oa-medical-journals.js';
+import * as get2027HolidayShiftCalendar from './get-2027-holiday-shift-calendar.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -15,7 +17,9 @@ export const TOOLS = [
   lookupDoiPmid,
   searchOpenAccess,
   generateSubmissionTimeline,
-  generateShiftCycle
+  generateShiftCycle,
+  searchOaMedicalJournals,
+  get2027HolidayShiftCalendar
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

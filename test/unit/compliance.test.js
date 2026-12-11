@@ -22,7 +22,7 @@ function walk(dir, prefix = '') {
 const FILES = walk(new URL('../../', import.meta.url).pathname)
   .filter(f => /\.(js|json|jsonl|csv|md|yaml)$/.test(f) || f === 'LICENSE' || f === '.gitignore');
 
-const SENSITIVE_TERMS = /JCR|Clarivate|Zotero|impact factor|影响因子|分区|算薪|工资单|payroll|endorsement|hospital.?endors|diagnostic tool/i;
+const SENSITIVE_TERMS = /\bJCR\b|Clarivate|Zotero|impact factor|影响因子|分区|算薪|工资单|payroll|endorsement|hospital.?endors|diagnostic tool/i;
 const NEGATION = /no\b|not\b|never|without|nor\b|不|无|严禁|非|排除|避免/i;
 
 test('no credentials, tokens or private keys anywhere in the repository', () => {

@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.0.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.1.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,21 +31,22 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (8) -> tools/call (4 local tools)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (10) -> tools/call (7 local tools)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.0.0');
+    assert.equal(server.version, '1.1.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 8);
+    assert.equal(tools.length, 10);
     assert.deepEqual(tools.map(t => t.name).sort(), [
       'calculate_sample_size', 'generate_shift_cycle', 'generate_submission_timeline',
-      'lookup_doi_pmid', 'recommend_clinical_stat', 'reporting_checklist',
-      'search_open_access', 'search_sci_phrasebank'
+      'get_2027_holiday_shift_calendar', 'lookup_doi_pmid', 'recommend_clinical_stat',
+      'reporting_checklist', 'search_oa_medical_journals', 'search_open_access',
+      'search_sci_phrasebank'
     ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
@@ -102,6 +103,33 @@ test('MCP stdio E2E: initialize -> tools/list (8) -> tools/call (4 local tools)'
     assert.equal(rota.ics.validation.event_count, 7);
     assert.equal(rota.import_links.website.protocol, 'https:');
     assert.equal(rota.import_links.deep_link.protocol, 'jipaiban:');
+
+    // tools/call 5: offline OA medical journal search
+    const oaJournals = structured(await client.callTool({
+      name: 'search_oa_medical_journals',
+      arguments: { query: 'cardiology', limit: 3, no_apc_only: false }
+    }));
+    assert.equal(oaJournals.dataset.journal_count, 5000);
+    assert.equal(oaJournals.dataset.subject_count, 40);
+    assert.equal(oaJournals.returned, 3);
+    assert.ok(oaJournals.results.every(hit =>
+      hit.links.journal_zh.startsWith('https://jikeyan.cn/journals/') &&
+      hit.links.journal_en.startsWith('https://global.jikeyan.cn/en/journals/') &&
+      hit.links.oa_finder.includes('/tools/oa-finder/?q=') &&
+      hit.links.submission_timeline.includes('/tools/submission-timeline/?journal=')));
+
+    // tools/call 6: 2027 holiday + shift calendar
+    const holidayCalendar = structured(await client.callTool({
+      name: 'get_2027_holiday_shift_calendar',
+      arguments: { country: 'china', template_slug: 'two-shift-12h-2on2off' }
+    }));
+    assert.equal(holidayCalendar.country.slug, 'china');
+    assert.equal(holidayCalendar.overlap.total_holidays, 7);
+    assert.equal(holidayCalendar.overlap.on_day_shift + holidayCalendar.overlap.on_night_shift + holidayCalendar.overlap.on_rest_day, 7);
+    assert.equal(holidayCalendar.ics.validation.event_count, 372);
+    assert.equal(holidayCalendar.ics.validation.crlf, true);
+    assert.equal(holidayCalendar.links.website, 'https://jipaiban.junshian.cn/calendars-2027/country/china/');
+    assert.equal(holidayCalendar.links.deep_link.startsWith('jipaiban://open/cycle?'), true);
   });
 });
 

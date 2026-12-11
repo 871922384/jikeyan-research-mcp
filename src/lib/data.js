@@ -21,7 +21,9 @@ function datasets() {
       phrasebank: readJsonl('sci-medical-phrasebank-bilingual.jsonl'),
       decisionTree: readJson('clinical-biostatistics-decision-tree.json'),
       checklists: readJson('clinical-reporting-checklists.json'),
-      shiftTemplates: readJson('shift-work-cycle-templates.json')
+      shiftTemplates: readJson('shift-work-cycle-templates.json'),
+      oaMedicalJournals: readJson('oa-medical-journals-5000.json'),
+      publicHolidays2027: readJson('public-holidays-2027-12countries.json')
     };
   }
   return cache;
@@ -31,3 +33,5 @@ export const loadPhrasebank = () => datasets().phrasebank;
 export const loadDecisionTree = () => datasets().decisionTree;
 export const loadChecklists = () => datasets().checklists;
 export const loadShiftTemplates = () => datasets().shiftTemplates;
+export const loadOaMedicalJournals = () => datasets().oaMedicalJournals;
+export const loadPublicHolidays2027 = () => datasets().publicHolidays2027;

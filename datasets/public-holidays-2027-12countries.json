@@ -1,0 +1,874 @@
+{
+  "name": "public-holidays-2027-12countries",
+  "version": "1.1.0",
+  "license": "CC-BY-4.0",
+  "year": 2027,
+  "description": "Clean, machine-readable 2027 public-holiday reference dates for 12 countries, used to overlay statutory holidays on real shift cycles for scheduling and leave planning.",
+  "provenance": "Extracted from the public jipaiban 2027 holiday reference data layer; dates are reference values only and local official announcements prevail.",
+  "country_count": 12,
+  "holiday_count": 141,
+  "countries": [
+    {
+      "slug": "china",
+      "name_zh": "中国",
+      "name_en": "China",
+      "name_local": "中国",
+      "locale": "zh",
+      "lang": "zh-CN",
+      "og_locale": "zh_CN",
+      "timezone": "Asia/Shanghai",
+      "note": "参考 2027 农历/公历传统节日日期，具体调休以国务院当年公告为准。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "元旦",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-02-06",
+          "local": "春节",
+          "en": "Spring Festival (Chinese New Year)"
+        },
+        {
+          "date": "2027-04-05",
+          "local": "清明节",
+          "en": "Qingming Festival"
+        },
+        {
+          "date": "2027-05-01",
+          "local": "劳动节",
+          "en": "Labour Day"
+        },
+        {
+          "date": "2027-06-09",
+          "local": "端午节",
+          "en": "Dragon Boat Festival"
+        },
+        {
+          "date": "2027-09-15",
+          "local": "中秋节",
+          "en": "Mid-Autumn Festival"
+        },
+        {
+          "date": "2027-10-01",
+          "local": "国庆节",
+          "en": "National Day"
+        }
+      ]
+    },
+    {
+      "slug": "usa",
+      "name_zh": "美国",
+      "name_en": "United States",
+      "name_local": "United States",
+      "locale": "en",
+      "lang": "en",
+      "og_locale": "en_US",
+      "timezone": "America/New_York",
+      "note": "美国联邦节假日参考日期，含周末补休日；各州与雇主安排可能不同。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "New Year's Day",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-01-18",
+          "local": "Martin Luther King Jr. Day",
+          "en": "Martin Luther King Jr. Day"
+        },
+        {
+          "date": "2027-02-15",
+          "local": "Washington's Birthday",
+          "en": "Washington's Birthday"
+        },
+        {
+          "date": "2027-05-31",
+          "local": "Memorial Day",
+          "en": "Memorial Day"
+        },
+        {
+          "date": "2027-06-18",
+          "local": "Juneteenth (observed)",
+          "en": "Juneteenth National Independence Day (observed)"
+        },
+        {
+          "date": "2027-07-05",
+          "local": "Independence Day (observed)",
+          "en": "Independence Day (observed)"
+        },
+        {
+          "date": "2027-09-06",
+          "local": "Labor Day",
+          "en": "Labor Day"
+        },
+        {
+          "date": "2027-10-11",
+          "local": "Columbus Day",
+          "en": "Columbus Day"
+        },
+        {
+          "date": "2027-11-11",
+          "local": "Veterans Day",
+          "en": "Veterans Day"
+        },
+        {
+          "date": "2027-11-25",
+          "local": "Thanksgiving Day",
+          "en": "Thanksgiving Day"
+        },
+        {
+          "date": "2027-12-24",
+          "local": "Christmas Day (observed)",
+          "en": "Christmas Day (observed)"
+        }
+      ]
+    },
+    {
+      "slug": "uk",
+      "name_zh": "英国",
+      "name_en": "United Kingdom",
+      "name_local": "United Kingdom",
+      "locale": "en",
+      "lang": "en",
+      "og_locale": "en_GB",
+      "timezone": "Europe/London",
+      "note": "英格兰与威尔士银行假日参考日期；苏格兰与北爱尔兰安排不同。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "New Year's Day",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-03-26",
+          "local": "Good Friday",
+          "en": "Good Friday"
+        },
+        {
+          "date": "2027-03-29",
+          "local": "Easter Monday",
+          "en": "Easter Monday"
+        },
+        {
+          "date": "2027-05-03",
+          "local": "Early May bank holiday",
+          "en": "Early May bank holiday"
+        },
+        {
+          "date": "2027-05-31",
+          "local": "Spring bank holiday",
+          "en": "Spring bank holiday"
+        },
+        {
+          "date": "2027-08-30",
+          "local": "Summer bank holiday",
+          "en": "Summer bank holiday"
+        },
+        {
+          "date": "2027-12-27",
+          "local": "Christmas Day (substitute day)",
+          "en": "Christmas Day (substitute day)"
+        },
+        {
+          "date": "2027-12-28",
+          "local": "Boxing Day (substitute day)",
+          "en": "Boxing Day (substitute day)"
+        }
+      ]
+    },
+    {
+      "slug": "japan",
+      "name_zh": "日本",
+      "name_en": "Japan",
+      "name_local": "日本",
+      "locale": "ja",
+      "lang": "ja",
+      "og_locale": "ja_JP",
+      "timezone": "Asia/Tokyo",
+      "note": "日本国定假日参考日期，含 2027 年春分日振替休日。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "元日",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-01-11",
+          "local": "成人の日",
+          "en": "Coming of Age Day"
+        },
+        {
+          "date": "2027-02-11",
+          "local": "建国記念の日",
+          "en": "National Foundation Day"
+        },
+        {
+          "date": "2027-02-23",
+          "local": "天皇誕生日",
+          "en": "The Emperor's Birthday"
+        },
+        {
+          "date": "2027-03-21",
+          "local": "春分の日",
+          "en": "Vernal Equinox Day"
+        },
+        {
+          "date": "2027-03-22",
+          "local": "振替休日",
+          "en": "Substitute Holiday (Vernal Equinox)"
+        },
+        {
+          "date": "2027-04-29",
+          "local": "昭和の日",
+          "en": "Shōwa Day"
+        },
+        {
+          "date": "2027-05-03",
+          "local": "憲法記念日",
+          "en": "Constitution Memorial Day"
+        },
+        {
+          "date": "2027-05-04",
+          "local": "みどりの日",
+          "en": "Greenery Day"
+        },
+        {
+          "date": "2027-05-05",
+          "local": "こどもの日",
+          "en": "Children's Day"
+        },
+        {
+          "date": "2027-07-19",
+          "local": "海の日",
+          "en": "Marine Day"
+        },
+        {
+          "date": "2027-08-11",
+          "local": "山の日",
+          "en": "Mountain Day"
+        },
+        {
+          "date": "2027-09-20",
+          "local": "敬老の日",
+          "en": "Respect for the Aged Day"
+        },
+        {
+          "date": "2027-09-23",
+          "local": "秋分の日",
+          "en": "Autumnal Equinox Day"
+        },
+        {
+          "date": "2027-10-11",
+          "local": "スポーツの日",
+          "en": "Sports Day"
+        },
+        {
+          "date": "2027-11-03",
+          "local": "文化の日",
+          "en": "Culture Day"
+        },
+        {
+          "date": "2027-11-23",
+          "local": "勤労感謝の日",
+          "en": "Labour Thanksgiving Day"
+        }
+      ]
+    },
+    {
+      "slug": "germany",
+      "name_zh": "德国",
+      "name_en": "Germany",
+      "name_local": "Deutschland",
+      "locale": "de",
+      "lang": "de",
+      "og_locale": "de_DE",
+      "timezone": "Europe/Berlin",
+      "note": "德国全国性法定假日参考日期；各州另有地方性假日。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "Neujahr",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-03-26",
+          "local": "Karfreitag",
+          "en": "Good Friday"
+        },
+        {
+          "date": "2027-03-29",
+          "local": "Ostermontag",
+          "en": "Easter Monday"
+        },
+        {
+          "date": "2027-05-01",
+          "local": "Tag der Arbeit",
+          "en": "Labour Day"
+        },
+        {
+          "date": "2027-05-06",
+          "local": "Christi Himmelfahrt",
+          "en": "Ascension Day"
+        },
+        {
+          "date": "2027-05-17",
+          "local": "Pfingstmontag",
+          "en": "Whit Monday"
+        },
+        {
+          "date": "2027-10-03",
+          "local": "Tag der Deutschen Einheit",
+          "en": "German Unity Day"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "1. Weihnachtstag",
+          "en": "Christmas Day"
+        },
+        {
+          "date": "2027-12-26",
+          "local": "2. Weihnachtstag",
+          "en": "Second Day of Christmas"
+        }
+      ]
+    },
+    {
+      "slug": "france",
+      "name_zh": "法国",
+      "name_en": "France",
+      "name_local": "France",
+      "locale": "fr",
+      "lang": "fr",
+      "og_locale": "fr_FR",
+      "timezone": "Europe/Paris",
+      "note": "法国本土 11 个法定假日参考日期；阿尔萨斯-摩泽尔等地另有安排。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "Jour de l'an",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-03-29",
+          "local": "Lundi de Pâques",
+          "en": "Easter Monday"
+        },
+        {
+          "date": "2027-05-01",
+          "local": "Fête du Travail",
+          "en": "Labour Day"
+        },
+        {
+          "date": "2027-05-06",
+          "local": "Ascension",
+          "en": "Ascension Day"
+        },
+        {
+          "date": "2027-05-08",
+          "local": "Victoire 1945",
+          "en": "Victory in Europe Day"
+        },
+        {
+          "date": "2027-05-17",
+          "local": "Lundi de Pentecôte",
+          "en": "Whit Monday"
+        },
+        {
+          "date": "2027-07-14",
+          "local": "Fête nationale",
+          "en": "Bastille Day"
+        },
+        {
+          "date": "2027-08-15",
+          "local": "Assomption",
+          "en": "Assumption Day"
+        },
+        {
+          "date": "2027-11-01",
+          "local": "Toussaint",
+          "en": "All Saints' Day"
+        },
+        {
+          "date": "2027-11-11",
+          "local": "Armistice 1918",
+          "en": "Armistice Day"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "Noël",
+          "en": "Christmas Day"
+        }
+      ]
+    },
+    {
+      "slug": "spain",
+      "name_zh": "西班牙",
+      "name_en": "Spain",
+      "name_local": "España",
+      "locale": "es",
+      "lang": "es",
+      "og_locale": "es_ES",
+      "timezone": "Europe/Madrid",
+      "note": "西班牙全国性法定假日参考日期；各自治区另有地方性假日。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "Año Nuevo",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-01-06",
+          "local": "Día de Reyes",
+          "en": "Epiphany"
+        },
+        {
+          "date": "2027-03-26",
+          "local": "Viernes Santo",
+          "en": "Good Friday"
+        },
+        {
+          "date": "2027-05-01",
+          "local": "Día del Trabajador",
+          "en": "Labour Day"
+        },
+        {
+          "date": "2027-08-15",
+          "local": "Asunción",
+          "en": "Assumption Day"
+        },
+        {
+          "date": "2027-10-12",
+          "local": "Fiesta Nacional de España",
+          "en": "National Day of Spain"
+        },
+        {
+          "date": "2027-11-01",
+          "local": "Todos los Santos",
+          "en": "All Saints' Day"
+        },
+        {
+          "date": "2027-12-06",
+          "local": "Día de la Constitución",
+          "en": "Constitution Day"
+        },
+        {
+          "date": "2027-12-08",
+          "local": "Inmaculada Concepción",
+          "en": "Immaculate Conception"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "Navidad",
+          "en": "Christmas Day"
+        }
+      ]
+    },
+    {
+      "slug": "south-korea",
+      "name_zh": "韩国",
+      "name_en": "South Korea",
+      "name_local": "대한민국",
+      "locale": "ko",
+      "lang": "ko",
+      "og_locale": "ko_KR",
+      "timezone": "Asia/Seoul",
+      "note": "韩国法定公休日参考日期，含周末与重叠假日的补休日。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "신정",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-02-06",
+          "local": "설날",
+          "en": "Seollal"
+        },
+        {
+          "date": "2027-02-07",
+          "local": "설날 연휴",
+          "en": "Seollal Holiday"
+        },
+        {
+          "date": "2027-02-08",
+          "local": "설날 연휴",
+          "en": "Seollal Holiday"
+        },
+        {
+          "date": "2027-02-09",
+          "local": "설날 대체공휴일",
+          "en": "Seollal Substitute Holiday"
+        },
+        {
+          "date": "2027-03-01",
+          "local": "삼일절",
+          "en": "March 1st Movement Day"
+        },
+        {
+          "date": "2027-05-05",
+          "local": "어린이날",
+          "en": "Children's Day"
+        },
+        {
+          "date": "2027-05-13",
+          "local": "부처님오신날",
+          "en": "Buddha's Birthday"
+        },
+        {
+          "date": "2027-06-06",
+          "local": "현충일",
+          "en": "Memorial Day"
+        },
+        {
+          "date": "2027-06-07",
+          "local": "현충일 대체공휴일",
+          "en": "Memorial Day Substitute Holiday"
+        },
+        {
+          "date": "2027-08-15",
+          "local": "광복절",
+          "en": "Liberation Day"
+        },
+        {
+          "date": "2027-08-16",
+          "local": "광복절 대체공휴일",
+          "en": "Liberation Day Substitute Holiday"
+        },
+        {
+          "date": "2027-09-14",
+          "local": "추석 연휴",
+          "en": "Chuseok Holiday"
+        },
+        {
+          "date": "2027-09-15",
+          "local": "추석",
+          "en": "Chuseok"
+        },
+        {
+          "date": "2027-09-16",
+          "local": "추석 연휴",
+          "en": "Chuseok Holiday"
+        },
+        {
+          "date": "2027-10-03",
+          "local": "개천절",
+          "en": "National Foundation Day"
+        },
+        {
+          "date": "2027-10-04",
+          "local": "개천절 대체공휴일",
+          "en": "National Foundation Day Substitute Holiday"
+        },
+        {
+          "date": "2027-10-09",
+          "local": "한글날",
+          "en": "Hangeul Day"
+        },
+        {
+          "date": "2027-10-11",
+          "local": "한글날 대체공휴일",
+          "en": "Hangeul Day Substitute Holiday"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "성탄절",
+          "en": "Christmas Day"
+        },
+        {
+          "date": "2027-12-27",
+          "local": "성탄절 대체공휴일",
+          "en": "Christmas Substitute Holiday"
+        }
+      ]
+    },
+    {
+      "slug": "brazil",
+      "name_zh": "巴西",
+      "name_en": "Brazil",
+      "name_local": "Brasil",
+      "locale": "pt",
+      "lang": "pt-BR",
+      "og_locale": "pt_BR",
+      "timezone": "America/Sao_Paulo",
+      "note": "巴西全国性法定假日参考日期；狂欢节与 Corpus Christi 的放假口径按联邦与地方安排。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "Confraternização Universal",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-02-09",
+          "local": "Carnaval",
+          "en": "Carnival Tuesday"
+        },
+        {
+          "date": "2027-03-26",
+          "local": "Sexta-feira Santa",
+          "en": "Good Friday"
+        },
+        {
+          "date": "2027-04-21",
+          "local": "Tiradentes",
+          "en": "Tiradentes Day"
+        },
+        {
+          "date": "2027-05-01",
+          "local": "Dia do Trabalhador",
+          "en": "Labour Day"
+        },
+        {
+          "date": "2027-05-27",
+          "local": "Corpus Christi",
+          "en": "Corpus Christi"
+        },
+        {
+          "date": "2027-09-07",
+          "local": "Independência do Brasil",
+          "en": "Independence Day"
+        },
+        {
+          "date": "2027-10-12",
+          "local": "Nossa Senhora Aparecida",
+          "en": "Our Lady of Aparecida"
+        },
+        {
+          "date": "2027-11-02",
+          "local": "Finados",
+          "en": "All Souls' Day"
+        },
+        {
+          "date": "2027-11-15",
+          "local": "Proclamação da República",
+          "en": "Republic Proclamation Day"
+        },
+        {
+          "date": "2027-11-20",
+          "local": "Dia da Consciência Negra",
+          "en": "Black Awareness Day"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "Natal",
+          "en": "Christmas Day"
+        }
+      ]
+    },
+    {
+      "slug": "canada",
+      "name_zh": "加拿大",
+      "name_en": "Canada",
+      "name_local": "Canada",
+      "locale": "en",
+      "lang": "en",
+      "og_locale": "en_CA",
+      "timezone": "America/Toronto",
+      "note": "加拿大联邦法定假日参考日期；各省与地区安排不同。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "New Year's Day",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-03-26",
+          "local": "Good Friday",
+          "en": "Good Friday"
+        },
+        {
+          "date": "2027-05-24",
+          "local": "Victoria Day",
+          "en": "Victoria Day"
+        },
+        {
+          "date": "2027-07-01",
+          "local": "Canada Day",
+          "en": "Canada Day"
+        },
+        {
+          "date": "2027-09-06",
+          "local": "Labour Day",
+          "en": "Labour Day"
+        },
+        {
+          "date": "2027-09-30",
+          "local": "National Day for Truth and Reconciliation",
+          "en": "National Day for Truth and Reconciliation"
+        },
+        {
+          "date": "2027-10-11",
+          "local": "Thanksgiving",
+          "en": "Thanksgiving Day"
+        },
+        {
+          "date": "2027-11-11",
+          "local": "Remembrance Day",
+          "en": "Remembrance Day"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "Christmas Day",
+          "en": "Christmas Day"
+        },
+        {
+          "date": "2027-12-26",
+          "local": "Boxing Day",
+          "en": "Boxing Day"
+        }
+      ]
+    },
+    {
+      "slug": "australia",
+      "name_zh": "澳大利亚",
+      "name_en": "Australia",
+      "name_local": "Australia",
+      "locale": "en",
+      "lang": "en",
+      "og_locale": "en_AU",
+      "timezone": "Australia/Sydney",
+      "note": "澳大利亚全国性公共假日参考日期；各州与领地安排不同，国王诞辰日多数州在 6 月。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "New Year's Day",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-01-26",
+          "local": "Australia Day",
+          "en": "Australia Day"
+        },
+        {
+          "date": "2027-03-26",
+          "local": "Good Friday",
+          "en": "Good Friday"
+        },
+        {
+          "date": "2027-03-27",
+          "local": "Easter Saturday",
+          "en": "Easter Saturday"
+        },
+        {
+          "date": "2027-03-28",
+          "local": "Easter Sunday",
+          "en": "Easter Sunday"
+        },
+        {
+          "date": "2027-03-29",
+          "local": "Easter Monday",
+          "en": "Easter Monday"
+        },
+        {
+          "date": "2027-04-25",
+          "local": "Anzac Day",
+          "en": "Anzac Day"
+        },
+        {
+          "date": "2027-04-26",
+          "local": "Anzac Day (observed)",
+          "en": "Anzac Day (observed)"
+        },
+        {
+          "date": "2027-06-14",
+          "local": "King's Birthday",
+          "en": "King's Birthday"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "Christmas Day",
+          "en": "Christmas Day"
+        },
+        {
+          "date": "2027-12-26",
+          "local": "Boxing Day",
+          "en": "Boxing Day"
+        },
+        {
+          "date": "2027-12-27",
+          "local": "Christmas Day (observed)",
+          "en": "Christmas Day (observed)"
+        },
+        {
+          "date": "2027-12-28",
+          "local": "Boxing Day (observed)",
+          "en": "Boxing Day (observed)"
+        }
+      ]
+    },
+    {
+      "slug": "singapore",
+      "name_zh": "新加坡",
+      "name_en": "Singapore",
+      "name_local": "Singapore",
+      "locale": "en",
+      "lang": "en",
+      "og_locale": "en_SG",
+      "timezone": "Asia/Singapore",
+      "note": "新加坡人力部 2027 年公休日参考日期，含农历新年补休日。",
+      "holidays": [
+        {
+          "date": "2027-01-01",
+          "local": "New Year's Day",
+          "en": "New Year's Day"
+        },
+        {
+          "date": "2027-02-06",
+          "local": "Chinese New Year",
+          "en": "Chinese New Year"
+        },
+        {
+          "date": "2027-02-07",
+          "local": "Chinese New Year (Day 2)",
+          "en": "Chinese New Year (Day 2)"
+        },
+        {
+          "date": "2027-02-08",
+          "local": "Chinese New Year (observed)",
+          "en": "Chinese New Year (observed)"
+        },
+        {
+          "date": "2027-03-10",
+          "local": "Hari Raya Puasa",
+          "en": "Hari Raya Puasa"
+        },
+        {
+          "date": "2027-03-26",
+          "local": "Good Friday",
+          "en": "Good Friday"
+        },
+        {
+          "date": "2027-05-01",
+          "local": "Labour Day",
+          "en": "Labour Day"
+        },
+        {
+          "date": "2027-05-17",
+          "local": "Hari Raya Haji",
+          "en": "Hari Raya Haji"
+        },
+        {
+          "date": "2027-05-20",
+          "local": "Vesak Day",
+          "en": "Vesak Day"
+        },
+        {
+          "date": "2027-08-09",
+          "local": "National Day",
+          "en": "National Day"
+        },
+        {
+          "date": "2027-10-28",
+          "local": "Deepavali",
+          "en": "Deepavali"
+        },
+        {
+          "date": "2027-12-25",
+          "local": "Christmas Day",
+          "en": "Christmas Day"
+        }
+      ]
+    }
+  ],
+  "compliance_note": "Scheduling and leave-planning reference only. Holiday dates are public reference values; China adjustments follow the State Council announcement and other countries follow local official publications. No payroll, wage, overtime or salary calculation and no government or employer endorsement."
+}

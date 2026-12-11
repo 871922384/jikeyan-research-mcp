@@ -13,15 +13,16 @@ import { validateLink } from '../../src/lib/links.js';
 import { loadShiftTemplates } from '../../src/lib/data.js';
 import { CROSSREF_FIXTURE, EPMC_FIXTURE, NCBI_FIXTURE, OA_FIXTURES, makeFetchMock } from './helpers.js';
 
-test('all 8 tools expose name, description, zod schema and run()', () => {
-  assert.equal(TOOLS.length, 8);
+test('all 10 tools expose name, description, zod schema and run()', () => {
+  assert.equal(TOOLS.length, 10);
   assert.deepEqual(TOOL_NAMES, [
     'recommend_clinical_stat', 'calculate_sample_size', 'search_sci_phrasebank',
     'reporting_checklist', 'lookup_doi_pmid', 'search_open_access',
-    'generate_submission_timeline', 'generate_shift_cycle'
+    'generate_submission_timeline', 'generate_shift_cycle',
+    'search_oa_medical_journals', 'get_2027_holiday_shift_calendar'
   ]);
   for (const tool of TOOLS) {
-    assert.match(tool.name, /^[a-z_]+$/);
+    assert.match(tool.name, /^[a-z0-9_]+$/);
     assert.ok(tool.description.length > 100, `${tool.name} description too short`);
     assert.equal(typeof tool.run, 'function');
     assert.equal(tool.inputSchema._def.typeName, 'ZodObject');

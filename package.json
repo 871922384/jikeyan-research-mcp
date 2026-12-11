@@ -1,7 +1,7 @@
 {
   "name": "jikeyan-research-mcp",
-  "version": "1.0.0",
-  "description": "Open-source, no-auth MCP server and structured datasets for clinical research: biostatistics selection, sample size, SCI phrasebank, reporting checklists, DOI/PMID lookup, open-access search, submission timelines and nursing shift cycles.",
+  "version": "1.1.0",
+  "description": "Open-source, no-auth MCP server and structured datasets for clinical research: biostatistics selection, sample size, SCI phrasebank, reporting checklists, DOI/PMID lookup, open-access search, 5,000 medical OA journals, submission timelines, nursing shift cycles and 2027 holiday calendars.",
   "type": "module",
   "license": "MIT",
   "author": "Jikeyan Research MCP contributors",
@@ -44,6 +44,8 @@
     "pubmed",
     "crossref",
     "open-access",
+    "medical-journals",
+    "public-holidays",
     "sci-writing",
     "phrasebank",
     "reporting-guidelines",
