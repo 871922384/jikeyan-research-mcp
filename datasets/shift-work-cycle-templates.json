@@ -1,0 +1,1212 @@
+{
+  "name": "shift-work-cycle-templates",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "description": "Calendar-neutral, reusable shift-work cycle templates for clinical, nursing and continuous-operation staffing. Cycles are abstract code sequences; a concrete calendar is produced by the generate_shift_cycle tool using a chosen start date and 1-31 day horizon.",
+  "updated": "2026-12-11",
+  "fields": {
+    "id": "stable template identifier",
+    "name_en": "English template name",
+    "name_zh": "Chinese template name",
+    "region": "where the pattern is commonly used (descriptive only, no endorsement)",
+    "category": "shift length family",
+    "description": "plain-language description of the pattern",
+    "cycle_length_days": "number of days in one full repeating cycle",
+    "cycle": "array of shift codes, one entry per cycle day",
+    "shift_types": "definitions of the codes used in the cycle, with start/end time and nominal hours",
+    "estimated_hours_per_cycle": "sum of nominal shift hours over one full cycle (scheduling estimate only)",
+    "notes": "practical caveats"
+  },
+  "compliance_note": "Scheduling utility only. Nominal hours are estimates derived from the shift table, NOT payroll, wage, overtime or salary calculations. No hospital, health system, employer or government endorsement is claimed. Users must verify local working-time regulations.",
+  "template_count": 21,
+  "templates": [
+    {
+      "id": "two_shift_12h_2on2off",
+      "name_en": "12-hour two-shift rotation (2 on / 2 off)",
+      "name_zh": "两班倒 12 小时（上二休二）",
+      "region": "China",
+      "category": "12-hour",
+      "description": "Two 12-hour crews alternate day and night blocks with two rest days between blocks.",
+      "cycle_length_days": 6,
+      "cycle": [
+        "D",
+        "D",
+        "N",
+        "N",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 48,
+      "notes": "Common in Chinese hospitals and manufacturing; forward rotation (day then night) is preferred."
+    },
+    {
+      "id": "three_shift_8h",
+      "name_en": "8-hour three-shift rotation",
+      "name_zh": "三班倒 8 小时",
+      "region": "China / global",
+      "category": "8-hour",
+      "description": "Classic 8-hour morning / afternoon / night coverage with a rest day.",
+      "cycle_length_days": 4,
+      "cycle": [
+        "M",
+        "A",
+        "G",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "M",
+          "name_en": "Morning shift (8 h)",
+          "name_zh": "早班（8小时）",
+          "start": "07:00",
+          "end": "15:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "G",
+          "name_en": "Night shift (8 h)",
+          "name_zh": "夜班／大夜班（8小时）",
+          "start": "23:00",
+          "end": "07:00",
+          "hours": 8,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 24,
+      "notes": "Forward (clockwise) rotation M -> A -> G is better tolerated than backward rotation."
+    },
+    {
+      "id": "four_crews_three_shifts",
+      "name_en": "Four crews, three shifts (4 groups / 3 shifts)",
+      "name_zh": "四班三倒",
+      "region": "China",
+      "category": "8-hour",
+      "description": "Four crews cover three 8-hour shifts so one crew rests each cycle; each shift worked twice before rotation.",
+      "cycle_length_days": 8,
+      "cycle": [
+        "M",
+        "M",
+        "A",
+        "A",
+        "G",
+        "G",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "M",
+          "name_en": "Morning shift (8 h)",
+          "name_zh": "早班（8小时）",
+          "start": "07:00",
+          "end": "15:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "G",
+          "name_en": "Night shift (8 h)",
+          "name_zh": "夜班／大夜班（8小时）",
+          "start": "23:00",
+          "end": "07:00",
+          "hours": 8,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 48,
+      "notes": "Widely used in Chinese nursing and continuous process industries."
+    },
+    {
+      "id": "panama_28d",
+      "name_en": "Panama / 2-2-3 schedule (28 days)",
+      "name_zh": "巴拿马班 2-2-3（28天）",
+      "region": "United States / global",
+      "category": "12-hour",
+      "description": "Two teams alternate 12-hour day and night blocks in a 2-on, 2-off, 3-on pattern with a long rest block.",
+      "cycle_length_days": 28,
+      "cycle": [
+        "D",
+        "D",
+        "O",
+        "O",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O",
+        "D",
+        "D",
+        "D",
+        "O",
+        "O",
+        "N",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O",
+        "D",
+        "D",
+        "D",
+        "D",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        }
+      ],
+      "estimated_hours_per_cycle": 168,
+      "notes": "Also called the 2-2-3 or Chicago rotation; every other weekend is off."
+    },
+    {
+      "id": "dupont_28d",
+      "name_en": "DuPont-style 12-hour rotation (28 days)",
+      "name_zh": "杜邦式 12 小时轮班（28天）",
+      "region": "United States",
+      "category": "12-hour",
+      "description": "Four-crew 12-hour rotation with extended night blocks and a long break at the end of the cycle.",
+      "cycle_length_days": 28,
+      "cycle": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O",
+        "D",
+        "D",
+        "D",
+        "D",
+        "O",
+        "O",
+        "O",
+        "N",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O",
+        "D",
+        "D",
+        "D",
+        "D",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        }
+      ],
+      "estimated_hours_per_cycle": 180,
+      "notes": "A four-team 12-hour pattern derived from the DuPont rotation; check local working-time limits."
+    },
+    {
+      "id": "four_on_four_off_12h",
+      "name_en": "4 on / 4 off, 12-hour",
+      "name_zh": "上四休四 12 小时",
+      "region": "United Kingdom / Europe",
+      "category": "12-hour",
+      "description": "Four consecutive 12-hour day shifts, four rest days, four night shifts, four rest days.",
+      "cycle_length_days": 16,
+      "cycle": [
+        "D",
+        "D",
+        "D",
+        "D",
+        "O",
+        "O",
+        "O",
+        "O",
+        "N",
+        "N",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        }
+      ],
+      "estimated_hours_per_cycle": 96,
+      "notes": "Common in UK emergency services and continuous operations."
+    },
+    {
+      "id": "continental_21d",
+      "name_en": "Continental forward rotation (21 days)",
+      "name_zh": "大陆式顺向轮班（21天）",
+      "region": "Europe",
+      "category": "8-hour",
+      "description": "Three weeks of morning, afternoon and night blocks with rest days between blocks.",
+      "cycle_length_days": 21,
+      "cycle": [
+        "M",
+        "M",
+        "M",
+        "M",
+        "M",
+        "O",
+        "O",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "O",
+        "O",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "M",
+          "name_en": "Morning shift (8 h)",
+          "name_zh": "早班（8小时）",
+          "start": "07:00",
+          "end": "15:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "G",
+          "name_en": "Night shift (8 h)",
+          "name_zh": "夜班／大夜班（8小时）",
+          "start": "23:00",
+          "end": "07:00",
+          "hours": 8,
+          "overnight": true,
+          "color": "#3B5BDB"
+        }
+      ],
+      "estimated_hours_per_cycle": 120,
+      "notes": "Also known as the continental or 3-week rotating shift."
+    },
+    {
+      "id": "rapid_forward_7d",
+      "name_en": "Rapid forward rotation (7 days)",
+      "name_zh": "快速顺向轮班（7天）",
+      "region": "Scandinavia / Europe",
+      "category": "8-hour",
+      "description": "Two days on each of morning, afternoon and night shifts followed by a rest day.",
+      "cycle_length_days": 7,
+      "cycle": [
+        "M",
+        "M",
+        "A",
+        "A",
+        "G",
+        "G",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "M",
+          "name_en": "Morning shift (8 h)",
+          "name_zh": "早班（8小时）",
+          "start": "07:00",
+          "end": "15:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "G",
+          "name_en": "Night shift (8 h)",
+          "name_zh": "夜班／大夜班（8小时）",
+          "start": "23:00",
+          "end": "07:00",
+          "hours": 8,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 48,
+      "notes": "Short, forward-rotating cycles are associated with better circadian adaptation."
+    },
+    {
+      "id": "five_on_two_off_8h",
+      "name_en": "5 on / 2 off office-hours",
+      "name_zh": "做五休二常白班",
+      "region": "Global",
+      "category": "8-hour",
+      "description": "Standard Monday-to-Friday daytime schedule with a two-day weekend.",
+      "cycle_length_days": 7,
+      "cycle": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "W",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "W",
+          "name_en": "Office-hours day (8 h)",
+          "name_zh": "常白班（8小时）",
+          "start": "09:00",
+          "end": "17:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#40C057"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 40,
+      "notes": "Baseline template for outpatient clinics, research coordinators and administrative staff."
+    },
+    {
+      "id": "five_on_two_off_12h",
+      "name_en": "5 on / 2 off 12-hour days",
+      "name_zh": "做五休二 12 小时白班",
+      "region": "Global",
+      "category": "12-hour",
+      "description": "Five consecutive 12-hour day shifts followed by two rest days.",
+      "cycle_length_days": 7,
+      "cycle": [
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 60,
+      "notes": "Check cumulative weekly hours against local regulations before use."
+    },
+    {
+      "id": "seven_on_seven_off_12h",
+      "name_en": "7 on / 7 off, 12-hour",
+      "name_zh": "上七休七 12 小时",
+      "region": "United States / Australia",
+      "category": "12-hour",
+      "description": "Seven consecutive 12-hour day shifts followed by seven rest days, then a night block.",
+      "cycle_length_days": 28,
+      "cycle": [
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "D",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        }
+      ],
+      "estimated_hours_per_cycle": 168,
+      "notes": "Popular in remote-site and fly-in fly-out clinical staffing."
+    },
+    {
+      "id": "permanent_nights_12h",
+      "name_en": "Permanent night shift, 12-hour",
+      "name_zh": "专职夜班 12 小时",
+      "region": "Global",
+      "category": "12-hour",
+      "description": "Fixed night team with four nights on and three rest days.",
+      "cycle_length_days": 7,
+      "cycle": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 48,
+      "notes": "Avoids circadian re-entrainment from rotation but has its own health considerations."
+    },
+    {
+      "id": "evening_only_8h",
+      "name_en": "Fixed evening shift",
+      "name_zh": "固定中班 8 小时",
+      "region": "Global",
+      "category": "8-hour",
+      "description": "Fixed afternoon/evening coverage with two rest days.",
+      "cycle_length_days": 7,
+      "cycle": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 40,
+      "notes": "Useful for evening outpatient and diagnostic services."
+    },
+    {
+      "id": "in_house_24h_1in4",
+      "name_en": "1-in-4 24-hour in-house on-call",
+      "name_zh": "四天一次 24 小时值班",
+      "region": "China / global",
+      "category": "24-hour",
+      "description": "One 24-hour in-house duty day followed by three recovery/ordinary days.",
+      "cycle_length_days": 4,
+      "cycle": [
+        "X",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "X",
+          "name_en": "24-hour on-call / in-house duty",
+          "name_zh": "24小时值班／住院总",
+          "start": "08:00",
+          "end": "08:00",
+          "hours": 24,
+          "overnight": true,
+          "color": "#7048E8"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 24,
+      "notes": "Common for resident physicians; subsequent rest must comply with local duty-hour rules."
+    },
+    {
+      "id": "fortyeight_ninetysix",
+      "name_en": "48/96 (2 days on, 4 days off)",
+      "name_zh": "48/96 值班制",
+      "region": "United States",
+      "category": "24-hour",
+      "description": "Two consecutive 24-hour duty periods followed by four days off.",
+      "cycle_length_days": 6,
+      "cycle": [
+        "X",
+        "X",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "X",
+          "name_en": "24-hour on-call / in-house duty",
+          "name_zh": "24小时值班／住院总",
+          "start": "08:00",
+          "end": "08:00",
+          "hours": 24,
+          "overnight": true,
+          "color": "#7048E8"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 48,
+      "notes": "Used in EMS and fire-based medical services; not a wage or payroll calculation."
+    },
+    {
+      "id": "two_crew_24h",
+      "name_en": "Two-crew alternate-day 24-hour duty",
+      "name_zh": "两组交替 24 小时值班",
+      "region": "Japan / global",
+      "category": "24-hour",
+      "description": "Alternating 24-hour duty and rest days for two crews.",
+      "cycle_length_days": 2,
+      "cycle": [
+        "X",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "X",
+          "name_en": "24-hour on-call / in-house duty",
+          "name_zh": "24小时值班／住院总",
+          "start": "08:00",
+          "end": "08:00",
+          "hours": 24,
+          "overnight": true,
+          "color": "#7048E8"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 24,
+      "notes": "Minimal two-crew coverage pattern."
+    },
+    {
+      "id": "three_two_two",
+      "name_en": "3-2-2 rotating pattern",
+      "name_zh": "3-2-2 轮班",
+      "region": "United Kingdom",
+      "category": "8-hour",
+      "description": "Three mornings, two afternoons, two nights, then two rest days.",
+      "cycle_length_days": 9,
+      "cycle": [
+        "M",
+        "M",
+        "M",
+        "A",
+        "A",
+        "G",
+        "G",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "M",
+          "name_en": "Morning shift (8 h)",
+          "name_zh": "早班（8小时）",
+          "start": "07:00",
+          "end": "15:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "G",
+          "name_en": "Night shift (8 h)",
+          "name_zh": "夜班／大夜班（8小时）",
+          "start": "23:00",
+          "end": "07:00",
+          "hours": 8,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 56,
+      "notes": "Sometimes called the 3-2-2 / 2-2-3 metrorail pattern."
+    },
+    {
+      "id": "weekend_coverage_12h",
+      "name_en": "Weekend-only 12-hour coverage",
+      "name_zh": "周末 12 小时值班",
+      "region": "Global",
+      "category": "12-hour",
+      "description": "Weekday rest with paired day and night weekend shifts.",
+      "cycle_length_days": 7,
+      "cycle": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "D",
+        "N",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        }
+      ],
+      "estimated_hours_per_cycle": 24,
+      "notes": "Assign a calendar start date on a Monday for the intended alignment."
+    },
+    {
+      "id": "nursing_12h_3on3off",
+      "name_en": "Nursing 3 on / 3 off, 12-hour",
+      "name_zh": "护理 上三休三 12 小时",
+      "region": "China / global",
+      "category": "12-hour",
+      "description": "Three 12-hour day shifts, three rest days, three night shifts, three rest days.",
+      "cycle_length_days": 12,
+      "cycle": [
+        "D",
+        "D",
+        "D",
+        "O",
+        "O",
+        "O",
+        "N",
+        "N",
+        "N",
+        "O",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "D",
+          "name_en": "Day shift (12 h)",
+          "name_zh": "白班（12小时）",
+          "start": "07:00",
+          "end": "19:00",
+          "hours": 12,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "N",
+          "name_en": "Night shift (12 h)",
+          "name_zh": "夜班（12小时）",
+          "start": "19:00",
+          "end": "07:00",
+          "hours": 12,
+          "overnight": true,
+          "color": "#3B5BDB"
+        }
+      ],
+      "estimated_hours_per_cycle": 72,
+      "notes": "Frequently used in inpatient nursing units with 12-hour shifts."
+    },
+    {
+      "id": "japanese_4team_3shift",
+      "name_en": "Japanese 4-team 3-shift (8 h)",
+      "name_zh": "日本四组三班制 8 小时",
+      "region": "Japan",
+      "category": "8-hour",
+      "description": "Four teams cover morning, afternoon and night shifts with a rest day built in.",
+      "cycle_length_days": 8,
+      "cycle": [
+        "M",
+        "M",
+        "A",
+        "A",
+        "G",
+        "G",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "M",
+          "name_en": "Morning shift (8 h)",
+          "name_zh": "早班（8小时）",
+          "start": "07:00",
+          "end": "15:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "G",
+          "name_en": "Night shift (8 h)",
+          "name_zh": "夜班／大夜班（8小时）",
+          "start": "23:00",
+          "end": "07:00",
+          "hours": 8,
+          "overnight": true,
+          "color": "#3B5BDB"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        }
+      ],
+      "estimated_hours_per_cycle": 48,
+      "notes": "Equivalent in structure to the Chinese four-crew three-shift pattern."
+    },
+    {
+      "id": "australian_8h_rostered",
+      "name_en": "Australian 8-hour rostered rotation",
+      "name_zh": "澳大利亚 8 小时轮值",
+      "region": "Australia",
+      "category": "8-hour",
+      "description": "Five morning shifts, two rest days, five afternoons, two rest days, five nights, two rest days.",
+      "cycle_length_days": 21,
+      "cycle": [
+        "M",
+        "M",
+        "M",
+        "M",
+        "M",
+        "O",
+        "O",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "O",
+        "O",
+        "G",
+        "G",
+        "G",
+        "G",
+        "G",
+        "O",
+        "O"
+      ],
+      "shift_types": [
+        {
+          "code": "M",
+          "name_en": "Morning shift (8 h)",
+          "name_zh": "早班（8小时）",
+          "start": "07:00",
+          "end": "15:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#F6C344"
+        },
+        {
+          "code": "O",
+          "name_en": "Off / rest day",
+          "name_zh": "休息／休班",
+          "start": null,
+          "end": null,
+          "hours": 0,
+          "overnight": false,
+          "color": "#ADB5BD"
+        },
+        {
+          "code": "A",
+          "name_en": "Afternoon shift (8 h)",
+          "name_zh": "中班／小夜班（8小时）",
+          "start": "15:00",
+          "end": "23:00",
+          "hours": 8,
+          "overnight": false,
+          "color": "#E8833A"
+        },
+        {
+          "code": "G",
+          "name_en": "Night shift (8 h)",
+          "name_zh": "夜班／大夜班（8小时）",
+          "start": "23:00",
+          "end": "07:00",
+          "hours": 8,
+          "overnight": true,
+          "color": "#3B5BDB"
+        }
+      ],
+      "estimated_hours_per_cycle": 120,
+      "notes": "Block rotation with weekend rest built into each block."
+    }
+  ]
+}

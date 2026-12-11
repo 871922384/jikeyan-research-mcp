@@ -1,0 +1,989 @@
+{
+  "name": "clinical-biostatistics-decision-tree",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "description": "Rule-based decision tree for selecting statistical methods in clinical research. Rules are evaluated in order; every key present in \"when\" must match the input, absent keys are wildcards, and the first matching rule wins.",
+  "updated": "2026-12-11",
+  "inputs": {
+    "outcome_type": [
+      "continuous",
+      "binary",
+      "survival",
+      "ordinal",
+      "count"
+    ],
+    "groups": [
+      1,
+      2,
+      3
+    ],
+    "design": [
+      "independent",
+      "paired"
+    ],
+    "distribution": [
+      "normal",
+      "non_normal",
+      "unknown"
+    ],
+    "covariates": [
+      true,
+      false
+    ]
+  },
+  "matching": "first_match_wins_with_exact_when_keys_and_wildcards_for_absent_keys",
+  "citation_note": "Educational decision support only; not a substitute for a qualified statistician or institutional statistical review.",
+  "rule_count": 49,
+  "rules": [
+    {
+      "id": "R001",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 1,
+        "distribution": "normal"
+      },
+      "primary_test": "One-sample t-test (vs a prespecified reference value)",
+      "nonparametric_alternative": "One-sample Wilcoxon signed-rank test or sign test",
+      "effect_size": "Mean difference from reference with 95% CI; Cohen dz",
+      "assumptions": [
+        "Independent observations",
+        "Approximately normal distribution of the outcome",
+        "Prespecified reference value"
+      ],
+      "r_code": "t.test(x ~ 1, mu = mu0, conf.level = 0.95)",
+      "python_code": "from scipy import stats; stats.ttest_1samp(x, popmean=mu0)",
+      "notes": "Report the 95% CI of the mean difference; avoid interpreting a non-significant result as equivalence."
+    },
+    {
+      "id": "R002",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 1,
+        "distribution": "non_normal"
+      },
+      "primary_test": "One-sample Wilcoxon signed-rank test (median vs reference)",
+      "nonparametric_alternative": "Sign test; bootstrap CI for the median",
+      "effect_size": "Median difference with bootstrap 95% CI; rank-biserial correlation",
+      "assumptions": [
+        "Independent observations",
+        "Symmetric distribution for the signed-rank interpretation"
+      ],
+      "r_code": "wilcox.test(x, mu = mu0, conf.int = TRUE)",
+      "python_code": "from scipy import stats; stats.wilcoxon(x - mu0)",
+      "notes": "Consider a log transformation only if it is prespecified and clinically interpretable."
+    },
+    {
+      "id": "R003",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "independent",
+        "distribution": "normal",
+        "covariates": true
+      },
+      "primary_test": "ANCOVA / multiple linear regression adjusted for prespecified covariates",
+      "nonparametric_alternative": "Rank-based ANCOVA or robust regression (rlm); quantile regression",
+      "effect_size": "Adjusted between-group mean difference with 95% CI; partial eta-squared",
+      "assumptions": [
+        "Independence",
+        "Residual normality and homoscedasticity",
+        "Linear covariate–outcome relation",
+        "No post hoc covariate selection"
+      ],
+      "r_code": "lm(y ~ group + age + baseline_y, data = d); confint(fit)",
+      "python_code": "import statsmodels.formula.api as smf; smf.ols(\"y ~ C(group) + age + baseline_y\", data=d).fit().conf_int()",
+      "notes": "Adjusting for the baseline value of the outcome is usually more efficient than analysing change scores."
+    },
+    {
+      "id": "R004",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "independent",
+        "distribution": "normal",
+        "covariates": false
+      },
+      "primary_test": "Independent-samples t-test (Welch correction by default)",
+      "nonparametric_alternative": "Mann–Whitney U test / Brunner–Munzel test; bootstrap CI for mean difference",
+      "effect_size": "Mean difference with 95% CI; Cohen d (Hedges g)",
+      "assumptions": [
+        "Independence",
+        "Approximate normality within groups",
+        "Welch correction handles unequal variances"
+      ],
+      "r_code": "t.test(y ~ group, data = d, var.equal = FALSE, conf.level = 0.95)",
+      "python_code": "from scipy import stats; stats.ttest_ind(x1, x2, equal_var=False)",
+      "notes": "Do not use a baseline significance test to decide whether to adjust; prespecify the analysis."
+    },
+    {
+      "id": "R005",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "independent",
+        "distribution": "non_normal",
+        "covariates": true
+      },
+      "primary_test": "Quantile (median) regression or robust linear regression with covariate adjustment",
+      "nonparametric_alternative": "Rank-transform ANCOVA; propensity-weighted Mann–Whitney / Brunner–Munzel",
+      "effect_size": "Adjusted difference in medians (quantile regression coefficient) with 95% CI",
+      "assumptions": [
+        "Independence",
+        "Correctly specified linear predictor",
+        "Robust/Huber or bootstrap standard errors"
+      ],
+      "r_code": "quantreg::rq(y ~ group + age + baseline_y, tau = 0.5, data = d); summary(fit, se = \"boot\")",
+      "python_code": "import statsmodels.formula.api as smf; smf.quantreg(\"y ~ C(group) + age\", data=d).fit(q=0.5)",
+      "notes": "For skewed cost or length-of-stay data, consider a log-normal GLM with smearing retransformation."
+    },
+    {
+      "id": "R006",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "independent",
+        "distribution": "non_normal",
+        "covariates": false
+      },
+      "primary_test": "Mann–Whitney U (Wilcoxon rank-sum) test with Hodges–Lehmann estimate",
+      "nonparametric_alternative": "Brunner–Munzel test (unequal shapes); permutation test; bootstrap median difference",
+      "effect_size": "Hodges–Lehmann location shift with 95% CI; probability of superiority / Cliff delta",
+      "assumptions": [
+        "Independence",
+        "Similar distribution shapes for a pure location-shift interpretation"
+      ],
+      "r_code": "wilcox.test(y ~ group, data = d, conf.int = TRUE)",
+      "python_code": "from scipy import stats; stats.mannwhitneyu(x1, x2, alternative=\"two-sided\")",
+      "notes": "Report the median (IQR) by group and the effect size; a rank test does not test medians unless shapes are equal."
+    },
+    {
+      "id": "R007",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 3,
+        "design": "independent",
+        "distribution": "normal",
+        "covariates": true
+      },
+      "primary_test": "ANCOVA / linear model with group factor and prespecified covariates, followed by adjusted pairwise contrasts",
+      "nonparametric_alternative": "Robust regression or rank-based factorial model",
+      "effect_size": "Adjusted marginal mean differences with multiplicity-adjusted 95% CIs; partial eta-squared",
+      "assumptions": [
+        "Independence",
+        "Normal residuals",
+        "Homoscedasticity",
+        "Prespecified contrast set"
+      ],
+      "r_code": "fit <- lm(y ~ group + age + baseline_y, data = d); emmeans::emmeans(fit, pairwise ~ group)",
+      "python_code": "import statsmodels.formula.api as smf; smf.ols(\"y ~ C(group) + age\", data=d).fit().t_test_pairwise(\"C(group)\")",
+      "notes": "Control multiplicity for pairwise comparisons (Tukey or Holm)."
+    },
+    {
+      "id": "R008",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 3,
+        "design": "independent",
+        "distribution": "normal",
+        "covariates": false
+      },
+      "primary_test": "One-way ANOVA with Tukey HSD post hoc comparisons",
+      "nonparametric_alternative": "Kruskal–Wallis with Dunn post hoc; Welch ANOVA if variances are unequal",
+      "effect_size": "Eta-squared / omega-squared; pairwise mean differences with 95% CI",
+      "assumptions": [
+        "Independence",
+        "Normal residuals",
+        "Equal variances (or use Welch ANOVA)"
+      ],
+      "r_code": "fit <- aov(y ~ group, data = d); TukeyHSD(fit)",
+      "python_code": "from scipy import stats; stats.f_oneway(g1, g2, g3)",
+      "notes": "An overall significant F test does not identify which groups differ; always report post hoc contrasts."
+    },
+    {
+      "id": "R009",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 3,
+        "design": "independent",
+        "distribution": "non_normal",
+        "covariates": true
+      },
+      "primary_test": "Quantile regression or rank-based linear model with group factor and covariates",
+      "nonparametric_alternative": "Ordinal (proportional odds) model on the ranked outcome; permutation ANCOVA",
+      "effect_size": "Adjusted median differences with multiplicity-adjusted CIs",
+      "assumptions": [
+        "Independence",
+        "Robust or bootstrap variance estimation"
+      ],
+      "r_code": "quantreg::rq(y ~ group + age, tau = 0.5, data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.quantreg(\"y ~ C(group) + age\", data=d).fit(q=0.5)",
+      "notes": "Prespecify whether the target is a difference in means (use robust GLM) or in medians (quantile regression)."
+    },
+    {
+      "id": "R010",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 3,
+        "design": "independent",
+        "distribution": "non_normal",
+        "covariates": false
+      },
+      "primary_test": "Kruskal–Wallis test with Dunn post hoc comparisons",
+      "nonparametric_alternative": "Permutation ANOVA; Brunner–Munzel-type multiple comparisons",
+      "effect_size": "Epsilon-squared / eta-squared based on ranks; pairwise Hodges–Lehmann shifts",
+      "assumptions": [
+        "Independence",
+        "Similar distribution shapes for a location-shift interpretation"
+      ],
+      "r_code": "kruskal.test(y ~ group, data = d); FSA::dunnTest(y ~ group, data = d, method = \"holm\")",
+      "python_code": "from scipy import stats; stats.kruskal(g1, g2, g3)",
+      "notes": "Adjust post hoc P values (Holm or Bonferroni)."
+    },
+    {
+      "id": "R011",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "paired",
+        "distribution": "normal",
+        "covariates": true
+      },
+      "primary_test": "Linear mixed-effects model with a random intercept for subject (or GEE), adjusted for period and prespecified covariates",
+      "nonparametric_alternative": "Rank-based paired procedure / robust mixed model",
+      "effect_size": "Adjusted within-subject mean difference with 95% CI; standardized paired effect",
+      "assumptions": [
+        "Normality of within-subject residuals",
+        "Correct correlation structure",
+        "No carry-over in crossover designs"
+      ],
+      "r_code": "lme4::lmer(y ~ group + period + age + (1 | id), data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.mixedlm(\"y ~ C(group) + period\", data=d, groups=d[\"id\"]).fit()",
+      "notes": "Mixed models handle missing repeated observations better than a complete-case paired t-test."
+    },
+    {
+      "id": "R012",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "paired",
+        "distribution": "normal",
+        "covariates": false
+      },
+      "primary_test": "Paired-samples t-test on within-subject differences",
+      "nonparametric_alternative": "Wilcoxon signed-rank test on differences; sign test; paired permutation test",
+      "effect_size": "Mean of the paired differences with 95% CI; Cohen dz",
+      "assumptions": [
+        "Paired observations independent across subjects",
+        "Approximately normal within-subject differences"
+      ],
+      "r_code": "t.test(y1, y2, paired = TRUE, conf.level = 0.95)",
+      "python_code": "from scipy import stats; stats.ttest_rel(x1, x2)",
+      "notes": "Report the correlation between paired measurements and the mean difference with CI."
+    },
+    {
+      "id": "R013",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "paired",
+        "distribution": "non_normal",
+        "covariates": false
+      },
+      "primary_test": "Wilcoxon signed-rank test on within-subject differences",
+      "nonparametric_alternative": "Sign test; paired permutation test; bootstrap CI for the mean difference",
+      "effect_size": "Hodges–Lehmann median paired difference with 95% CI; matched rank-biserial correlation",
+      "assumptions": [
+        "Paired differences independent across subjects",
+        "Symmetric differences for the signed-rank test"
+      ],
+      "r_code": "wilcox.test(y1, y2, paired = TRUE, conf.int = TRUE)",
+      "python_code": "from scipy import stats; stats.wilcoxon(x1, x2)",
+      "notes": "Report medians (IQR) at each timepoint plus the median paired change."
+    },
+    {
+      "id": "R014",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 2,
+        "design": "paired",
+        "distribution": "non_normal",
+        "covariates": true
+      },
+      "primary_test": "Robust/quantile mixed-effects model or GEE for repeated continuous measurements",
+      "nonparametric_alternative": "Wilcoxon signed-rank test with covariate-adjusted ranks; permutation test",
+      "effect_size": "Adjusted within-subject median difference with 95% CI",
+      "assumptions": [
+        "Correct working correlation (GEE) or random-effects structure",
+        "Robust standard errors"
+      ],
+      "r_code": "geepack::geeglm(y ~ group + period + age, id = id, family = gaussian, data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.gee(\"y ~ C(group) + period\", groups=\"id\", data=d).fit()",
+      "notes": "For paired data with covariates, GEE gives population-averaged effects; mixed models give subject-specific effects."
+    },
+    {
+      "id": "R015",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 3,
+        "design": "paired",
+        "distribution": "normal",
+        "covariates": true
+      },
+      "primary_test": "Linear mixed-effects model (random subject intercept) with time/group factor and covariates",
+      "nonparametric_alternative": "GEE with robust SE; rank-based repeated-measures model",
+      "effect_size": "Adjusted marginal means at each timepoint with multiplicity-adjusted contrasts",
+      "assumptions": [
+        "Normal random effects and residuals",
+        "Correct covariance structure",
+        "Prespecified contrasts"
+      ],
+      "r_code": "lme4::lmer(y ~ time + age + (1 | id), data = d); emmeans::emmeans(fit, pairwise ~ time)",
+      "python_code": "import statsmodels.formula.api as smf; smf.mixedlm(\"y ~ C(time) + age\", data=d, groups=d[\"id\"]).fit()",
+      "notes": "Prefer mixed models over repeated-measures ANOVA when follow-up times are unbalanced."
+    },
+    {
+      "id": "R016",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 3,
+        "design": "paired",
+        "distribution": "normal",
+        "covariates": false
+      },
+      "primary_test": "Repeated-measures ANOVA (or linear mixed model) with sphericity check",
+      "nonparametric_alternative": "Friedman test with pairwise Wilcoxon post hoc comparisons",
+      "effect_size": "Partial eta-squared; pairwise mean differences with adjusted 95% CIs",
+      "assumptions": [
+        "Normality",
+        "Sphericity (Greenhouse–Geisser correction if violated)",
+        "Complete or implicitly modelled repeated data"
+      ],
+      "r_code": "fit <- aov(y ~ time + Error(id/time), data = d); summary(fit)",
+      "python_code": "import pingouin as pg; pg.rm_anova(data=d, dv=\"y\", within=\"time\", subject=\"id\")",
+      "notes": "A linear mixed model is recommended when any repeated observation is missing."
+    },
+    {
+      "id": "R017",
+      "when": {
+        "outcome_type": "continuous",
+        "groups": 3,
+        "design": "paired",
+        "distribution": "non_normal"
+      },
+      "primary_test": "Friedman test with pairwise Wilcoxon signed-rank post hoc comparisons",
+      "nonparametric_alternative": "Rank-based mixed model (nparLD); permutation repeated-measures test",
+      "effect_size": "Kendall W; pairwise Hodges–Lehmann shifts with Holm-adjusted P values",
+      "assumptions": [
+        "Subjects independent of each other",
+        "Ordinal or continuous outcome measurable on a common scale"
+      ],
+      "r_code": "friedman.test(y ~ time | id, data = d); pairwise.wilcox.test(d$y, d$time, p.adjust.method = \"holm\", paired = TRUE)",
+      "python_code": "from scipy import stats; stats.friedmanchisquare(t1, t2, t3)",
+      "notes": "Friedman test uses within-subject ranks; report medians (IQR) per timepoint."
+    },
+    {
+      "id": "R018",
+      "when": {
+        "outcome_type": "binary",
+        "groups": 1
+      },
+      "primary_test": "One-sample binomial test with Wilson (or Clopper–Pearson) 95% CI",
+      "nonparametric_alternative": "Exact binomial test; bootstrap percentile CI",
+      "effect_size": "Proportion with 95% CI; difference from a prespecified reference rate",
+      "assumptions": [
+        "Independent Bernoulli observations",
+        "Prespecified reference proportion"
+      ],
+      "r_code": "binom.test(x, n, p = p0, conf.level = 0.95)",
+      "python_code": "from scipy import stats; stats.binomtest(x, n, p=p0).proportion_ci()",
+      "notes": "Wilson or Jeffreys intervals perform better than the Wald interval near 0 or 1."
+    },
+    {
+      "id": "R019",
+      "when": {
+        "outcome_type": "binary",
+        "groups": 2,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Multivariable logistic regression (or modified Poisson regression with robust variance for risk ratios)",
+      "nonparametric_alternative": "Propensity-score weighted risk difference; exact logistic regression for sparse data",
+      "effect_size": "Adjusted odds ratio (or risk ratio) with 95% CI; adjusted absolute risk difference / NNT",
+      "assumptions": [
+        "Independence",
+        "Correctly specified linear predictor",
+        "No separation; adequate events per variable",
+        "Prespecified confounder set"
+      ],
+      "r_code": "fit <- glm(y ~ group + age + sex, family = binomial, data = d); exp(cbind(OR = coef(fit), confint.default(fit)))",
+      "python_code": "import statsmodels.formula.api as smf; smf.glm(\"y ~ C(group) + age\", data=d, family=sm.families.Binomial()).fit()",
+      "notes": "For common outcomes (>10%), report adjusted risk ratios via log-Poisson (robust SE) because the OR overstates the RR."
+    },
+    {
+      "id": "R020",
+      "when": {
+        "outcome_type": "binary",
+        "groups": 2,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Pearson chi-square test (or Fisher exact test when expected counts < 5)",
+      "nonparametric_alternative": "Fisher exact test; Barnard test; Newcombe CI for risk difference",
+      "effect_size": "Risk ratio, odds ratio and absolute risk difference with 95% CI; number needed to treat",
+      "assumptions": [
+        "Independent observations",
+        "Expected cell counts >= 5 for the chi-square approximation",
+        "Prespecified two-sided alpha"
+      ],
+      "r_code": "chisq.test(table(d$group, d$y)); fisher.test(table(d$group, d$y))",
+      "python_code": "from scipy import stats; stats.chi2_contingency(table); stats.fisher_exact(table)",
+      "notes": "Always report the denominators and the absolute risk difference, not only the P value."
+    },
+    {
+      "id": "R021",
+      "when": {
+        "outcome_type": "binary",
+        "groups": 2,
+        "design": "paired"
+      },
+      "primary_test": "McNemar test (exact binomial version for small discordant counts)",
+      "nonparametric_alternative": "Exact McNemar test; conditional logistic regression / GEE when covariates are required",
+      "effect_size": "Paired risk difference with 95% CI; odds ratio from discordant pairs",
+      "assumptions": [
+        "Matched pairs independent of each other",
+        "Analysis restricted to discordant pairs"
+      ],
+      "r_code": "mcnemar.test(table(before, after), correct = FALSE); exact2x2::mcnemar.exact(table(before, after))",
+      "python_code": "from statsmodels.stats.contingency_tables import mcnemar; mcnemar(table, exact=True)",
+      "notes": "A standard chi-square test is invalid for paired binary data; use discordant pairs only."
+    },
+    {
+      "id": "R022",
+      "when": {
+        "outcome_type": "binary",
+        "groups": 3,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Multivariable logistic (or multinomial logistic) regression with group as a factor",
+      "nonparametric_alternative": "Propensity-weighted multinomial model; exact logistic regression",
+      "effect_size": "Adjusted odds ratios with multiplicity-adjusted 95% CIs",
+      "assumptions": [
+        "Independence",
+        "Adequate events per parameter",
+        "Prespecified reference category"
+      ],
+      "r_code": "glm(y ~ factor(arm) + age + centre, family = binomial, data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.glm(\"y ~ C(arm) + age\", data=d, family=sm.families.Binomial()).fit()",
+      "notes": "Specify the reference category and adjust global/contrast P values for multiplicity."
+    },
+    {
+      "id": "R023",
+      "when": {
+        "outcome_type": "binary",
+        "groups": 3,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Chi-square test for an R x C contingency table with adjusted pairwise contrasts",
+      "nonparametric_alternative": "Fisher–Freeman–Halton exact test; Monte Carlo exact test",
+      "effect_size": "Cramer V; pairwise risk differences with Holm-adjusted 95% CIs",
+      "assumptions": [
+        "Independence",
+        "Expected counts >= 5 in most cells"
+      ],
+      "r_code": "chisq.test(table(d$arm, d$y)); pairwise.prop.test(table(d$arm, d$y), p.adjust.method = \"holm\")",
+      "python_code": "from scipy import stats; stats.chi2_contingency(table)",
+      "notes": "Avoid unadjusted multiple pairwise chi-square tests without multiplicity control."
+    },
+    {
+      "id": "R024",
+      "when": {
+        "outcome_type": "binary",
+        "groups": 3,
+        "design": "paired"
+      },
+      "primary_test": "Cochran Q test (or GEE logistic model with subject clustering)",
+      "nonparametric_alternative": "GEE logistic regression; conditional logistic regression; Friedman-type rank procedure",
+      "effect_size": "Pairwise marginal risk differences with multiplicity-adjusted CIs",
+      "assumptions": [
+        "Subjects independent",
+        "Binary outcome measured under each condition"
+      ],
+      "r_code": "DescTools::CochranQTest(y ~ condition | id, data = d)",
+      "python_code": "from statsmodels.stats.contingency_tables import cochrans_q; cochrans_q(data)",
+      "notes": "GEE is preferable when covariates or missing repeated observations are present."
+    },
+    {
+      "id": "R025",
+      "when": {
+        "outcome_type": "survival",
+        "groups": 1
+      },
+      "primary_test": "Kaplan–Meier estimation with Greenwood 95% CI; one-sample log-rank test against a reference survival curve",
+      "nonparametric_alternative": "Nelson–Aalen cumulative hazard; bootstrap CI for restricted mean survival time",
+      "effect_size": "Survival probability at prespecified timepoints with 95% CI; median survival",
+      "assumptions": [
+        "Independent censoring",
+        "Censoring unrelated to prognosis",
+        "Well-defined time origin"
+      ],
+      "r_code": "survfit(Surv(time, status) ~ 1, data = d); summary(fit, times = c(12, 24))",
+      "python_code": "from lifelines import KaplanMeierFitter; kmf.fit(durations=d.time, event_observed=d.status)",
+      "notes": "Always report the number at risk and the median follow-up (reverse Kaplan–Meier)."
+    },
+    {
+      "id": "R026",
+      "when": {
+        "outcome_type": "survival",
+        "groups": 2,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Cox proportional hazards model adjusted for prespecified prognostic covariates",
+      "nonparametric_alternative": "Stratified log-rank test; Aalen additive model; restricted mean survival time (RMST) difference",
+      "effect_size": "Adjusted hazard ratio with 95% CI; absolute survival difference and RMST difference",
+      "assumptions": [
+        "Proportional hazards (check Schoenfeld residuals)",
+        "Independent censoring",
+        "Correct functional form for continuous covariates"
+      ],
+      "r_code": "fit <- coxph(Surv(time, status) ~ arm + age + stage, data = d); survival::cox.zph(fit)",
+      "python_code": "from lifelines import CoxPHFitter; CoxPHFitter().fit(d, duration_col=\"time\", event_col=\"status\").print_summary()",
+      "notes": "If proportional hazards fail, report RMST difference instead of a single hazard ratio."
+    },
+    {
+      "id": "R027",
+      "when": {
+        "outcome_type": "survival",
+        "groups": 2,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Log-rank test with Kaplan–Meier curves and unadjusted Cox model",
+      "nonparametric_alternative": "Wilcoxon–Breslow–Gehan weighted log-rank; RMST comparison; Peto–Peto test",
+      "effect_size": "Hazard ratio with 95% CI; absolute survival difference at prespecified timepoints",
+      "assumptions": [
+        "Proportional hazards for HR interpretation",
+        "Non-informative censoring",
+        "Independent groups"
+      ],
+      "r_code": "survdiff(Surv(time, status) ~ arm, data = d); coxph(Surv(time, status) ~ arm, data = d)",
+      "python_code": "from lifelines.statistics import logrank_test; logrank_test(t1, t2, event_observed_A=e1, event_observed_B=e2)",
+      "notes": "Report the number of events, since power in survival trials depends on events rather than enrolment."
+    },
+    {
+      "id": "R028",
+      "when": {
+        "outcome_type": "survival",
+        "groups": 3,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Cox model with a multi-level group factor and prespecified covariates, with adjusted contrasts",
+      "nonparametric_alternative": "Stratified Cox / RMST regression with multiplicity-adjusted contrasts",
+      "effect_size": "Adjusted hazard ratios vs a prespecified reference with multiplicity-adjusted 95% CIs",
+      "assumptions": [
+        "Proportional hazards",
+        "Adequate events per parameter",
+        "Independent censoring"
+      ],
+      "r_code": "coxph(Surv(time, status) ~ factor(arm) + age + stage, data = d)",
+      "python_code": "from lifelines import CoxPHFitter; cph.fit(d[[\"time\",\"status\",\"arm\",\"age\"]], duration_col=\"time\", event_col=\"status\")",
+      "notes": "Define the reference arm and control multiplicity for pairwise hazard-ratio comparisons."
+    },
+    {
+      "id": "R029",
+      "when": {
+        "outcome_type": "survival",
+        "groups": 3,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Overall (k–1 df) log-rank test with pairwise log-rank comparisons",
+      "nonparametric_alternative": "Global RMST test; pairwise weighted log-rank with Holm adjustment",
+      "effect_size": "Hazard ratios vs reference with adjusted 95% CIs; survival at fixed timepoints",
+      "assumptions": [
+        "Proportional hazards",
+        "Independent censoring",
+        "Prespecified pairwise contrasts"
+      ],
+      "r_code": "survdiff(Surv(time, status) ~ factor(arm), data = d)",
+      "python_code": "from lifelines.statistics import multivariate_logrank_test; multivariate_logrank_test(d.time, d.arm, d.status)",
+      "notes": "Use a global test first; pairwise testing without a global test inflates type I error."
+    },
+    {
+      "id": "R030",
+      "when": {
+        "outcome_type": "survival",
+        "design": "paired"
+      },
+      "primary_test": "Shared-frailty Cox model or stratified Cox model with pair as stratum",
+      "nonparametric_alternative": "Stratified log-rank test; paired RMST comparison with cluster bootstrap",
+      "effect_size": "Hazard ratio with 95% CI (cluster-robust); paired RMST difference",
+      "assumptions": [
+        "Within-pair correlation correctly modelled",
+        "Proportional hazards",
+        "Independent pairs"
+      ],
+      "r_code": "coxph(Surv(time, status) ~ arm + frailty(pair_id), data = d)",
+      "python_code": "from lifelines import CoxPHFitter; cph.fit(d, duration_col=\"time\", event_col=\"status\", strata=[\"pair_id\"])",
+      "notes": "Matched survival data are uncommon; consult a statistician before choosing the correlation structure."
+    },
+    {
+      "id": "R031",
+      "when": {
+        "outcome_type": "ordinal",
+        "groups": 1
+      },
+      "primary_test": "One-sample sign test for a reference median category; ordinal descriptive distribution",
+      "nonparametric_alternative": "Bootstrap CI for the median category; one-sample Wilcoxon on scores if justified",
+      "effect_size": "Median category with 95% CI; proportion in each ordered category",
+      "assumptions": [
+        "Ordered categories",
+        "Independent observations"
+      ],
+      "r_code": "binom.test(sum(score > ref), sum(score != ref), p = 0.5)",
+      "python_code": "from scipy import stats; stats.binomtest(sum(s > ref for s in score), sum(s != ref for s in score), p=0.5)",
+      "notes": "Report the full category distribution rather than collapsing an ordinal scale without justification."
+    },
+    {
+      "id": "R032",
+      "when": {
+        "outcome_type": "ordinal",
+        "groups": 2,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Proportional-odds (ordinal logistic) regression adjusted for prespecified covariates",
+      "nonparametric_alternative": "Partial proportional odds model; rank-based ANCOVA; permutation test",
+      "effect_size": "Adjusted common odds ratio with 95% CI; category-specific risk differences if the assumption fails",
+      "assumptions": [
+        "Proportional odds (check with Brant test)",
+        "Correctly ordered categories",
+        "Independent observations"
+      ],
+      "r_code": "ordinal::clm(score ~ group + age, data = d); nominal_test(fit)",
+      "python_code": "from statsmodels.miscmodels.ordinal_model import OrderedModel; OrderedModel(d.score, d[[\"group\",\"age\"]], distr=\"logit\").fit(method=\"bfgs\")",
+      "notes": "When proportional odds fails, use a partial proportional odds or multinomial model."
+    },
+    {
+      "id": "R033",
+      "when": {
+        "outcome_type": "ordinal",
+        "groups": 2,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Mann–Whitney U (Wilcoxon rank-sum) test for a shift in ordered categories",
+      "nonparametric_alternative": "Cochran–Armitage trend test; proportional-odds logistic regression; Fisher exact on collapsed categories (prespecified)",
+      "effect_size": "Common odds ratio / probability of superiority with 95% CI; Cliff delta",
+      "assumptions": [
+        "Independence",
+        "Ordered categories",
+        "Similar distribution shapes for a location-shift interpretation"
+      ],
+      "r_code": "wilcox.test(score ~ group, data = d, conf.int = TRUE); rms::orm(score ~ group, data = d)",
+      "python_code": "from scipy import stats; stats.mannwhitneyu(x1, x2)",
+      "notes": "Report the number and percentage in every category; ties require the exact or tie-corrected variance."
+    },
+    {
+      "id": "R034",
+      "when": {
+        "outcome_type": "ordinal",
+        "groups": 2,
+        "design": "paired"
+      },
+      "primary_test": "Wilcoxon signed-rank test on paired category scores (or sign test with many ties)",
+      "nonparametric_alternative": "Marginal homogeneity / Stuart–Maxwell test; paired ordinal logistic with random effect",
+      "effect_size": "Matched rank-biserial correlation; proportion improved vs worsened with 95% CI",
+      "assumptions": [
+        "Pairs independent",
+        "Ordered categories with meaningful numeric scores for signed-rank"
+      ],
+      "r_code": "wilcox.test(score_before, score_after, paired = TRUE, exact = FALSE)",
+      "python_code": "from scipy import stats; stats.wilcoxon(before, after)",
+      "notes": "Report the paired transition matrix (shift table) for clinical interpretability."
+    },
+    {
+      "id": "R035",
+      "when": {
+        "outcome_type": "ordinal",
+        "groups": 3,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Proportional-odds ordinal logistic regression with a group factor and covariates",
+      "nonparametric_alternative": "Rank-based ANCOVA; multinomial (partial proportional odds) model",
+      "effect_size": "Adjusted common odds ratios with multiplicity-adjusted 95% CIs",
+      "assumptions": [
+        "Proportional odds",
+        "Independent observations",
+        "Prespecified reference category"
+      ],
+      "r_code": "ordinal::clm(score ~ factor(arm) + age, data = d); emmeans::emmeans(fit, pairwise ~ arm)",
+      "python_code": "from statsmodels.miscmodels.ordinal_model import OrderedModel; OrderedModel(d.score, d[[\"arm\",\"age\"]], distr=\"logit\").fit(method=\"bfgs\")",
+      "notes": "Check the proportional odds assumption with a Brant or nominal test."
+    },
+    {
+      "id": "R036",
+      "when": {
+        "outcome_type": "ordinal",
+        "groups": 3,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Kruskal–Wallis test with Dunn post hoc comparisons (or Kruskal–Wallis trend variant)",
+      "nonparametric_alternative": "Cochran–Armitage-type trend test for ordered groups; permutation Kruskal–Wallis",
+      "effect_size": "Epsilon-squared from ranks; pairwise common odds ratios with Holm-adjusted CIs",
+      "assumptions": [
+        "Independence",
+        "Ordered outcome",
+        "Similar shapes for location-shift interpretation"
+      ],
+      "r_code": "kruskal.test(score ~ arm, data = d); FSA::dunnTest(score ~ arm, data = d, method = \"holm\")",
+      "python_code": "from scipy import stats; stats.kruskal(g1, g2, g3)",
+      "notes": "If the group factor itself is ordered, a trend test has higher power than an omnibus test."
+    },
+    {
+      "id": "R037",
+      "when": {
+        "outcome_type": "ordinal",
+        "groups": 3,
+        "design": "paired"
+      },
+      "primary_test": "Friedman test with pairwise Wilcoxon signed-rank post hoc comparisons",
+      "nonparametric_alternative": "Ordinal mixed-effects model with a random subject intercept",
+      "effect_size": "Kendall W; pairwise matched rank-biserial correlations",
+      "assumptions": [
+        "Subjects independent",
+        "Same ordered scale at each timepoint"
+      ],
+      "r_code": "friedman.test(score ~ time | id, data = d)",
+      "python_code": "from scipy import stats; stats.friedmanchisquare(t1, t2, t3)",
+      "notes": "A cumulative-link mixed model handles covariates and missing repeated observations."
+    },
+    {
+      "id": "R038",
+      "when": {
+        "outcome_type": "count",
+        "groups": 1
+      },
+      "primary_test": "Exact (Garwood) Poisson 95% CI for a single event rate with offset/exposure time",
+      "nonparametric_alternative": "Negative binomial rate CI; bootstrap CI for the rate",
+      "effect_size": "Events per person-time with 95% CI; observed-to-expected ratio",
+      "assumptions": [
+        "Independent events",
+        "Constant hazard over follow-up",
+        "Accurately measured person-time at risk"
+      ],
+      "r_code": "poisson.test(x, T = person_time, conf.level = 0.95)",
+      "python_code": "from scipy import stats; stats.poisson.interval(0.95, mu=x)  # divide bounds by person_time",
+      "notes": "Check for overdispersion; a negative binomial model is safer for recurrent events."
+    },
+    {
+      "id": "R039",
+      "when": {
+        "outcome_type": "count",
+        "groups": 2,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Negative binomial (or Poisson with robust sandwich SE) regression with log(person-time) offset and covariates",
+      "nonparametric_alternative": "Quasi-Poisson regression; zero-inflated/hurdle model if excess zeros; permutation test on rates",
+      "effect_size": "Adjusted incidence rate ratio with 95% CI; adjusted rate difference",
+      "assumptions": [
+        "Independence",
+        "Correct variance function (check overdispersion)",
+        "Correctly specified offset",
+        "Prespecified confounder set"
+      ],
+      "r_code": "MASS::glm.nb(events ~ group + age + offset(log(person_time)), data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.negativebinomial(\"events ~ C(group) + age + offset(log_pt)\", data=d).fit()",
+      "notes": "A Poisson model with robust (sandwich) standard errors is a simple fix for mild overdispersion."
+    },
+    {
+      "id": "R040",
+      "when": {
+        "outcome_type": "count",
+        "groups": 2,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Poisson rate comparison (or negative binomial regression) with person-time offset",
+      "nonparametric_alternative": "Exact Poisson rate-ratio test; Mann–Whitney on event counts when exposure is equal; bootstrap rate ratio",
+      "effect_size": "Incidence rate ratio with 95% CI; absolute rate difference per person-time",
+      "assumptions": [
+        "Independent events",
+        "Equal observation windows or a valid offset",
+        "No substantial overdispersion for exact Poisson"
+      ],
+      "r_code": "glm(events ~ group + offset(log(person_time)), family = poisson, data = d); poisson.test(c(x1, x2), c(T1, T2))",
+      "python_code": "import statsmodels.formula.api as smf; smf.poisson(\"events ~ C(group) + offset(log_pt)\", data=d).fit()",
+      "notes": "Report person-time in each arm; comparing raw counts is misleading with unequal follow-up."
+    },
+    {
+      "id": "R041",
+      "when": {
+        "outcome_type": "count",
+        "groups": 2,
+        "design": "paired"
+      },
+      "primary_test": "Poisson/negative binomial mixed model with a random subject intercept (or GEE Poisson with robust SE)",
+      "nonparametric_alternative": "Wilcoxon signed-rank test on within-subject count differences; paired permutation test",
+      "effect_size": "Rate ratio with cluster-robust 95% CI; mean paired count difference",
+      "assumptions": [
+        "Subjects independent",
+        "Correct offset",
+        "Within-subject correlation modelled"
+      ],
+      "r_code": "lme4::glmer(events ~ period + offset(log(person_time)) + (1 | id), family = poisson, data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.gee(\"events ~ C(period)\", groups=\"id\", data=d, family=sm.families.Poisson()).fit()",
+      "notes": "For pre/post recurrent-event counts, a mixed Poisson model with a subject effect is standard."
+    },
+    {
+      "id": "R042",
+      "when": {
+        "outcome_type": "count",
+        "groups": 3,
+        "design": "independent",
+        "covariates": true
+      },
+      "primary_test": "Negative binomial regression with a group factor, offset and prespecified covariates",
+      "nonparametric_alternative": "Quasi-Poisson / zero-inflated negative binomial; robust-sandwich Poisson GLM",
+      "effect_size": "Adjusted incidence rate ratios vs reference with multiplicity-adjusted 95% CIs",
+      "assumptions": [
+        "Independence",
+        "Overdispersion assessed",
+        "Valid offset"
+      ],
+      "r_code": "MASS::glm.nb(events ~ factor(arm) + age + offset(log(person_time)), data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.negativebinomial(\"events ~ C(arm) + age + offset(log_pt)\", data=d).fit()",
+      "notes": "Use emmeans (R) or marginal contrasts to obtain adjusted rate ratios for each arm."
+    },
+    {
+      "id": "R043",
+      "when": {
+        "outcome_type": "count",
+        "groups": 3,
+        "design": "independent",
+        "covariates": false
+      },
+      "primary_test": "Poisson GLM with group factor and offset, followed by multiplicity-adjusted contrasts",
+      "nonparametric_alternative": "Kruskal–Wallis on counts when exposure is identical; negative binomial GLM",
+      "effect_size": "Incidence rate ratios with Holm-adjusted 95% CIs",
+      "assumptions": [
+        "Independence",
+        "Comparable exposure or offset",
+        "Overdispersion assessed"
+      ],
+      "r_code": "fit <- glm(events ~ factor(arm) + offset(log(person_time)), family = poisson, data = d); emmeans::emmeans(fit, pairwise ~ arm)",
+      "python_code": "import statsmodels.formula.api as smf; smf.poisson(\"events ~ C(arm) + offset(log_pt)\", data=d).fit()",
+      "notes": "If the variance greatly exceeds the mean, refit with negative binomial or robust SEs."
+    },
+    {
+      "id": "R044",
+      "when": {
+        "outcome_type": "count",
+        "groups": 3,
+        "design": "paired"
+      },
+      "primary_test": "GEE Poisson/negative binomial model with subject clustering and time factor",
+      "nonparametric_alternative": "Friedman test on counts (equal exposure); Poisson mixed model with random intercept",
+      "effect_size": "Time-specific rate ratios with multiplicity-adjusted cluster-robust 95% CIs",
+      "assumptions": [
+        "Subjects independent",
+        "Correct working correlation with robust SEs",
+        "Valid offset"
+      ],
+      "r_code": "geepack::geeglm(events ~ time + offset(log(person_time)), id = id, family = poisson, data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.gee(\"events ~ C(time)\", groups=\"id\", data=d, family=sm.families.Poisson()).fit()",
+      "notes": "Report both the rate ratio and the absolute rate per person-time in every period."
+    },
+    {
+      "id": "R045",
+      "when": {
+        "outcome_type": "continuous"
+      },
+      "primary_test": "Linear (Gaussian) regression / general linear model with robust standard errors",
+      "nonparametric_alternative": "Rank-based regression or bootstrap CI for the mean difference",
+      "effect_size": "Adjusted mean difference with 95% CI; standardized mean difference",
+      "assumptions": [
+        "Independence",
+        "Correctly specified mean structure",
+        "Homoscedasticity or robust SEs"
+      ],
+      "r_code": "lm(y ~ group + covariates, data = d); sandwich::vcovHC(fit)",
+      "python_code": "import statsmodels.formula.api as smf; smf.ols(\"y ~ C(group) + age\", data=d).fit(cov_type=\"HC3\")",
+      "notes": "When distribution is unknown, prefer robust SEs and inspect residual diagnostics; consider a sensitivity rank-based analysis."
+    },
+    {
+      "id": "R046",
+      "when": {
+        "outcome_type": "binary"
+      },
+      "primary_test": "Logistic regression (or log-binomial / modified Poisson for risk ratios)",
+      "nonparametric_alternative": "Fisher exact test; propensity-weighted risk difference",
+      "effect_size": "Odds ratio / risk ratio and absolute risk difference with 95% CI",
+      "assumptions": [
+        "Independence",
+        "Adequate events per variable",
+        "Prespecified covariate set"
+      ],
+      "r_code": "glm(y ~ group + covariates, family = binomial, data = d)",
+      "python_code": "import statsmodels.formula.api as smf; smf.glm(\"y ~ C(group) + age\", data=d, family=sm.families.Binomial()).fit()",
+      "notes": "Always report absolute risks by group alongside any relative effect."
+    },
+    {
+      "id": "R047",
+      "when": {
+        "outcome_type": "survival"
+      },
+      "primary_test": "Cox proportional hazards model (or RMST-based analysis if hazards are non-proportional)",
+      "nonparametric_alternative": "Log-rank test; Kaplan–Meier with number at risk; RMST difference",
+      "effect_size": "Hazard ratio with 95% CI and absolute survival difference at prespecified timepoints",
+      "assumptions": [
+        "Proportional hazards",
+        "Non-informative censoring",
+        "Clearly defined time origin"
+      ],
+      "r_code": "coxph(Surv(time, status) ~ arm + covariates, data = d); survival::cox.zph(fit)",
+      "python_code": "from lifelines import CoxPHFitter; CoxPHFitter().fit(d, duration_col=\"time\", event_col=\"status\")",
+      "notes": "Verify the proportional hazards assumption and report the number of events."
+    },
+    {
+      "id": "R048",
+      "when": {
+        "outcome_type": "ordinal"
+      },
+      "primary_test": "Proportional-odds ordinal logistic regression",
+      "nonparametric_alternative": "Rank-sum / Kruskal–Wallis family of tests; permutation test",
+      "effect_size": "Common odds ratio with 95% CI; full category distribution",
+      "assumptions": [
+        "Proportional odds",
+        "Ordered outcome",
+        "Independence"
+      ],
+      "r_code": "ordinal::clm(score ~ group + covariates, data = d)",
+      "python_code": "from statsmodels.miscmodels.ordinal_model import OrderedModel; OrderedModel(d.score, d[[\"group\"]], distr=\"logit\").fit(method=\"bfgs\")",
+      "notes": "Report the percentage in each category and test the proportional odds assumption."
+    },
+    {
+      "id": "R049",
+      "when": {
+        "outcome_type": "count"
+      },
+      "primary_test": "Negative binomial regression with log(exposure) offset (or Poisson with robust SEs)",
+      "nonparametric_alternative": "Quasi-Poisson / zero-inflated model; permutation test on rates",
+      "effect_size": "Incidence rate ratio with 95% CI and absolute rate difference",
+      "assumptions": [
+        "Independence",
+        "Overdispersion assessed",
+        "Valid exposure offset"
+      ],
+      "r_code": "MASS::glm.nb(events ~ group + offset(log(person_time)), data = d)",
+      "python_code": "import statsmodels.api as sm; sm.GLM(d.events, d[[\"group\",\"log_pt\"]], family=sm.families.Poisson()).fit(cov_type=\"HC3\")",
+      "notes": "Report person-time in each group; check for excess zeros and overdispersion."
+    }
+  ]
+}

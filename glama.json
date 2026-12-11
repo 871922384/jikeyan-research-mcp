@@ -1,0 +1,14 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "jikeyan-research-mcp",
+  "description": "MIT-licensed, no-auth MCP server for clinical research: biostatistics selection, analytic sample size, bilingual SCI phrasebank, international reporting checklists, DOI/PMID metadata lookup, legal open-access search, submission timelines and nursing shift cycles.",
+  "license": "MIT",
+  "repository": "https://github.com/871922384/jikeyan-research-mcp",
+  "homepage": "https://jikeyan.cn/tools/",
+  "transport": ["stdio"],
+  "runtime": "node",
+  "requiresAuth": false,
+  "requiresApiKey": false,
+  "categories": ["research", "healthcare", "education", "data"],
+  "tags": ["mcp", "clinical-research", "biostatistics", "pubmed", "open-access", "nursing", "shift-schedule", "sci-writing"]
+}

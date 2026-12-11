@@ -1,0 +1,68 @@
+{
+  "name": "jikeyan-research-mcp",
+  "version": "1.0.0",
+  "description": "Open-source, no-auth MCP server and structured datasets for clinical research: biostatistics selection, sample size, SCI phrasebank, reporting checklists, DOI/PMID lookup, open-access search, submission timelines and nursing shift cycles.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jikeyan Research MCP contributors",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "jikeyan-research-mcp": "./bin/jikeyan-research-mcp.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "datasets/",
+    "server.json",
+    "smithery.yaml",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/jikeyan-research-mcp.js",
+    "test": "node --test test/unit/*.test.js test/e2e/*.test.js",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:e2e": "node --test test/e2e/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "clinical-research",
+    "biostatistics",
+    "sample-size",
+    "pubmed",
+    "crossref",
+    "open-access",
+    "sci-writing",
+    "phrasebank",
+    "reporting-guidelines",
+    "consort",
+    "strobe",
+    "prisma",
+    "nursing",
+    "shift-schedule",
+    "ics",
+    "medical-writing",
+    "llm-tools",
+    "dataset"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/871922384/jikeyan-research-mcp"
+  },
+  "homepage": "https://github.com/871922384/jikeyan-research-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/871922384/jikeyan-research-mcp/issues"
+  }
+}

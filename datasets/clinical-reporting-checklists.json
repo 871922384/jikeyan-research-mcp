@@ -1,0 +1,1092 @@
+{
+  "name": "clinical-reporting-checklists",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "description": "Structured, item-level reporting checklists for six international clinical research reporting guidelines. Item wording is paraphrased for practical use; consult the official EQUATOR Network statement for authoritative wording.",
+  "sources": "EQUATOR Network (https://www.equator-network.org/)",
+  "compliance_note": "Educational checklist content only. No endorsement by EQUATOR Network, Clarivate, or any journal or publisher is claimed. No journal metrics, impact factors or quartile rankings are provided.",
+  "updated": "2026-12-11",
+  "standard_count": 6,
+  "standards": [
+    {
+      "id": "CONSORT",
+      "name": "CONSORT 2010 (Consolidated Standards of Reporting Trials)",
+      "version": "2010",
+      "scope": "Randomised controlled trials",
+      "official_url": "https://www.equator-network.org/reporting-guidelines/consort/",
+      "item_count": 37,
+      "items": [
+        {
+          "number": "1a",
+          "section": "Title and abstract",
+          "requirement": "Identification as a randomised trial in the title."
+        },
+        {
+          "number": "1b",
+          "section": "Title and abstract",
+          "requirement": "Structured summary of trial design, methods, results and conclusions; CONSORT for abstracts guidance applies."
+        },
+        {
+          "number": "2a",
+          "section": "Introduction",
+          "requirement": "Scientific background and explanation of rationale."
+        },
+        {
+          "number": "2b",
+          "section": "Introduction",
+          "requirement": "Specific objectives or hypotheses."
+        },
+        {
+          "number": "3a",
+          "section": "Methods",
+          "requirement": "Description of trial design (such as parallel, factorial), including allocation ratio."
+        },
+        {
+          "number": "3b",
+          "section": "Methods",
+          "requirement": "Important changes to methods after trial commencement (such as eligibility criteria), with reasons."
+        },
+        {
+          "number": "4a",
+          "section": "Methods",
+          "requirement": "Eligibility criteria for participants."
+        },
+        {
+          "number": "4b",
+          "section": "Methods",
+          "requirement": "Settings and locations where the data were collected."
+        },
+        {
+          "number": "5",
+          "section": "Methods",
+          "requirement": "Interventions for each group with sufficient detail to allow replication, including how and when they were actually administered."
+        },
+        {
+          "number": "6a",
+          "section": "Methods",
+          "requirement": "Completely defined prespecified primary and secondary outcome measures, including how and when they were assessed."
+        },
+        {
+          "number": "6b",
+          "section": "Methods",
+          "requirement": "Any changes to trial outcomes after the trial commenced, with reasons."
+        },
+        {
+          "number": "7a",
+          "section": "Methods",
+          "requirement": "How sample size was determined."
+        },
+        {
+          "number": "7b",
+          "section": "Methods",
+          "requirement": "When applicable, explanation of any interim analyses and stopping guidelines."
+        },
+        {
+          "number": "8a",
+          "section": "Methods",
+          "requirement": "Method used to generate the random allocation sequence."
+        },
+        {
+          "number": "8b",
+          "section": "Methods",
+          "requirement": "Type of randomisation; details of any restriction (such as blocking and block size)."
+        },
+        {
+          "number": "9",
+          "section": "Methods",
+          "requirement": "Mechanism used to implement the random allocation sequence (such as sequentially numbered containers), describing any steps taken to conceal the sequence until interventions were assigned."
+        },
+        {
+          "number": "10",
+          "section": "Methods",
+          "requirement": "Who generated the allocation sequence, who enrolled participants, and who assigned participants to interventions."
+        },
+        {
+          "number": "11a",
+          "section": "Methods",
+          "requirement": "If done, who was blinded after assignment to interventions (for example participants, care providers, those assessing outcomes) and how."
+        },
+        {
+          "number": "11b",
+          "section": "Methods",
+          "requirement": "If relevant, description of the similarity of interventions."
+        },
+        {
+          "number": "12a",
+          "section": "Methods",
+          "requirement": "Statistical methods used to compare groups for primary and secondary outcomes."
+        },
+        {
+          "number": "12b",
+          "section": "Methods",
+          "requirement": "Methods for additional analyses, such as subgroup analyses and adjusted analyses."
+        },
+        {
+          "number": "13a",
+          "section": "Results",
+          "requirement": "For each group, the numbers of participants who were randomly assigned, received intended treatment, and were analysed for the primary outcome."
+        },
+        {
+          "number": "13b",
+          "section": "Results",
+          "requirement": "For each group, losses and exclusions after randomisation, together with reasons."
+        },
+        {
+          "number": "14a",
+          "section": "Results",
+          "requirement": "Dates defining the periods of recruitment and follow-up."
+        },
+        {
+          "number": "14b",
+          "section": "Results",
+          "requirement": "Why the trial ended or was stopped."
+        },
+        {
+          "number": "15",
+          "section": "Results",
+          "requirement": "A table showing baseline demographic and clinical characteristics for each group."
+        },
+        {
+          "number": "16",
+          "section": "Results",
+          "requirement": "For each group, number of participants (denominator) included in each analysis and whether the analysis was by original assigned groups."
+        },
+        {
+          "number": "17a",
+          "section": "Results",
+          "requirement": "For each primary and secondary outcome, results for each group, the estimated effect size and its precision (such as 95% confidence interval)."
+        },
+        {
+          "number": "17b",
+          "section": "Results",
+          "requirement": "For binary outcomes, presentation of both absolute and relative effect sizes is recommended."
+        },
+        {
+          "number": "18",
+          "section": "Results",
+          "requirement": "Results of any other analyses performed, including subgroup and adjusted analyses, distinguishing prespecified from exploratory."
+        },
+        {
+          "number": "19",
+          "section": "Results",
+          "requirement": "All important harms or unintended effects in each group."
+        },
+        {
+          "number": "20",
+          "section": "Discussion",
+          "requirement": "Trial limitations, addressing sources of potential bias, imprecision and, if relevant, multiplicity of analyses."
+        },
+        {
+          "number": "21",
+          "section": "Discussion",
+          "requirement": "Generalisability (external validity, applicability) of the trial findings."
+        },
+        {
+          "number": "22",
+          "section": "Discussion",
+          "requirement": "Interpretation consistent with results, balancing benefits and harms, and considering other relevant evidence."
+        },
+        {
+          "number": "23",
+          "section": "Other information",
+          "requirement": "Registration number and name of trial registry."
+        },
+        {
+          "number": "24",
+          "section": "Other information",
+          "requirement": "Where the full trial protocol can be accessed, if available."
+        },
+        {
+          "number": "25",
+          "section": "Other information",
+          "requirement": "Sources of funding and other support, and role of funders."
+        }
+      ]
+    },
+    {
+      "id": "STROBE",
+      "name": "STROBE (Strengthening the Reporting of Observational Studies in Epidemiology)",
+      "version": "2007 (v4, 2023 checklist wording)",
+      "scope": "Cohort, case-control and cross-sectional studies",
+      "official_url": "https://www.equator-network.org/reporting-guidelines/strobe/",
+      "item_count": 33,
+      "items": [
+        {
+          "number": "1",
+          "section": "Title and abstract",
+          "requirement": "Indicate the study design with a commonly used term in the title or the abstract; provide an informative and balanced summary in the abstract."
+        },
+        {
+          "number": "2",
+          "section": "Introduction",
+          "requirement": "Explain the scientific background and rationale for the investigation being reported."
+        },
+        {
+          "number": "3",
+          "section": "Introduction",
+          "requirement": "State specific objectives, including any prespecified hypotheses."
+        },
+        {
+          "number": "4",
+          "section": "Methods",
+          "requirement": "Present key elements of study design early in the paper."
+        },
+        {
+          "number": "5",
+          "section": "Methods",
+          "requirement": "Describe the setting, locations and relevant dates, including periods of recruitment, exposure, follow-up and data collection."
+        },
+        {
+          "number": "6a",
+          "section": "Methods",
+          "requirement": "Give the eligibility criteria, and the sources and methods of selection of participants; describe methods of follow-up (cohort) or case/ascertainment and control selection (case-control)."
+        },
+        {
+          "number": "6b",
+          "section": "Methods",
+          "requirement": "For matched studies, give matching criteria and number of exposed and unexposed (cohort) or number of controls per case (case-control)."
+        },
+        {
+          "number": "7",
+          "section": "Methods",
+          "requirement": "Clearly define all outcomes, exposures, predictors, potential confounders and effect modifiers, including diagnostic criteria."
+        },
+        {
+          "number": "8",
+          "section": "Methods",
+          "requirement": "For each variable of interest, give sources of data and details of methods of assessment (measurement); describe comparability of assessment methods if there is more than one group."
+        },
+        {
+          "number": "9",
+          "section": "Methods",
+          "requirement": "Describe any efforts to address potential sources of bias."
+        },
+        {
+          "number": "10",
+          "section": "Methods",
+          "requirement": "Explain how the study size was arrived at."
+        },
+        {
+          "number": "11",
+          "section": "Methods",
+          "requirement": "Explain how quantitative variables were handled in the analyses; if applicable, describe which groupings were chosen and why."
+        },
+        {
+          "number": "12a",
+          "section": "Methods",
+          "requirement": "Describe all statistical methods, including those used to control for confounding."
+        },
+        {
+          "number": "12b",
+          "section": "Methods",
+          "requirement": "Describe any methods used to examine subgroups and interactions."
+        },
+        {
+          "number": "12c",
+          "section": "Methods",
+          "requirement": "Explain how missing data were addressed."
+        },
+        {
+          "number": "12d",
+          "section": "Methods",
+          "requirement": "If applicable, describe analytical methods taking account of sampling strategy, matching, or complex survey design."
+        },
+        {
+          "number": "12e",
+          "section": "Methods",
+          "requirement": "Describe any sensitivity analyses."
+        },
+        {
+          "number": "13a",
+          "section": "Results",
+          "requirement": "Report numbers of individuals at each stage of study (e.g. potentially eligible, examined for eligibility, confirmed eligible, included, completing follow-up, analysed); consider use of a flow diagram."
+        },
+        {
+          "number": "13b",
+          "section": "Results",
+          "requirement": "Give reasons for non-participation at each stage."
+        },
+        {
+          "number": "13c",
+          "section": "Results",
+          "requirement": "Consider use of a flow diagram."
+        },
+        {
+          "number": "14a",
+          "section": "Results",
+          "requirement": "Give characteristics of study participants (e.g. demographic, clinical, social) and information on exposures and potential confounders."
+        },
+        {
+          "number": "14b",
+          "section": "Results",
+          "requirement": "Indicate number of participants with missing data for each variable of interest."
+        },
+        {
+          "number": "14c",
+          "section": "Results",
+          "requirement": "Summarise follow-up time (e.g. average and total amount) for cohort studies."
+        },
+        {
+          "number": "15",
+          "section": "Results",
+          "requirement": "Report numbers of outcome events or summary measures over time (cohort)."
+        },
+        {
+          "number": "16a",
+          "section": "Results",
+          "requirement": "Give unadjusted estimates and, if applicable, confounder-adjusted estimates and their precision (e.g. 95% CI); make clear which confounders were adjusted for and why."
+        },
+        {
+          "number": "16b",
+          "section": "Results",
+          "requirement": "Report category boundaries when continuous variables were categorised."
+        },
+        {
+          "number": "16c",
+          "section": "Results",
+          "requirement": "If relevant, consider translating estimates of relative risk into absolute risk for a meaningful time period."
+        },
+        {
+          "number": "17",
+          "section": "Results",
+          "requirement": "Report other analyses done (e.g. subgroup, interaction and sensitivity analyses)."
+        },
+        {
+          "number": "18",
+          "section": "Discussion",
+          "requirement": "Summarise key results with reference to study objectives."
+        },
+        {
+          "number": "19",
+          "section": "Discussion",
+          "requirement": "Discuss limitations of the study, taking into account sources of potential bias or imprecision; discuss both direction and magnitude of any potential bias."
+        },
+        {
+          "number": "20",
+          "section": "Discussion",
+          "requirement": "Give a cautious overall interpretation of results considering objectives, limitations, multiplicity of analyses, results from similar studies and other relevant evidence."
+        },
+        {
+          "number": "21",
+          "section": "Discussion",
+          "requirement": "Discuss the generalisability (external validity) of the study results."
+        },
+        {
+          "number": "22",
+          "section": "Other information",
+          "requirement": "Give the source of funding and the role of the funders for the present study and, if applicable, for the original study on which the present article is based."
+        }
+      ]
+    },
+    {
+      "id": "PRISMA",
+      "name": "PRISMA 2020 (Preferred Reporting Items for Systematic Reviews and Meta-Analyses)",
+      "version": "2020",
+      "scope": "Systematic reviews and meta-analyses",
+      "official_url": "https://www.equator-network.org/reporting-guidelines/prisma/",
+      "item_count": 39,
+      "items": [
+        {
+          "number": "1",
+          "section": "Title",
+          "requirement": "Identify the report as a systematic review."
+        },
+        {
+          "number": "2",
+          "section": "Abstract",
+          "requirement": "See the PRISMA 2020 for Abstracts checklist."
+        },
+        {
+          "number": "3",
+          "section": "Introduction",
+          "requirement": "Describe the rationale for the review in the context of existing knowledge."
+        },
+        {
+          "number": "4",
+          "section": "Introduction",
+          "requirement": "State an explicit statement of the objective(s) or question(s) the review addresses."
+        },
+        {
+          "number": "5",
+          "section": "Methods",
+          "requirement": "Specify the inclusion and exclusion criteria for the review and how studies were grouped for the syntheses."
+        },
+        {
+          "number": "6",
+          "section": "Methods",
+          "requirement": "Specify all databases, registers, websites, organisations, reference lists and other sources searched or consulted; specify the date when each source was last searched or consulted."
+        },
+        {
+          "number": "7",
+          "section": "Methods",
+          "requirement": "Present the full search strategies for all databases, registers and websites, including any filters and limits used."
+        },
+        {
+          "number": "8",
+          "section": "Methods",
+          "requirement": "Specify the methods used to decide whether a study met the inclusion criteria of the review, including how many reviewers screened each record."
+        },
+        {
+          "number": "9",
+          "section": "Methods",
+          "requirement": "Specify the methods used to collect data from reports, including how many reviewers collected data and whether they worked independently."
+        },
+        {
+          "number": "10a",
+          "section": "Methods",
+          "requirement": "List and define all outcomes for which data were sought; specify whether all results compatible with each outcome domain were sought."
+        },
+        {
+          "number": "10b",
+          "section": "Methods",
+          "requirement": "List and define all other variables for which data were sought (e.g. participant and intervention characteristics, funding sources); describe any assumptions."
+        },
+        {
+          "number": "11",
+          "section": "Methods",
+          "requirement": "Specify the methods used to assess risk of bias in the included studies, including the tool, how many reviewers assessed each study and whether they worked independently."
+        },
+        {
+          "number": "12",
+          "section": "Methods",
+          "requirement": "Specify for each outcome the effect measure(s) (e.g. risk ratio, mean difference) used in the synthesis or presentation of results."
+        },
+        {
+          "number": "13a",
+          "section": "Methods",
+          "requirement": "Describe the processes used to decide which studies were eligible for each synthesis."
+        },
+        {
+          "number": "13b",
+          "section": "Methods",
+          "requirement": "Describe any methods required to prepare the data for presentation or synthesis, such as handling of missing summary statistics or data conversions."
+        },
+        {
+          "number": "13c",
+          "section": "Methods",
+          "requirement": "Describe any methods used to tabulate or visually display results of individual studies and syntheses."
+        },
+        {
+          "number": "13d",
+          "section": "Methods",
+          "requirement": "Describe any methods used to synthesise results and provide a rationale for the choice(s); describe assumptions for the meta-analysis model and, if applicable, heterogeneity (e.g. tau-squared, I-squared)."
+        },
+        {
+          "number": "13e",
+          "section": "Methods",
+          "requirement": "Describe any methods used to explore possible causes of heterogeneity among study results (e.g. subgroup analysis, meta-regression)."
+        },
+        {
+          "number": "13f",
+          "section": "Methods",
+          "requirement": "Describe any sensitivity analyses conducted to assess robustness of the synthesised results."
+        },
+        {
+          "number": "14",
+          "section": "Methods",
+          "requirement": "Describe any methods used to assess risk of bias due to missing results in a synthesis (arising from reporting biases)."
+        },
+        {
+          "number": "15",
+          "section": "Methods",
+          "requirement": "Describe any methods used to assess certainty (or confidence) in the body of evidence for an outcome."
+        },
+        {
+          "number": "16a",
+          "section": "Results",
+          "requirement": "Describe the results of the search and selection process, from the number of records identified to the number of studies included, ideally using a flow diagram."
+        },
+        {
+          "number": "16b",
+          "section": "Results",
+          "requirement": "Cite studies that might appear to meet the inclusion criteria but which were excluded, and explain why they were excluded."
+        },
+        {
+          "number": "17",
+          "section": "Results",
+          "requirement": "Cite each included study and present its characteristics."
+        },
+        {
+          "number": "18",
+          "section": "Results",
+          "requirement": "Present assessments of risk of bias for each included study."
+        },
+        {
+          "number": "19",
+          "section": "Results",
+          "requirement": "For all outcomes, present for each study (a) summary statistics for each group where appropriate and (b) an effect estimate and its precision; ideally use structured tables or plots."
+        },
+        {
+          "number": "20a",
+          "section": "Results",
+          "requirement": "For each synthesis, briefly summarise the characteristics and risk of bias among contributing studies."
+        },
+        {
+          "number": "20b",
+          "section": "Results",
+          "requirement": "Present results of all statistical syntheses conducted, with summary estimate and precision and measures of heterogeneity."
+        },
+        {
+          "number": "20c",
+          "section": "Results",
+          "requirement": "Present results of all investigations of possible causes of heterogeneity among study results."
+        },
+        {
+          "number": "20d",
+          "section": "Results",
+          "requirement": "Present results of all sensitivity analyses conducted."
+        },
+        {
+          "number": "21",
+          "section": "Results",
+          "requirement": "Present assessments of risk of bias due to missing results (arising from reporting biases) for each synthesis assessed."
+        },
+        {
+          "number": "22",
+          "section": "Results",
+          "requirement": "Present assessments of certainty (or confidence) in the body of evidence for each outcome assessed."
+        },
+        {
+          "number": "23a",
+          "section": "Discussion",
+          "requirement": "Provide a general interpretation of the results in the context of other evidence."
+        },
+        {
+          "number": "23b",
+          "section": "Discussion",
+          "requirement": "Discuss any limitations of the processes used and of the evidence included in the review."
+        },
+        {
+          "number": "23c",
+          "section": "Discussion",
+          "requirement": "Discuss implications of the results for practice, policy and future research."
+        },
+        {
+          "number": "24",
+          "section": "Other information",
+          "requirement": "Provide registration information for the review, including register name and registration number, or state that the review was not registered."
+        },
+        {
+          "number": "25",
+          "section": "Other information",
+          "requirement": "Declare sources of financial or non-financial support and the role of the funders or sponsors."
+        },
+        {
+          "number": "26",
+          "section": "Other information",
+          "requirement": "Declare any competing interests of review authors."
+        },
+        {
+          "number": "27",
+          "section": "Other information",
+          "requirement": "Indicate where the data, analytic code, search strategies and other materials used in the review are available."
+        }
+      ]
+    },
+    {
+      "id": "TRIPOD",
+      "name": "TRIPOD (Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis)",
+      "version": "2015 (TRIPOD+AI statement issued 2024)",
+      "scope": "Development and/or validation of prediction models",
+      "official_url": "https://www.equator-network.org/reporting-guidelines/tripod-statement/",
+      "item_count": 35,
+      "items": [
+        {
+          "number": "1",
+          "section": "Title and abstract",
+          "requirement": "Identify the study as developing and/or validating a multivariable prediction model, the target population and the outcome to be predicted."
+        },
+        {
+          "number": "2",
+          "section": "Title and abstract",
+          "requirement": "Provide a structured summary of objectives, study design, setting, participants, sample size, predictors, outcome, statistical methods, results and conclusions."
+        },
+        {
+          "number": "3a",
+          "section": "Introduction",
+          "requirement": "Explain the medical context (including whether diagnostic or prognostic) and rationale for developing or validating the model, including references to existing models."
+        },
+        {
+          "number": "3b",
+          "section": "Introduction",
+          "requirement": "Specify the objectives, including whether the study describes development, validation, or both."
+        },
+        {
+          "number": "4a",
+          "section": "Methods",
+          "requirement": "Describe the study design or source of data (e.g. randomised trial, cohort, registry data), separately for development and validation data sets."
+        },
+        {
+          "number": "4b",
+          "section": "Methods",
+          "requirement": "Specify the key study dates, including start of accrual, end of accrual and end of follow-up."
+        },
+        {
+          "number": "5a",
+          "section": "Methods",
+          "requirement": "Specify key elements of the study setting (e.g. primary care, secondary care, general population), including number and location of centres."
+        },
+        {
+          "number": "5b",
+          "section": "Methods",
+          "requirement": "Describe eligibility criteria for participants."
+        },
+        {
+          "number": "5c",
+          "section": "Methods",
+          "requirement": "Give details of treatments received, if relevant."
+        },
+        {
+          "number": "6a",
+          "section": "Methods",
+          "requirement": "Clearly define the outcome that is predicted by the model, including how and when assessed."
+        },
+        {
+          "number": "6b",
+          "section": "Methods",
+          "requirement": "Report any actions to blind assessment of the outcome to be predicted."
+        },
+        {
+          "number": "7a",
+          "section": "Methods",
+          "requirement": "Clearly define all predictors used, including how and when they were measured."
+        },
+        {
+          "number": "7b",
+          "section": "Methods",
+          "requirement": "Report any actions to blind assessment of predictors for the outcome and other predictors."
+        },
+        {
+          "number": "8",
+          "section": "Methods",
+          "requirement": "Explain how the study size was arrived at, ideally with a sample size calculation accounting for events per variable and expected model performance."
+        },
+        {
+          "number": "9",
+          "section": "Methods",
+          "requirement": "Describe how predictors were handled in the analyses, including any categorisation or transformation."
+        },
+        {
+          "number": "10a",
+          "section": "Methods",
+          "requirement": "Specify type of model, all model-building procedures (including any predictor selection) and method for internal validation."
+        },
+        {
+          "number": "10b",
+          "section": "Methods",
+          "requirement": "If validation is reported, describe how the predictions were calculated."
+        },
+        {
+          "number": "10c",
+          "section": "Methods",
+          "requirement": "Specify all measures used to assess model performance and, if relevant, to compare multiple models."
+        },
+        {
+          "number": "10d",
+          "section": "Methods",
+          "requirement": "Describe any model updating (e.g. recalibration) arising from the validation, if done."
+        },
+        {
+          "number": "11",
+          "section": "Methods",
+          "requirement": "Describe how missing data were handled and any imputation method used."
+        },
+        {
+          "number": "12",
+          "section": "Methods",
+          "requirement": "Describe any statistical methods used to account for complexity in the data structure (e.g. clustering)."
+        },
+        {
+          "number": "13a",
+          "section": "Results",
+          "requirement": "Describe the flow of participants through the study, including the number with and without the outcome and, if applicable, a summary of follow-up time; a flow diagram is recommended."
+        },
+        {
+          "number": "13b",
+          "section": "Results",
+          "requirement": "Describe the characteristics of the participants (basic demographics, clinical features, available predictors), including the number with missing data."
+        },
+        {
+          "number": "14a",
+          "section": "Results",
+          "requirement": "Show the distribution of important variables (including number and proportion with missing values); specify the number of participants and outcome events in development and validation sets."
+        },
+        {
+          "number": "14b",
+          "section": "Results",
+          "requirement": "Report unadjusted association between each candidate predictor and outcome."
+        },
+        {
+          "number": "15a",
+          "section": "Results",
+          "requirement": "Present the full prediction model to allow predictions for individuals (i.e. all regression coefficients, and model intercept or baseline survival at a given time point)."
+        },
+        {
+          "number": "15b",
+          "section": "Results",
+          "requirement": "Explain how to use the prediction model."
+        },
+        {
+          "number": "16",
+          "section": "Results",
+          "requirement": "Report performance measures (with CIs) for the prediction model, including discrimination and calibration; specify whether they refer to development, validation or both."
+        },
+        {
+          "number": "17",
+          "section": "Results",
+          "requirement": "If done, report results of any model updating and performance after updating."
+        },
+        {
+          "number": "18",
+          "section": "Discussion",
+          "requirement": "Discuss limitations and interpret the results in the context of the objectives and any comparison with prior models."
+        },
+        {
+          "number": "19a",
+          "section": "Discussion",
+          "requirement": "Discuss any limitations of the study (such as nonrepresentative sample, few events per predictor, missing data)."
+        },
+        {
+          "number": "19b",
+          "section": "Discussion",
+          "requirement": "Give an overall interpretation of the results, considering objectives, limitations, results from similar studies and other relevant evidence."
+        },
+        {
+          "number": "20",
+          "section": "Discussion",
+          "requirement": "Discuss the potential clinical use of the model and implications for future research, including need for external validation or impact studies."
+        },
+        {
+          "number": "21",
+          "section": "Other information",
+          "requirement": "Provide information about the availability of supplementary resources, such as study protocol, web calculator and model code."
+        },
+        {
+          "number": "22",
+          "section": "Other information",
+          "requirement": "Give the source of funding and the role of funders for the present study."
+        }
+      ]
+    },
+    {
+      "id": "CARE",
+      "name": "CARE (CAse REport) guidelines",
+      "version": "2013",
+      "scope": "Clinical case reports",
+      "official_url": "https://www.equator-network.org/reporting-guidelines/care/",
+      "item_count": 27,
+      "items": [
+        {
+          "number": "1",
+          "section": "Title",
+          "requirement": "The words \"case report\" (or \"case study\") should appear in the title along with the phenomenon of greatest interest."
+        },
+        {
+          "number": "2",
+          "section": "Key words",
+          "requirement": "Two to five key words that identify diagnoses or interventions in this case report, including \"case report\"."
+        },
+        {
+          "number": "3a",
+          "section": "Abstract",
+          "requirement": "Introduction: what is unique about this case and what does it add to the scientific literature?"
+        },
+        {
+          "number": "3b",
+          "section": "Abstract",
+          "requirement": "Main symptoms and/or important clinical findings; the main diagnoses, therapeutic interventions and outcomes."
+        },
+        {
+          "number": "3c",
+          "section": "Abstract",
+          "requirement": "Conclusion: the main \"take-away\" lesson(s) from this case report without over-generalising."
+        },
+        {
+          "number": "4",
+          "section": "Introduction",
+          "requirement": "Briefly summarise why this case is unique with medical literature references."
+        },
+        {
+          "number": "5a",
+          "section": "Patient information",
+          "requirement": "De-identified patient-specific information: age, sex, race/ethnicity and other relevant demographics; avoid identifying details."
+        },
+        {
+          "number": "5b",
+          "section": "Patient information",
+          "requirement": "Primary concerns and symptoms of the patient."
+        },
+        {
+          "number": "5c",
+          "section": "Patient information",
+          "requirement": "Medical, family and psycho-social history including relevant genetic information and relevant comorbidities."
+        },
+        {
+          "number": "5d",
+          "section": "Patient information",
+          "requirement": "Relevant past interventions and their outcomes."
+        },
+        {
+          "number": "6",
+          "section": "Clinical findings",
+          "requirement": "Describe significant physical examination (PE) and important clinical findings."
+        },
+        {
+          "number": "7",
+          "section": "Timeline",
+          "requirement": "Important dates and times in this case (table or figure recommended)."
+        },
+        {
+          "number": "8a",
+          "section": "Diagnostic assessment",
+          "requirement": "Diagnostic methods (e.g. PE, laboratory testing, imaging, questionnaires)."
+        },
+        {
+          "number": "8b",
+          "section": "Diagnostic assessment",
+          "requirement": "Diagnostic challenges (e.g. access, financial, language/cultural)."
+        },
+        {
+          "number": "8c",
+          "section": "Diagnostic assessment",
+          "requirement": "Diagnosis (including other diagnoses considered)."
+        },
+        {
+          "number": "8d",
+          "section": "Diagnostic assessment",
+          "requirement": "Prognosis (such as staging in oncology) as applicable, including the reasoning behind it."
+        },
+        {
+          "number": "9",
+          "section": "Therapeutic intervention",
+          "requirement": "Types of intervention (pharmacologic, surgical, preventive, etc.), administration details (dosage, strength, duration), and changes to intervention with rationale."
+        },
+        {
+          "number": "10a",
+          "section": "Follow-up and outcomes",
+          "requirement": "Clinician-assessed outcomes and patient-assessed outcomes, if available."
+        },
+        {
+          "number": "10b",
+          "section": "Follow-up and outcomes",
+          "requirement": "Important follow-up diagnostic and other test results."
+        },
+        {
+          "number": "10c",
+          "section": "Follow-up and outcomes",
+          "requirement": "Intervention adherence and tolerability (how was this assessed?)."
+        },
+        {
+          "number": "10d",
+          "section": "Follow-up and outcomes",
+          "requirement": "Adverse and unanticipated events."
+        },
+        {
+          "number": "11a",
+          "section": "Discussion",
+          "requirement": "Strengths and limitations in your approach to this case."
+        },
+        {
+          "number": "11b",
+          "section": "Discussion",
+          "requirement": "Discussion of the relevant medical literature."
+        },
+        {
+          "number": "11c",
+          "section": "Discussion",
+          "requirement": "The rationale for conclusions (including assessment of possible causes)."
+        },
+        {
+          "number": "11d",
+          "section": "Discussion",
+          "requirement": "The primary \"take-away\" lessons of this case report (without speculation) within a global context."
+        },
+        {
+          "number": "12",
+          "section": "Patient perspective",
+          "requirement": "The patient should share their perspective on the treatment(s) they received, when possible."
+        },
+        {
+          "number": "13",
+          "section": "Informed consent",
+          "requirement": "Did the patient give informed consent? Please provide if requested."
+        }
+      ]
+    },
+    {
+      "id": "STARD",
+      "name": "STARD 2015 (Standards for Reporting Diagnostic Accuracy Studies)",
+      "version": "2015",
+      "scope": "Diagnostic accuracy studies",
+      "official_url": "https://www.equator-network.org/reporting-guidelines/stard/",
+      "item_count": 33,
+      "items": [
+        {
+          "number": "1",
+          "section": "Title/Abstract",
+          "requirement": "Identification as a study of diagnostic accuracy using at least one measure of accuracy (such as sensitivity, specificity, predictive values or AUC)."
+        },
+        {
+          "number": "2",
+          "section": "Title/Abstract",
+          "requirement": "Structured summary of study design, methods, results and conclusions (see STARD for Abstracts)."
+        },
+        {
+          "number": "3",
+          "section": "Introduction",
+          "requirement": "Scientific and clinical background, including the intended use and clinical role of the index test."
+        },
+        {
+          "number": "4",
+          "section": "Introduction",
+          "requirement": "Study objectives and hypotheses."
+        },
+        {
+          "number": "5",
+          "section": "Methods",
+          "requirement": "Whether data collection was planned before the index test and reference standard were performed (prospective vs retrospective)."
+        },
+        {
+          "number": "6",
+          "section": "Methods",
+          "requirement": "Eligibility criteria, including how participants were identified and whether they were recruited consecutively or randomly selected."
+        },
+        {
+          "number": "7",
+          "section": "Methods",
+          "requirement": "Data collection: whether participants formed a single group or at least two groups defined by the reference standard (or another criterion)."
+        },
+        {
+          "number": "8",
+          "section": "Methods",
+          "requirement": "Sources and methods of participant selection, and setting(s) where the data were collected."
+        },
+        {
+          "number": "9",
+          "section": "Methods",
+          "requirement": "Whether participants were identified in a single-centre or multicentre setting and the number and location of centres."
+        },
+        {
+          "number": "10",
+          "section": "Methods",
+          "requirement": "The index test, in sufficient detail to allow replication."
+        },
+        {
+          "number": "11",
+          "section": "Methods",
+          "requirement": "The reference standard, in sufficient detail to allow replication; state whether it is considered the best available standard."
+        },
+        {
+          "number": "12a",
+          "section": "Methods",
+          "requirement": "Definition of and rationale for test positivity cut-offs or result categories of the index test, distinguishing prespecified from exploratory."
+        },
+        {
+          "number": "12b",
+          "section": "Methods",
+          "requirement": "Definition of and rationale for test positivity cut-offs or result categories of the reference standard, distinguishing prespecified from exploratory."
+        },
+        {
+          "number": "13a",
+          "section": "Methods",
+          "requirement": "Whether clinical information and index test results were available to the performers/readers of the reference standard."
+        },
+        {
+          "number": "13b",
+          "section": "Methods",
+          "requirement": "Whether clinical information and reference standard results were available to the performers/readers of the index test."
+        },
+        {
+          "number": "14",
+          "section": "Methods",
+          "requirement": "Methods for estimating or comparing measures of diagnostic accuracy, including the statistical methods and software used."
+        },
+        {
+          "number": "15",
+          "section": "Methods",
+          "requirement": "How indeterminate index test or reference standard results were handled."
+        },
+        {
+          "number": "16",
+          "section": "Methods",
+          "requirement": "How missing data on the index test and reference standard were handled."
+        },
+        {
+          "number": "17",
+          "section": "Methods",
+          "requirement": "Any analyses of variability in diagnostic accuracy, distinguishing prespecified from exploratory."
+        },
+        {
+          "number": "18",
+          "section": "Methods",
+          "requirement": "Intended sample size and how it was determined."
+        },
+        {
+          "number": "19",
+          "section": "Results",
+          "requirement": "Flow of participants, using a diagram, including the number of participants at each stage."
+        },
+        {
+          "number": "20",
+          "section": "Results",
+          "requirement": "Baseline demographic and clinical characteristics of participants; at minimum report the distribution of the condition in the study population."
+        },
+        {
+          "number": "21a",
+          "section": "Results",
+          "requirement": "Distribution of severity of disease in those with the target condition."
+        },
+        {
+          "number": "21b",
+          "section": "Results",
+          "requirement": "Distribution of alternative diagnoses in those without the target condition."
+        },
+        {
+          "number": "22",
+          "section": "Results",
+          "requirement": "Time interval and any treatment administered between index test and reference standard."
+        },
+        {
+          "number": "23",
+          "section": "Results",
+          "requirement": "Cross-tabulation of the index test results (or their distribution) by the results of the reference standard."
+        },
+        {
+          "number": "24",
+          "section": "Results",
+          "requirement": "Estimates of diagnostic accuracy and their precision (such as 95% confidence intervals)."
+        },
+        {
+          "number": "25",
+          "section": "Results",
+          "requirement": "Any adverse events from performing the index test or the reference standard."
+        },
+        {
+          "number": "26",
+          "section": "Discussion",
+          "requirement": "Study limitations, including sources of potential bias, statistical uncertainty and generalisability."
+        },
+        {
+          "number": "27",
+          "section": "Discussion",
+          "requirement": "Implications for practice, including the intended use and clinical role of the index test."
+        },
+        {
+          "number": "28",
+          "section": "Other information",
+          "requirement": "Registration number and name of registry."
+        },
+        {
+          "number": "29",
+          "section": "Other information",
+          "requirement": "Where the study protocol can be accessed."
+        },
+        {
+          "number": "30",
+          "section": "Other information",
+          "requirement": "Sources of funding and other support; role of funders."
+        }
+      ]
+    }
+  ]
+}

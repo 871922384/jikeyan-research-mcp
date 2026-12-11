@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    title: Jikeyan Research MCP
+    description: No configuration or credentials are required.
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/jikeyan-research-mcp.js']
+    })
+  exampleConfig: {}

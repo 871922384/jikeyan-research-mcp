@@ -1,0 +1,33 @@
+import { readFileSync } from 'node:fs';
+
+const DATASETS = new URL('../../datasets/', import.meta.url);
+
+function readJson(name) {
+  return JSON.parse(readFileSync(new URL(name, DATASETS), 'utf8'));
+}
+
+function readJsonl(name) {
+  return readFileSync(new URL(name, DATASETS), 'utf8')
+    .split('\n')
+    .map(line => line.trim())
+    .filter(Boolean)
+    .map(line => JSON.parse(line));
+}
+
+let cache;
+function datasets() {
+  if (!cache) {
+    cache = {
+      phrasebank: readJsonl('sci-medical-phrasebank-bilingual.jsonl'),
+      decisionTree: readJson('clinical-biostatistics-decision-tree.json'),
+      checklists: readJson('clinical-reporting-checklists.json'),
+      shiftTemplates: readJson('shift-work-cycle-templates.json')
+    };
+  }
+  return cache;
+}
+
+export const loadPhrasebank = () => datasets().phrasebank;
+export const loadDecisionTree = () => datasets().decisionTree;
+export const loadChecklists = () => datasets().checklists;
+export const loadShiftTemplates = () => datasets().shiftTemplates;

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.871922384/jikeyan-research-mcp",
+  "description": "Open-source, no-auth MCP server for clinical research: biostatistics method selection, analytic sample size, bilingual SCI phrasebank, reporting checklists, DOI/PMID lookup, legal open-access search, submission timelines and nursing shift cycles.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/871922384/jikeyan-research-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "jikeyan-research-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "npx",
+      "runtimeArguments": [
+        { "type": "string", "value": "-y" },
+        { "type": "string", "value": "jikeyan-research-mcp" }
+      ],
+      "packageArguments": [],
+      "environmentVariables": []
+    }
+  ]
+}
