@@ -19,8 +19,18 @@ npx -y github:871922384/jikeyan-research-mcp
 Every tool returns **structured JSON** (`structuredContent` plus a JSON text block) **and** a **Markdown summary**, with `zod`-validated arguments and English descriptions so international agents can auto-select them.
 
 * Repository: <https://github.com/871922384/jikeyan-research-mcp>
+* Glama MCP Server Listing: <https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp>
 * Chinese tools portal: <https://jikeyan.cn/tools/>
 * English tools portal: <https://global.jikeyan.cn/en/tools/>
+
+## Try Online on Glama
+
+You can inspect this server on [Glama (`jikeyan-research-mcp`)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp) before installing it locally:
+
+- Browse all 25 tool definitions and inspect the Tool Definition Quality Score (TDQS)
+- Test the server online directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![jikeyan-research-mcp MCP server](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp/badge)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp)
 
 ---
 
