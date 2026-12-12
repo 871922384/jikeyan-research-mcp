@@ -15,8 +15,8 @@ import { validateLink } from '../../src/lib/links.js';
 import { loadShiftTemplates } from '../../src/lib/data.js';
 import { CROSSREF_FIXTURE, EPMC_FIXTURE, NCBI_FIXTURE, OA_FIXTURES, makeFetchMock } from './helpers.js';
 
-test('all 20 tools expose name, description, zod schema and run()', () => {
-  assert.equal(TOOLS.length, 20);
+test('all 23 tools expose name, description, zod schema and run()', () => {
+  assert.equal(TOOLS.length, 23);
   assert.deepEqual(TOOL_NAMES, [
     'recommend_clinical_stat', 'calculate_sample_size', 'search_sci_phrasebank',
     'reporting_checklist', 'lookup_doi_pmid', 'search_open_access',
@@ -25,7 +25,8 @@ test('all 20 tools expose name, description, zod schema and run()', () => {
     'lookup_clinical_glossary', 'design_clinical_study_protocol',
     'run_meta_analysis', 'evaluate_diagnostic_accuracy', 'calculate_survival_km_logrank',
     'generate_clinical_table1', 'evaluate_covariate_balance_psm',
-    'run_clinical_regression', 'generate_rct_randomization', 'evaluate_agreement_reliability'
+    'run_clinical_regression', 'generate_rct_randomization', 'evaluate_agreement_reliability',
+    'grade_evidence_sof', 'pool_multiple_imputation_rubin', 'adjust_multiple_testing_fdr'
   ]);
   for (const tool of TOOLS) {
     assert.match(tool.name, /^[a-z0-9_]+$/);

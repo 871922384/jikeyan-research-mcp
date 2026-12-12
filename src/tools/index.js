@@ -18,6 +18,9 @@ import * as evaluateCovariateBalancePsm from './evaluate-covariate-balance-psm.j
 import * as runClinicalRegression from './run-clinical-regression.js';
 import * as generateRctRandomization from './generate-rct-randomization.js';
 import * as evaluateAgreementReliability from './evaluate-agreement-reliability.js';
+import * as gradeEvidenceSof from './grade-evidence-sof.js';
+import * as poolMultipleImputationRubin from './pool-multiple-imputation-rubin.js';
+import * as adjustMultipleTestingFdr from './adjust-multiple-testing-fdr.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -39,7 +42,10 @@ export const TOOLS = [
   evaluateCovariateBalancePsm,
   runClinicalRegression,
   generateRctRandomization,
-  evaluateAgreementReliability
+  evaluateAgreementReliability,
+  gradeEvidenceSof,
+  poolMultipleImputationRubin,
+  adjustMultipleTestingFdr
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

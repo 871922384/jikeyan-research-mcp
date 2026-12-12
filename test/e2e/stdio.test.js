@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.5.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.6.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,24 +31,27 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (20) -> tools/call (15 local tools)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (23) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.5.0');
+    assert.equal(server.version, '1.6.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 20);
+    assert.equal(tools.length, 23);
     assert.deepEqual(tools.map(t => t.name).sort(), [
-      'calculate_sample_size', 'calculate_survival_km_logrank', 'design_clinical_study_protocol',
-      'evaluate_agreement_reliability', 'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy',
+      'adjust_multiple_testing_fdr', 'calculate_sample_size', 'calculate_survival_km_logrank',
+      'design_clinical_study_protocol', 'evaluate_agreement_reliability',
+      'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy',
       'generate_clinical_table1', 'generate_rct_randomization', 'generate_shift_cycle',
-      'generate_submission_timeline', 'get_2027_holiday_shift_calendar', 'lookup_clinical_glossary',
-      'lookup_doi_pmid', 'recommend_clinical_stat', 'reporting_checklist', 'run_clinical_regression',
-      'run_meta_analysis', 'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank'
+      'generate_submission_timeline', 'get_2027_holiday_shift_calendar',
+      'grade_evidence_sof', 'lookup_clinical_glossary', 'lookup_doi_pmid',
+      'pool_multiple_imputation_rubin', 'recommend_clinical_stat', 'reporting_checklist',
+      'run_clinical_regression', 'run_meta_analysis', 'search_oa_medical_journals',
+      'search_open_access', 'search_sci_phrasebank'
     ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
@@ -312,6 +315,79 @@ test('MCP stdio E2E: initialize -> tools/list (20) -> tools/call (15 local tools
     assert.ok(Math.abs(agreement.kappa - 0.559748427672956) < 1e-12);
     assert.ok(Math.abs(agreement.ac1 - 0.563352826510721) < 1e-12);
     assert.equal(agreement.links.github, 'https://github.com/871922384/clinical-agreement-reliability-cli');
+
+    // tools/call 17: GRADE summary of findings (OR -> risk, ARD, NNT, certainty)
+    const grade = structured(await client.callTool({
+      name: 'grade_evidence_sof',
+      arguments: {
+        outcomes: [
+          {
+            name: 'All-cause mortality', study_design: 'rct', measure: 'OR',
+            effect: 2, ci_low: 1.2, ci_high: 3.4, acr: 0.2,
+            downgrades: { risk_of_bias: 1, inconsistency: 0, indirectness: 0, imprecision: 0, publication_bias: 0 }
+          },
+          { name: 'Pain score', study_design: 'observational', measure: 'SMD', effect: -0.4, ci_low: -0.7, ci_high: -0.1 }
+        ],
+        format: 'both'
+      }
+    }));
+    assert.equal(grade.outcome_count, 2);
+    const mortality = grade.outcomes[0];
+    assert.ok(Math.abs(mortality.corresponding_risk_per_1000 - 1000 / 3) < 1e-9);
+    assert.ok(Math.abs(mortality.absolute_risk_difference_per_1000 - 1000 / 7.5) < 1e-9);
+    assert.equal(mortality.nnt.type, 'NNTH');
+    assert.ok(Math.abs(mortality.nnt.value - 7.5) < 1e-12);
+    assert.equal(mortality.certainty.level, 'Moderate');
+    assert.equal(mortality.certainty.symbol, '⊕⊕⊕◯');
+    assert.equal(grade.outcomes[1].absolute_risk_difference_per_1000, null);
+    assert.match(grade.latex, /\\toprule/);
+    assert.equal(grade.links.github, 'https://github.com/871922384/clinical-evidence-grading-grade-cli');
+
+    // tools/call 18: Rubin + Barnard-Rubin pooling (reference values from R)
+    const pooled = structured(await client.callTool({
+      name: 'pool_multiple_imputation_rubin',
+      arguments: {
+        imputations: [
+          { estimate: 1.20, variance: 0.040 }, { estimate: 1.50, variance: 0.050 },
+          { estimate: 1.35, variance: 0.045 }, { estimate: 1.40, variance: 0.047 },
+          { estimate: 1.45, variance: 0.043 }
+        ],
+        df_com: 100,
+        alpha: 0.05
+      }
+    }));
+    const rubin = pooled.imputation_pooling;
+    assert.ok(Math.abs(rubin.qbar - 1.38) < 1e-12);
+    assert.ok(Math.abs(rubin.total - 0.0609) < 1e-12);
+    assert.ok(Math.abs(rubin.pooled_se - 0.246779253585061) < 1e-12);
+    assert.ok(Math.abs(rubin.riv - 0.353333333333333) < 1e-12);
+    assert.ok(Math.abs(rubin.lambda - 0.261083743842365) < 1e-12);
+    assert.ok(Math.abs(rubin.df_old - 58.681381274475) < 1e-9);
+    assert.ok(Math.abs(rubin.df_adj - 32.422792743537) < 1e-9);
+    assert.ok(Math.abs(rubin.fmi - 0.285042878378264) < 1e-12);
+    assert.equal(pooled.links.github, 'https://github.com/871922384/missing-data-rubins-rules-cli');
+
+    // tools/call 19: R-parity p.adjust (7 methods)
+    const adjusted = structured(await client.callTool({
+      name: 'adjust_multiple_testing_fdr',
+      arguments: { mode: 'adjust', p_values: [0.01, 0.04, 0.03, 0.005, 0.2], alpha: 0.05 }
+    }));
+    const byMethod = Object.fromEntries(adjusted.adjustment.methods.map(m => [m.method, m.rows.map(r => r.adjusted_p)]));
+    assert.ok(Math.abs(byMethod.hommel[2] - 0.06) < 1e-15);
+    assert.ok(Math.abs(byMethod.by[0] - 0.0570833333333333) < 1e-15);
+    assert.ok(Math.abs(byMethod.sidak[0] - 0.0490099501) < 1e-15);
+    assert.equal(adjusted.links.github, 'https://github.com/871922384/clinical-multiple-testing-fdr-cli');
+
+    // tools/call 20: Lan-DeMets O'Brien-Fleming four-look boundaries
+    const spending = structured(await client.callTool({
+      name: 'adjust_multiple_testing_fdr',
+      arguments: { mode: 'spending', looks: [0.25, 0.5, 0.75, 1.0], family: 'of', alpha: 0.05 }
+    }));
+    const zBounds = spending.spending.looks.map(l => l.z_boundary);
+    assert.ok(Math.abs(zBounds[0] - 4.333) < 0.001);
+    assert.ok(Math.abs(zBounds[1] - 2.963) < 0.001);
+    assert.ok(Math.abs(zBounds[2] - 2.359) < 0.001);
+    assert.ok(Math.abs(zBounds[3] - 2.014) < 0.001);
   });
 });
 

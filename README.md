@@ -2,7 +2,7 @@
 
 An **MIT-licensed, no-authentication, install-and-run MCP server** plus **eight open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
 
-20 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
+23 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
 
 ```bash
 npm install
@@ -111,7 +111,7 @@ Local checkout instead of npm:
 
 ---
 
-## The 20 tools
+## The 23 tools
 
 | # | Tool | What it does | Network |
 | --- | --- | --- | --- |
@@ -135,6 +135,9 @@ Local checkout instead of npm:
 | 18 | `run_clinical_regression` | Publication-grade Table 2 regression. **OLS**: univariate and multivariable β, classical SE, 95% CI, t, p, R², adjusted R², overall F and VIF. **Logistic**: univariate and multivariable IRLS with OR, 95% CI, Wald z/p, AIC, likelihood-ratio test, Nagelkerke R² and rank-based AUC. **Modified Poisson**: Zou (2004) log link with HC1 sandwich SE for RR, 95% CI, z and p. Renders Markdown, LaTeX booktabs or both. | None (pure math) |
 | 19 | `generate_rct_randomization` | Reproducible allocation sequences by simple, permuted-block or stratified permuted-block randomization. Deterministic mulberry32 PRNG, per-arm and per-stratum balance, block-size distribution, a canonical allocation CSV with a **SHA-256 tamper-evident digest**, and a CONSORT methods paragraph draft. | None (pure math) |
 | 20 | `evaluate_agreement_reliability` | Cohen κ with none / linear / quadratic weights plus Gwet's AC1 and jackknife CIs; all six Shrout-Fleiss ICC forms with two-way ANOVA mean squares, F, p and 95% CI; Bland-Altman bias, limits of agreement with CIs, proportional bias and Lin's CCC; Cronbach's α with the Feldt CI and alpha-if-item-deleted. | None (pure math) |
+| 21 | `grade_evidence_sof` | GRADE summary-of-findings engine. OR / RR / HR effects and their 95% CIs are translated into assumed and corresponding risk per 1,000, absolute risk difference and an Altman (1998) NNTB/NNTH confidence interval; MD / SMD are reported as differences. Certainty starts at High (RCT) or Low (observational), applies five downgrade and three upgrade domains, and renders Markdown or LaTeX SoF tables. | None (pure math) |
+| 22 | `pool_multiple_imputation_rubin` | Rubin's Rules (1987) with Barnard-Rubin (1999) degrees of freedom: Q̄, Ū, B, T, pooled SE, RIV, λ, FMI, df_old, df_adj, t-based 95% CI and two-sided p. Optional binary tipping-point analysis with MAR, best-case and worst-case anchors, a 5×5 grid of extra events and a significance/direction flip summary. | None (pure math) |
+| 23 | `adjust_multiple_testing_fdr` | Two modes. `adjust`: Bonferroni, Holm, Hochberg, Hommel, Šidák, Benjamini-Hochberg and Benjamini-Yekutieli adjusted p-values with significance flags, matching R `stats::p.adjust()` operation order and tie-breaking. `spending`: Lan-DeMets O'Brien-Fleming, Pocock or Hwang-Shih-DeCani group-sequential alpha spending with cumulative alpha, incremental alpha, Z boundaries and nominal two-sided p boundaries. | None (pure math) |
 
 ### Example calls
 
@@ -159,6 +162,9 @@ Local checkout instead of npm:
 {"name":"run_clinical_regression","arguments":{"model":"logistic","rows":[{"event":1,"age":64,"sex":1},{"event":0,"age":52,"sex":0},{"event":1,"age":70,"sex":1},{"event":0,"age":48,"sex":0}],"outcome":"event","predictors":["age","sex"],"format":"both"}}
 {"name":"generate_rct_randomization","arguments":{"method":"stratified","arms":["Treatment","Control"],"ratio":[1,1],"n":120,"block_sizes":[4,6],"strata":{"center":["C1","C2"],"risk":["low","high"]},"seed":20270101}}
 {"name":"evaluate_agreement_reliability","arguments":{"method":"icc","ratings":[[10,11,10],[12,12,13],[14,13,15],[16,15,16],[18,19,17]]}}
+{"name":"grade_evidence_sof","arguments":{"outcomes":[{"name":"All-cause mortality","study_design":"rct","measure":"OR","effect":0.72,"ci_low":0.58,"ci_high":0.89,"acr":0.15,"downgrades":{"risk_of_bias":1,"inconsistency":0,"indirectness":0,"imprecision":0,"publication_bias":0}}],"format":"both"}}
+{"name":"pool_multiple_imputation_rubin","arguments":{"imputations":[{"estimate":1.20,"se":0.20},{"estimate":1.50,"se":0.2236},{"estimate":1.35,"se":0.2121},{"estimate":1.40,"se":0.2168},{"estimate":1.45,"se":0.2074}],"df_com":100,"alpha":0.05}}
+{"name":"adjust_multiple_testing_fdr","arguments":{"mode":"adjust","p_values":[0.01,0.04,0.03,0.005,0.2],"labels":["OS","PFS","ORR","AE","Subgroup"],"methods":["bonferroni","holm","hochberg","hommel","sidak","bh","by"],"alpha":0.05}}
 ```
 
 ---
@@ -202,7 +208,7 @@ Citation:
 
 ## Open-source ecosystem
 
-The statistical engines are also available as standalone MIT-licensed CLIs, and the wider Jikeyan toolchain publishes reusable skills, datasets and reporting references. The matrix below lists all **20 public GitHub repositories** in the ecosystem; every one is public and no-auth.
+The statistical engines are also available as standalone MIT-licensed CLIs, and the wider Jikeyan toolchain publishes reusable skills, datasets and reporting references. The matrix below lists all **23 public GitHub repositories** in the ecosystem; every one is public and no-auth.
 
 | Repository | Role |
 | --- | --- |
@@ -222,6 +228,9 @@ The statistical engines are also available as standalone MIT-licensed CLIs, and 
 | [`clinical-regression-models-cli`](https://github.com/871922384/clinical-regression-models-cli) | Zero-dependency Table 2 regression CLI (OLS + VIF, logistic OR, Zou modified Poisson robust RR) backing tool #18 |
 | [`clinical-trial-randomization-cli`](https://github.com/871922384/clinical-trial-randomization-cli) | Zero-dependency randomization CLI with SHA-256 audit verification backing tool #19 |
 | [`clinical-agreement-reliability-cli`](https://github.com/871922384/clinical-agreement-reliability-cli) | Zero-dependency agreement and reliability CLI (kappa, AC1, ICC, Bland-Altman, Cronbach) backing tool #20 |
+| [`clinical-evidence-grading-grade-cli`](https://github.com/871922384/clinical-evidence-grading-grade-cli) | Zero-dependency GRADE certainty and summary-of-findings CLI with Altman NNT intervals backing tool #21 |
+| [`missing-data-rubins-rules-cli`](https://github.com/871922384/missing-data-rubins-rules-cli) | Zero-dependency Rubin / Barnard-Rubin pooling and tipping-point CLI backing tool #22 |
+| [`clinical-multiple-testing-fdr-cli`](https://github.com/871922384/clinical-multiple-testing-fdr-cli) | Zero-dependency seven-method p-value adjustment and group-sequential spending CLI backing tool #23 |
 | [`jikeyan-agent-skill`](https://github.com/871922384/jikeyan-agent-skill) | Agent skill for the Jikeyan public research API |
 | [`clinical-research-and-shift-templates`](https://github.com/871922384/clinical-research-and-shift-templates) | Bilingual clinical-research, submission and shift-rotation templates |
 | [`awesome-shift-work-schedules-and-ics-templates`](https://github.com/871922384/awesome-shift-work-schedules-and-ics-templates) | Curated global shift-work schedule directory with validated ICS templates |
@@ -240,6 +249,7 @@ The statistical engines are also available as standalone MIT-licensed CLIs, and 
 * **Table 1 and propensity-score balance engines**: statistical typesetting and balance diagnostics only. Table 1 does not store or transmit real patient PHI and does not constitute medical diagnosis or treatment advice; the balance engine is not a causal treatment-effect estimator and must not guide patient-level treatment decisions. All inputs should be de-identified analysis datasets.
 * **Meta-analysis, diagnostic accuracy and survival engines**: pure mathematical research-methodology calculations only. The meta-analysis engine reports heterogeneity and small-study statistics, not clinical effectiveness conclusions. The diagnostic accuracy engine does not diagnose, screen, triage or make patient-level clinical decisions. The survival engine does not provide clinical prognosis or treatment advice. No engine accepts patient identifiers or protected health information, and all outputs are for statistical methodology, manuscript preparation and teaching.
 * **Table 2 regression, randomization and agreement engines**: statistical modelling, allocation-sequence generation and measurement evaluation only. They do not make medical diagnoses, treatment recommendations or patient-level decisions, do not replace a qualified statistician, and must not receive real patient identifiers or PHI. Randomization output is for protocol planning and methods teaching; a real trial must follow GCP, a validated randomization system and independent statistician double-checking. All outputs are for statistical methodology, manuscript preparation and teaching.
+* **GRADE, multiple-imputation and multiple-testing engines**: evidence-grading, missing-data pooling and multiplicity control are research-methodology calculations only. They do not constitute medical diagnosis, patient-level treatment advice or a substitute for a systematic-review team, trial statistician or independent data-monitoring committee. No engine accepts patient identifiers or protected health information, and all outputs are for methodology, manuscript preparation and teaching.
 
 ---
 
@@ -252,7 +262,7 @@ npm run test:unit
 npm run test:e2e
 ```
 
-Layout: `bin/` (executable), `src/tools/` (20 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting), `src/server.js` (McpServer), `datasets/`, `test/`.
+Layout: `bin/` (executable), `src/tools/` (23 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, GRADE, Rubin, multiple testing), `src/server.js` (McpServer), `datasets/`, `test/`.
 
 `lookup_doi_pmid` and `search_open_access` accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
 
@@ -260,7 +270,7 @@ Layout: `bin/` (executable), `src/tools/` (20 tools), `src/lib/` (data loading, 
 
 本项目是面向临床科研、医护与 AI Agent 的 MIT 开源 MCP Server + 公开结构化数据集，**免鉴权、即装即用**，Node.js >= 20，纯 ESM JavaScript，仅依赖 `@modelcontextprotocol/sdk` 与 `zod`。
 
-* **20 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），以及三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α）。
+* **23 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界）。
 * **8 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、7,500 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日、120 条双语临床研究术语、8 类研究设计蓝图，符合 HuggingFace Datasets / Zenodo 上传标准。
 * **合规红线**：极排班不做任何薪资计算或医院背书；极阅 / OA / DOI 不宣称 JCR、影响因子、分区或 Zotero 官方合作，不绕过付费墙；极科研时间线不含患者、病例或 PHI 字段，不宣称医疗诊断工具或官方付费智能体；三大统计引擎仅用于科研方法学计算，不构成医疗诊断、临床筛查或预后决策。
 * 官网：<https://jikeyan.cn/tools/> · 英文站：<https://global.jikeyan.cn/en/tools/> · 句型库：<https://jikeyan.cn/phrasebank/>

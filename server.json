@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.871922384/jikeyan-research-mcp",
-  "description": "Open-source, no-auth MCP server for clinical research with 20 tools and 8 CC-BY-4.0 datasets: biostatistics method selection, analytic sample size, DerSimonian-Laird and fixed-effect meta-analysis, diagnostic accuracy with decision-curve analysis, Kaplan-Meier / log-rank / RMST survival analysis, a publication-ready Table 1 generator with Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / chi-square / Fisher exact tests and SMD, propensity-score covariate balance with variance ratios and Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AIC/LRT/Nagelkerke/AUC, Zou 2004 modified Poisson with HC1 robust RR), reproducible RCT randomization (simple, permuted block, stratified) with SHA-256 audit digests, agreement and reliability (Cohen/weighted kappa, Gwet AC1, six ICC forms, Bland-Altman with LoA CIs, Lin CCC, Cronbach alpha), a bilingual SCI phrasebank, reporting checklists, DOI/PMID lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 public holidays overlaid on shift calendars, a 120-term bilingual clinical research glossary, and eight clinical study protocol blueprints.",
+  "description": "Open-source, no-auth MCP server for clinical research with 23 tools and 8 CC-BY-4.0 datasets: biostatistics method selection, analytic sample size, DerSimonian-Laird and fixed-effect meta-analysis, diagnostic accuracy with decision-curve analysis, Kaplan-Meier / log-rank / RMST survival analysis, a publication-ready Table 1 generator with Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / chi-square / Fisher exact tests and SMD, propensity-score covariate balance with variance ratios and Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AIC/LRT/Nagelkerke/AUC, Zou 2004 modified Poisson with HC1 robust RR), reproducible RCT randomization (simple, permuted block, stratified) with SHA-256 audit digests, agreement and reliability (Cohen/weighted kappa, Gwet AC1, six ICC forms, Bland-Altman with LoA CIs, Lin CCC, Cronbach alpha), GRADE summary-of-findings with absolute risks and Altman NNT/NNTH intervals, Rubin and Barnard-Rubin multiple-imputation pooling with binary tipping-point grids, seven-method p-value adjustment with R stats::p.adjust parity and Lan-DeMets group-sequential alpha spending, a bilingual SCI phrasebank, reporting checklists, DOI/PMID lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 public holidays overlaid on shift calendars, a 120-term bilingual clinical research glossary, and eight clinical study protocol blueprints.",
   "status": "active",
   "repository": {
     "url": "https://github.com/871922384/jikeyan-research-mcp",
     "source": "github"
   },
-  "version": "1.5.0",
+  "version": "1.6.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "jikeyan-research-mcp",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "transport": {
         "type": "stdio"
       },
