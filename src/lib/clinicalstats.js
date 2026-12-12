@@ -27,6 +27,16 @@ export const roundSig = (x, digits = 12) => {
   return Number.parseFloat(x.toPrecision(digits));
 };
 
+/** Recursively quantize every finite number for deterministic JSON output. */
+export function roundDeep(value, digits = 12) {
+  if (typeof value === 'number') return roundSig(value, digits);
+  if (Array.isArray(value)) return value.map(item => roundDeep(item, digits));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, roundDeep(v, digits)]));
+  }
+  return value;
+}
+
 export const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
 
 /** Unbiased sample variance (n-1 denominator), R `var`. */

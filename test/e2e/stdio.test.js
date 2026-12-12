@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.4.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.5.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,24 +31,24 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (17) -> tools/call (12 local tools)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (20) -> tools/call (15 local tools)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.4.0');
+    assert.equal(server.version, '1.5.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 17);
+    assert.equal(tools.length, 20);
     assert.deepEqual(tools.map(t => t.name).sort(), [
       'calculate_sample_size', 'calculate_survival_km_logrank', 'design_clinical_study_protocol',
-      'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy', 'generate_clinical_table1',
-      'generate_shift_cycle', 'generate_submission_timeline', 'get_2027_holiday_shift_calendar',
-      'lookup_clinical_glossary', 'lookup_doi_pmid', 'recommend_clinical_stat',
-      'reporting_checklist', 'run_meta_analysis', 'search_oa_medical_journals',
-      'search_open_access', 'search_sci_phrasebank'
+      'evaluate_agreement_reliability', 'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy',
+      'generate_clinical_table1', 'generate_rct_randomization', 'generate_shift_cycle',
+      'generate_submission_timeline', 'get_2027_holiday_shift_calendar', 'lookup_clinical_glossary',
+      'lookup_doi_pmid', 'recommend_clinical_stat', 'reporting_checklist', 'run_clinical_regression',
+      'run_meta_analysis', 'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank'
     ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
@@ -254,6 +254,64 @@ test('MCP stdio E2E: initialize -> tools/list (17) -> tools/call (12 local tools
     assert.equal(sexBalance.after.smd, 0);
     assert.equal(sexBalance.ess.control, 3);
     assert.ok(Math.abs(sexBalance.ess.total - 6.25) < 1e-12);
+
+    // tools/call 14: Table 2 logistic regression
+    const regression = structured(await client.callTool({
+      name: 'run_clinical_regression',
+      arguments: {
+        model: 'logistic',
+        rows: [
+          { event: 1, age: 41, trt: 1 }, { event: 0, age: 45, trt: 1 },
+          { event: 1, age: 48, trt: 1 }, { event: 1, age: 52, trt: 1 },
+          { event: 0, age: 55, trt: 1 }, { event: 1, age: 58, trt: 1 },
+          { event: 0, age: 43, trt: 0 }, { event: 1, age: 47, trt: 0 },
+          { event: 0, age: 50, trt: 0 }, { event: 0, age: 53, trt: 0 },
+          { event: 1, age: 56, trt: 0 }, { event: 0, age: 59, trt: 0 }
+        ],
+        outcome: 'event',
+        predictors: ['age', 'trt'],
+        format: 'both'
+      }
+    }));
+    assert.equal(regression.model, 'logistic');
+    assert.equal(regression.multivariable.terms.length, 2);
+    assert.equal(regression.effect_measure, 'OR');
+    assert.ok(regression.multivariable.fit.auc >= 0 && regression.multivariable.fit.auc <= 1);
+    assert.equal(regression.links.github, 'https://github.com/871922384/clinical-regression-models-cli');
+    assert.match(regression.latex, /\\toprule/);
+
+    // tools/call 15: stratified randomization with SHA-256 digest
+    const allocation = structured(await client.callTool({
+      name: 'generate_rct_randomization',
+      arguments: {
+        method: 'stratified', arms: ['Treatment', 'Control'], ratio: [1, 1], n: 24,
+        block_sizes: [4, 6], strata: { center: ['C1', 'C2'], risk: ['low', 'high'] }, seed: 20270101
+      }
+    }));
+    assert.equal(allocation.allocation.length, 24);
+    assert.match(allocation.allocation_sha256, /^[0-9a-f]{64}$/);
+    assert.equal(allocation.allocation_sha256,
+      structured(await client.callTool({
+        name: 'generate_rct_randomization',
+        arguments: {
+          method: 'stratified', arms: ['Treatment', 'Control'], ratio: [1, 1], n: 24,
+          block_sizes: [4, 6], strata: { center: ['C1', 'C2'], risk: ['low', 'high'] }, seed: 20270101
+        }
+      })).allocation_sha256);
+    assert.equal(allocation.links.github, 'https://github.com/871922384/clinical-trial-randomization-cli');
+
+    // tools/call 16: kappa + Gwet AC1
+    const agreement = structured(await client.callTool({
+      name: 'evaluate_agreement_reliability',
+      arguments: {
+        method: 'kappa',
+        rater1: [1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 1, 2, 2, 3, 4, 4, 5, 5, 1, 2],
+        rater2: [1, 2, 3, 3, 2, 3, 4, 5, 5, 4, 1, 1, 2, 3, 4, 4, 5, 4, 2, 2]
+      }
+    }));
+    assert.ok(Math.abs(agreement.kappa - 0.559748427672956) < 1e-12);
+    assert.ok(Math.abs(agreement.ac1 - 0.563352826510721) < 1e-12);
+    assert.equal(agreement.links.github, 'https://github.com/871922384/clinical-agreement-reliability-cli');
   });
 });
 

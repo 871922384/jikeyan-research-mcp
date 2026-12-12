@@ -177,6 +177,23 @@ export function normalCdf(z) {
 /** Two-sided normal p-value. */
 export const normalTwoSidedP = z => 2 * (1 - normalCdf(Math.abs(z)));
 
+/** Upper-tail F probability P(F > f) for df1, df2. */
+export function fSf(f, df1, df2) {
+  if (!(df1 > 0 && df2 > 0)) return NaN;
+  if (f <= 0) return 1;
+  return incompleteBeta(df2 / 2, df1 / 2, df2 / (df2 + df1 * f));
+}
+
+/** F quantile via inversion of the regularized incomplete beta. */
+export function fQuantile(p, df1, df2) {
+  if (!(p > 0 && p < 1)) throw new Error(`fQuantile: p must be in (0,1), got ${p}`);
+  const x = betaQuantile(p, df1 / 2, df2 / 2);
+  return (df2 * x) / (df1 * (1 - x));
+}
+
+/** Two-sided p-value for a standard normal statistic (alias of normalTwoSidedP). */
+export const zTwoSidedP = normalTwoSidedP;
+
 export const clamp01 = x => Math.min(1, Math.max(0, x));
 
 /** Invert a square matrix with Gauss-Jordan elimination. */

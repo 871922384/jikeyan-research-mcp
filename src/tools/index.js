@@ -15,6 +15,9 @@ import * as evaluateDiagnosticAccuracy from './evaluate-diagnostic-accuracy.js';
 import * as calculateSurvivalKmLogrank from './calculate-survival-km-logrank.js';
 import * as generateClinicalTable1 from './generate-clinical-table1.js';
 import * as evaluateCovariateBalancePsm from './evaluate-covariate-balance-psm.js';
+import * as runClinicalRegression from './run-clinical-regression.js';
+import * as generateRctRandomization from './generate-rct-randomization.js';
+import * as evaluateAgreementReliability from './evaluate-agreement-reliability.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -33,7 +36,10 @@ export const TOOLS = [
   evaluateDiagnosticAccuracy,
   calculateSurvivalKmLogrank,
   generateClinicalTable1,
-  evaluateCovariateBalancePsm
+  evaluateCovariateBalancePsm,
+  runClinicalRegression,
+  generateRctRandomization,
+  evaluateAgreementReliability
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

@@ -178,14 +178,14 @@ test('ecosystem manifests are valid JSON and consistent with package.json', () =
   assert.equal(registry.name, 'io.github.871922384/jikeyan-research-mcp');
   assert.equal(registry.version, pkg.version);
   assert.equal(registry.packages[0].version, pkg.version);
-  assert.match(registry.description, /17 tools and 8 CC-BY-4\.0 datasets/);
+  assert.match(registry.description, /20 tools and 8 CC-BY-4\.0 datasets/);
   assert.equal(registry.packages[0].identifier, 'jikeyan-research-mcp');
   assert.equal(registry.packages[0].transport.type, 'stdio');
   assert.deepEqual(registry.packages[0].environmentVariables, []);
   assert.equal(glama.repository, 'https://github.com/871922384/jikeyan-research-mcp');
   assert.equal(glama.requiresAuth, false);
-  assert.match(glama.description, /17 tools/);
-  assert.match(read('smithery.yaml'), /17 tools/);
+  assert.match(glama.description, /20 tools/);
+  assert.match(read('smithery.yaml'), /20 tools/);
   assert.match(read('smithery.yaml'), /type: stdio/);
   assert.match(read('LICENSE'), /MIT License/);
   assert.match(read('.gitignore'), /node_modules/);
