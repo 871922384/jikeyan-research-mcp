@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.6.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.7.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,27 +31,27 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (23) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (25) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.6.0');
+    assert.equal(server.version, '1.7.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 23);
+    assert.equal(tools.length, 25);
     assert.deepEqual(tools.map(t => t.name).sort(), [
-      'adjust_multiple_testing_fdr', 'calculate_sample_size', 'calculate_survival_km_logrank',
-      'design_clinical_study_protocol', 'evaluate_agreement_reliability',
-      'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy',
-      'generate_clinical_table1', 'generate_rct_randomization', 'generate_shift_cycle',
-      'generate_submission_timeline', 'get_2027_holiday_shift_calendar',
+      'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'calculate_sample_size',
+      'calculate_survival_km_logrank', 'design_clinical_study_protocol',
+      'evaluate_agreement_reliability', 'evaluate_covariate_balance_psm',
+      'evaluate_diagnostic_accuracy', 'generate_clinical_table1', 'generate_rct_randomization',
+      'generate_shift_cycle', 'generate_submission_timeline', 'get_2027_holiday_shift_calendar',
       'grade_evidence_sof', 'lookup_clinical_glossary', 'lookup_doi_pmid',
       'pool_multiple_imputation_rubin', 'recommend_clinical_stat', 'reporting_checklist',
-      'run_clinical_regression', 'run_meta_analysis', 'search_oa_medical_journals',
-      'search_open_access', 'search_sci_phrasebank'
+      'run_clinical_regression', 'run_meta_analysis', 'run_network_meta_analysis',
+      'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank'
     ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
@@ -388,6 +388,69 @@ test('MCP stdio E2E: initialize -> tools/list (23) -> tools/call (local statisti
     assert.ok(Math.abs(zBounds[1] - 2.963) < 0.001);
     assert.ok(Math.abs(zBounds[2] - 2.359) < 0.001);
     assert.ok(Math.abs(zBounds[3] - 2.014) < 0.001);
+
+    // tools/call 21: competing-risks Aalen-Johansen CIF + Gray test (R 4.6.1 values)
+    const cif = structured(await client.callTool({
+      name: 'analyze_competing_risks_cif',
+      arguments: {
+        observations: [
+          { time: 2, status: 1, group: 'A' }, { time: 4, status: 2, group: 'A' },
+          { time: 5, status: 0, group: 'A' }, { time: 6, status: 1, group: 'A' },
+          { time: 8, status: 2, group: 'A' }, { time: 10, status: 1, group: 'A' },
+          { time: 12, status: 0, group: 'A' }, { time: 14, status: 1, group: 'A' },
+          { time: 16, status: 2, group: 'A' }, { time: 18, status: 0, group: 'A' },
+          { time: 20, status: 1, group: 'A' }, { time: 24, status: 0, group: 'A' },
+          { time: 1, status: 1, group: 'B' }, { time: 3, status: 1, group: 'B' },
+          { time: 4, status: 2, group: 'B' }, { time: 5, status: 1, group: 'B' },
+          { time: 7, status: 0, group: 'B' }, { time: 9, status: 1, group: 'B' },
+          { time: 11, status: 2, group: 'B' }, { time: 13, status: 1, group: 'B' },
+          { time: 15, status: 0, group: 'B' }, { time: 17, status: 1, group: 'B' },
+          { time: 19, status: 2, group: 'B' }, { time: 22, status: 1, group: 'B' }
+        ],
+        cause: 1, landmarks: [6, 12, 24]
+      }
+    }));
+    assert.equal(cif.group_count, 2);
+    assert.equal(cif.groups[0].landmarks[1].n_at_risk, 6);
+    assert.ok(Math.abs(cif.groups[0].landmarks[1].cif - 0.268518518518518) < 1e-12);
+    assert.ok(cif.groups[0].landmarks[1].bias > 0);
+    assert.equal(cif.groups[0].partition.ok, true);
+    assert.equal(cif.gray_test.available, true);
+    assert.ok(Math.abs(cif.gray_test.statistic - 0.451795897585811) < 1e-10);
+    assert.equal(cif.links.github, 'https://github.com/871922384/clinical-competing-risks-cif-cli');
+
+    // tools/call 22: graph-theoretical network meta-analysis (R 4.6.1 values)
+    const nma = structured(await client.callTool({
+      name: 'run_network_meta_analysis',
+      arguments: {
+        model: 're',
+        contrasts: [
+          { study: 'S01', treat1: 'Drug_A', treat2: 'Placebo', effect: -0.405465108108, se: 0.264837476368 },
+          { study: 'S02', treat1: 'Drug_A', treat2: 'Placebo', effect: -1.319085611426, se: 0.286468446994 },
+          { study: 'S03', treat1: 'Drug_B', treat2: 'Placebo', effect: -0.510022584528, se: 0.229337124167 },
+          { study: 'S04', treat1: 'Drug_B', treat2: 'Placebo', effect: -0.276753001920, se: 0.279808366156 },
+          { study: 'S05', treat1: 'Drug_C', treat2: 'Placebo', effect: -0.510825623766, se: 0.253722289127 },
+          { study: 'S06', treat1: 'Drug_D', treat2: 'Placebo', effect: -0.735471804965, se: 0.361889342517 },
+          { study: 'S07', treat1: 'Drug_A', treat2: 'Drug_B', effect: 0.347232695669, se: 0.293872703095 },
+          { study: 'S08', treat1: 'Drug_A', treat2: 'Drug_B', effect: -0.032789822823, se: 0.239922329128 },
+          { study: 'S09', treat1: 'Drug_A', treat2: 'Drug_C', effect: 0.417618494158, se: 0.321363600014 },
+          { study: 'S10', treat1: 'Drug_B', treat2: 'Drug_C', effect: 0.431272992064, se: 0.324804505906 },
+          { study: 'S11', treat1: 'Drug_B', treat2: 'Drug_D', effect: 0.927340568061, se: 0.371598706419 },
+          { study: 'S12', treat1: 'Drug_A', treat2: 'Drug_C', effect: 0.075106474483, se: 0.264548656765 },
+          { study: 'S12', treat1: 'Drug_A', treat2: 'Placebo', effect: -0.383228966661, se: 0.244836552706 },
+          { study: 'S12', treat1: 'Drug_C', treat2: 'Placebo', effect: -0.458335441145, se: 0.250082095031 }
+        ]
+      }
+    }));
+    assert.equal(nma.network.treatments.length, 5);
+    assert.equal(nma.network.multi_arm_studies[0], 'S12');
+    assert.ok(Math.abs(nma.heterogeneity.tau2 - 0.044178224425813) < 1e-10);
+    assert.ok(Math.abs(nma.heterogeneity.Q_total - 14.225300267989493) < 1e-8);
+    assert.ok(Math.abs(nma.p_scores.sum - 2.5) < 1e-12);
+    assert.equal(nma.p_scores.ranking[0].treatment, 'Drug_D');
+    assert.equal(nma.league_table.matrix.length, 5);
+    assert.equal(nma.node_splitting.available, true);
+    assert.equal(nma.links.github, 'https://github.com/871922384/clinical-network-meta-analysis-cli');
   });
 });
 

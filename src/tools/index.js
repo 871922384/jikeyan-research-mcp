@@ -21,6 +21,8 @@ import * as evaluateAgreementReliability from './evaluate-agreement-reliability.
 import * as gradeEvidenceSof from './grade-evidence-sof.js';
 import * as poolMultipleImputationRubin from './pool-multiple-imputation-rubin.js';
 import * as adjustMultipleTestingFdr from './adjust-multiple-testing-fdr.js';
+import * as analyzeCompetingRisksCif from './analyze-competing-risks-cif.js';
+import * as runNetworkMetaAnalysis from './run-network-meta-analysis.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -45,7 +47,9 @@ export const TOOLS = [
   evaluateAgreementReliability,
   gradeEvidenceSof,
   poolMultipleImputationRubin,
-  adjustMultipleTestingFdr
+  adjustMultipleTestingFdr,
+  analyzeCompetingRisksCif,
+  runNetworkMetaAnalysis
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

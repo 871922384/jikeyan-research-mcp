@@ -1,7 +1,7 @@
 {
   "name": "jikeyan-research-mcp",
-  "version": "1.6.0",
-  "description": "Open-source, no-auth MCP server and structured datasets for clinical research: biostatistics selection, sample size, meta-analysis (DerSimonian-Laird / fixed effect), diagnostic accuracy with DCA, Kaplan-Meier / log-rank / RMST survival analysis, publication-ready Table 1 baseline characteristics with SMD and exact tests, propensity-score covariate balance with Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AUC, Zou 2004 modified Poisson robust RR), reproducible RCT randomization with SHA-256 audit digests, agreement and reliability (Cohen / weighted kappa, Gwet AC1, six ICC forms, Bland-Altman, Lin CCC, Cronbach alpha), GRADE summary-of-findings with Altman NNT intervals, Rubin and Barnard-Rubin multiple-imputation pooling with binary tipping points, seven-method p-value adjustment with R parity and Lan-DeMets group-sequential boundaries, SCI phrasebank, reporting checklists, DOI/PMID lookup, open-access search, 7,500 medical OA journals, a 120-term bilingual clinical glossary, eight study-protocol blueprints, submission timelines, nursing shift cycles and 2027 holiday calendars.",
+  "version": "1.7.0",
+  "description": "Open-source, no-auth MCP server and structured datasets for clinical research: biostatistics selection, sample size, meta-analysis (DerSimonian-Laird / fixed effect), diagnostic accuracy with DCA, Kaplan-Meier / log-rank / RMST survival analysis, publication-ready Table 1 baseline characteristics with SMD and exact tests, propensity-score covariate balance with Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AUC, Zou 2004 modified Poisson robust RR), reproducible RCT randomization with SHA-256 audit digests, agreement and reliability (Cohen / weighted kappa, Gwet AC1, six ICC forms, Bland-Altman, Lin CCC, Cronbach alpha), GRADE summary-of-findings with Altman NNT intervals, Rubin and Barnard-Rubin multiple-imputation pooling with binary tipping points, seven-method p-value adjustment with R parity and Lan-DeMets group-sequential boundaries, Aalen-Johansen competing-risks CIF with the Gray (1988) test, Rücker (2012) graph-theoretical network meta-analysis with P-scores and node-splitting, SCI phrasebank, reporting checklists, DOI/PMID lookup, open-access search, 7,500 medical OA journals, a 120-term bilingual clinical glossary, eight study-protocol blueprints, submission timelines, nursing shift cycles and 2027 holiday calendars.",
   "type": "module",
   "license": "MIT",
   "author": "Jikeyan Research MCP contributors",
@@ -119,7 +119,17 @@
     "group-sequential",
     "alpha-spending",
     "obrien-fleming",
-    "pocock"
+    "pocock",
+    "competing-risks",
+    "cumulative-incidence",
+    "aalen-johansen",
+    "gray-test",
+    "network-meta-analysis",
+    "p-score",
+    "node-splitting",
+    "rücker",
+    "graph-theory",
+    "league-table"
   ],
   "repository": {
     "type": "git",
