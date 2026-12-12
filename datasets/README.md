@@ -55,7 +55,7 @@ dataset_info:
       num_examples: 128
   builder_name: jikeyan-research-mcp
   dataset_name: sci-medical-phrasebank-bilingual
-  version: 1.2.0
+  version: 1.3.0
 ---
 
 # Jikeyan Clinical Research Open Datasets
@@ -158,7 +158,7 @@ The MCP tools `search_sci_phrasebank`, `recommend_clinical_stat`, `reporting_che
   title        = {Jikeyan Clinical Research Open Datasets},
   author       = {Jikeyan Research MCP contributors},
   year         = {2026},
-  version      = {1.2.0},
+  version      = {1.3.0},
   howpublished = {\url{https://github.com/871922384/jikeyan-research-mcp}},
   license      = {CC-BY-4.0},
   note         = {Bilingual SCI medical phrasebank, biostatistics decision tree,

@@ -3,12 +3,12 @@ import { TOOLS } from './tools/index.js';
 import { formatToolError, formatToolResult } from './lib/response.js';
 
 export const SERVER_NAME = 'jikeyan-research-mcp';
-export const SERVER_VERSION = '1.2.0';
+export const SERVER_VERSION = '1.3.0';
 
 const NETWORK_TOOLS = new Set(['lookup_doi_pmid', 'search_open_access']);
 
 /**
- * Create the MCP server with all 12 tools registered.
+ * Create the MCP server with all 15 tools registered.
  * @param {{fetchImpl?: typeof globalThis.fetch}} [deps] optional fetch injection for tests
  */
 export function createServer(deps = {}) {

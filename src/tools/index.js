@@ -10,6 +10,9 @@ import * as searchOaMedicalJournals from './search-oa-medical-journals.js';
 import * as get2027HolidayShiftCalendar from './get-2027-holiday-shift-calendar.js';
 import * as lookupClinicalGlossary from './lookup-clinical-glossary.js';
 import * as designClinicalStudyProtocol from './design-clinical-study-protocol.js';
+import * as runMetaAnalysis from './run-meta-analysis.js';
+import * as evaluateDiagnosticAccuracy from './evaluate-diagnostic-accuracy.js';
+import * as calculateSurvivalKmLogrank from './calculate-survival-km-logrank.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -23,7 +26,10 @@ export const TOOLS = [
   searchOaMedicalJournals,
   get2027HolidayShiftCalendar,
   lookupClinicalGlossary,
-  designClinicalStudyProtocol
+  designClinicalStudyProtocol,
+  runMetaAnalysis,
+  evaluateDiagnosticAccuracy,
+  calculateSurvivalKmLogrank
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.871922384/jikeyan-research-mcp",
-  "description": "Open-source, no-auth MCP server for clinical research with 12 tools and 8 CC-BY-4.0 datasets: biostatistics method selection, analytic sample size, bilingual SCI phrasebank, reporting checklists, DOI/PMID lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 public holidays overlaid on shift calendars, a 120-term bilingual clinical research glossary, and eight clinical study protocol blueprints.",
+  "description": "Open-source, no-auth MCP server for clinical research with 15 tools and 8 CC-BY-4.0 datasets: biostatistics method selection, analytic sample size, DerSimonian-Laird and fixed-effect meta-analysis, diagnostic accuracy with decision-curve analysis, Kaplan-Meier / log-rank / RMST survival analysis, a bilingual SCI phrasebank, reporting checklists, DOI/PMID lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 public holidays overlaid on shift calendars, a 120-term bilingual clinical research glossary, and eight clinical study protocol blueprints.",
   "status": "active",
   "repository": {
     "url": "https://github.com/871922384/jikeyan-research-mcp",
     "source": "github"
   },
-  "version": "1.2.0",
+  "version": "1.3.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "jikeyan-research-mcp",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "transport": {
         "type": "stdio"
       },

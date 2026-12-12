@@ -154,7 +154,7 @@ test('datasets/README.md: HuggingFace card frontmatter, fields, compliance and B
   assert.match(card, /license:\s*\n\s*- cc-by-4\.0/);
   assert.match(card, /language:\s*\n\s*- en\s*\n\s*- zh/);
   assert.match(card, /num_examples: 128/);
-  assert.match(card, /version: 1\.2\.0/);
+  assert.match(card, /version: 1\.3\.0/);
   assert.match(card, /@misc\{jikeyan_research_mcp_datasets_2026/);
   assert.match(card, /No patient data|compliance statement/i);
   assert.match(card, /Field reference/);
@@ -176,11 +176,16 @@ test('ecosystem manifests are valid JSON and consistent with package.json', () =
     assert.ok(pkg.keywords.includes(kw), kw);
   }
   assert.equal(registry.name, 'io.github.871922384/jikeyan-research-mcp');
+  assert.equal(registry.version, pkg.version);
+  assert.equal(registry.packages[0].version, pkg.version);
+  assert.match(registry.description, /15 tools and 8 CC-BY-4\.0 datasets/);
   assert.equal(registry.packages[0].identifier, 'jikeyan-research-mcp');
   assert.equal(registry.packages[0].transport.type, 'stdio');
   assert.deepEqual(registry.packages[0].environmentVariables, []);
   assert.equal(glama.repository, 'https://github.com/871922384/jikeyan-research-mcp');
   assert.equal(glama.requiresAuth, false);
+  assert.match(glama.description, /15 tools/);
+  assert.match(read('smithery.yaml'), /15 tools/);
   assert.match(read('smithery.yaml'), /type: stdio/);
   assert.match(read('LICENSE'), /MIT License/);
   assert.match(read('.gitignore'), /node_modules/);
