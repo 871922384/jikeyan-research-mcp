@@ -23,6 +23,8 @@ import * as poolMultipleImputationRubin from './pool-multiple-imputation-rubin.j
 import * as adjustMultipleTestingFdr from './adjust-multiple-testing-fdr.js';
 import * as analyzeCompetingRisksCif from './analyze-competing-risks-cif.js';
 import * as runNetworkMetaAnalysis from './run-network-meta-analysis.js';
+import * as buildPubmedClinicalQuery from './build-pubmed-clinical-query.js';
+import * as generatePrisma2020Flow from './generate-prisma-2020-flow.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -49,7 +51,9 @@ export const TOOLS = [
   poolMultipleImputationRubin,
   adjustMultipleTestingFdr,
   analyzeCompetingRisksCif,
-  runNetworkMetaAnalysis
+  runNetworkMetaAnalysis,
+  buildPubmedClinicalQuery,
+  generatePrisma2020Flow
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

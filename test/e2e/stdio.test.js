@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.7.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.8.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,22 +31,22 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (25) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (27) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.7.0');
+    assert.equal(server.version, '1.8.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 25);
+    assert.equal(tools.length, 27);
     assert.deepEqual(tools.map(t => t.name).sort(), [
-      'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'calculate_sample_size',
+      'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'build_pubmed_clinical_query', 'calculate_sample_size',
       'calculate_survival_km_logrank', 'design_clinical_study_protocol',
       'evaluate_agreement_reliability', 'evaluate_covariate_balance_psm',
-      'evaluate_diagnostic_accuracy', 'generate_clinical_table1', 'generate_rct_randomization',
+      'evaluate_diagnostic_accuracy', 'generate_clinical_table1', 'generate_prisma_2020_flow', 'generate_rct_randomization',
       'generate_shift_cycle', 'generate_submission_timeline', 'get_2027_holiday_shift_calendar',
       'grade_evidence_sof', 'lookup_clinical_glossary', 'lookup_doi_pmid',
       'pool_multiple_imputation_rubin', 'recommend_clinical_stat', 'reporting_checklist',
@@ -451,6 +451,41 @@ test('MCP stdio E2E: initialize -> tools/list (25) -> tools/call (local statisti
     assert.equal(nma.league_table.matrix.length, 5);
     assert.equal(nma.node_splitting.available, true);
     assert.equal(nma.links.github, 'https://github.com/871922384/clinical-network-meta-analysis-cli');
+
+    // tools/call 23: balanced PubMed / Europe PMC query with PRISMA-S record
+    const query = structured(await client.callTool({
+      name: 'build_pubmed_clinical_query',
+      arguments: {
+        mesh_term: 'Sepsis', design: 'randomized_trial', synonyms: ['septicemia'],
+        intervention: 'early goal-directed therapy', comparator: 'usual care',
+        outcome: 'mortality', scope: 'narrow'
+      }
+    }));
+    assert.match(query.pubmed_query, /"Sepsis"\[MeSH Terms\]/);
+    assert.match(query.europe_pmc_query, /MESH:"Sepsis"/);
+    assert.equal(query.parentheses_balanced, true);
+    assert.match(query.prisma_s_record, /^PRISMA-S/);
+    assert.equal(query.links.mesh_en, 'https://global.jikeyan.cn/en/mesh/');
+    assert.deepEqual(query.pico_elements_used, ['intervention', 'comparator', 'outcome']);
+
+    // tools/call 24: PRISMA 2020 SVG flow and four conservation identities
+    const prisma = structured(await client.callTool({
+      name: 'generate_prisma_2020_flow',
+      arguments: {
+        records_databases: 1200, records_registers: 80, records_identified_total: 1280,
+        duplicates_removed: 200, records_screened: 1080, records_excluded: 900,
+        reports_sought: 180, reports_not_retrieved: 0, reports_assessed: 180,
+        reports_excluded: 40, studies_included: 140
+      }
+    }));
+    assert.equal(prisma.valid, true);
+    assert.equal(prisma.checks.length, 4);
+    assert.equal(prisma.derived.identified_total, 1280);
+    assert.match(prisma.svg, /^<svg /);
+    assert.match(prisma.svg, /<\/svg>$/);
+    assert.match(prisma.svg, /Studies included in review/);
+    assert.match(prisma.markdown_table, /\| Studies included in review \| 140 \|/);
+    assert.equal(prisma.svg_filename, 'prisma-2020-flow.svg');
   });
 });
 

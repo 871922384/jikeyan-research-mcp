@@ -2,7 +2,7 @@
 
 An **MIT-licensed, no-authentication, install-and-run MCP server** plus **eight open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
 
-25 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
+27 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
 
 ```bash
 npm install
@@ -27,7 +27,7 @@ Every tool returns **structured JSON** (`structuredContent` plus a JSON text blo
 
 You can inspect this server on [Glama (`jikeyan-research-mcp`)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp) before installing it locally:
 
-- Browse all 25 tool definitions and inspect the Tool Definition Quality Score (TDQS)
+- Browse all 27 tool definitions and inspect the Tool Definition Quality Score (TDQS)
 - Test the server online directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 [![jikeyan-research-mcp MCP server](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp/badge)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp)
@@ -121,7 +121,7 @@ Local checkout instead of npm:
 
 ---
 
-## The 25 tools
+## The 27 tools
 
 | # | Tool | What it does | Network |
 | --- | --- | --- | --- |
@@ -150,6 +150,8 @@ Local checkout instead of npm:
 | 23 | `adjust_multiple_testing_fdr` | Two modes. `adjust`: Bonferroni, Holm, Hochberg, Hommel, Šidák, Benjamini-Hochberg and Benjamini-Yekutieli adjusted p-values with significance flags, matching R `stats::p.adjust()` operation order and tie-breaking. `spending`: Lan-DeMets O'Brien-Fleming, Pocock or Hwang-Shih-DeCani group-sequential alpha spending with cumulative alpha, incremental alpha, Z boundaries and nominal two-sided p boundaries. | None (pure math) |
 | 24 | `analyze_competing_risks_cif` | Competing-risks engine for research methodology. Per-group Aalen-Johansen cumulative incidence functions for every cause with the Aalen (1978) influence-function SE and log-log 95% CIs; CIF, naive 1 - KM and the over-estimate bias `(1 - KM) - CIF` at landmarks; the partition identity `sum_k CIF_k + S_event_free = 1`; and, for two or more groups, the exact Gray (1988) K-sample subdistribution-hazard test (chi-square, df, p) that reduces to the Mantel-Haenszel log-rank test when no competing events are present. | None (pure math) |
 | 25 | `run_network_meta_analysis` | Rücker (2012) graph-theoretical network meta-analysis for two-arm and multi-arm trials: exact Moore-Penrose pseudoinverse down-weighting, connectivity validation, common-effect and generalised DerSimonian-Laird random effects (τ², `Q_total = Q_within + Q_between`, I²), every treatment versus the reference with 95% CIs, a full all-pairs league table (Markdown + matrix), Rücker & Schwarzer (2015) P-score ranking summing exactly to K/2, and back-calculation node-splitting for closed loops. | None (pure math) |
+| 26 | `build_pubmed_clinical_query` | Build a balanced PubMed Boolean query and a matching Europe PMC query for ten study designs, with optional synonyms and PICO elements. Broad scope keeps concept + design; narrow scope adds intervention, comparator, outcome and a has-abstract limit. Returns the exact queries, a PRISMA-S source record, balanced-parenthesis validation and a direct MeSH browser link. | None (string construction) |
+| 27 | `generate_prisma_2020_flow` | Convert PRISMA 2020 screening counts into a saveable vector SVG flow diagram and a Markdown summary table, while checking four arithmetic conservation identities (identified, screened, assessed, included). Returns pass/fail detail per identity and a `valid` flag; broken flows are reported, never silently fixed. | None (pure math + SVG) |
 
 ### Example calls
 
@@ -177,6 +179,8 @@ Local checkout instead of npm:
 {"name":"grade_evidence_sof","arguments":{"outcomes":[{"name":"All-cause mortality","study_design":"rct","measure":"OR","effect":0.72,"ci_low":0.58,"ci_high":0.89,"acr":0.15,"downgrades":{"risk_of_bias":1,"inconsistency":0,"indirectness":0,"imprecision":0,"publication_bias":0}}],"format":"both"}}
 {"name":"pool_multiple_imputation_rubin","arguments":{"imputations":[{"estimate":1.20,"se":0.20},{"estimate":1.50,"se":0.2236},{"estimate":1.35,"se":0.2121},{"estimate":1.40,"se":0.2168},{"estimate":1.45,"se":0.2074}],"df_com":100,"alpha":0.05}}
 {"name":"adjust_multiple_testing_fdr","arguments":{"mode":"adjust","p_values":[0.01,0.04,0.03,0.005,0.2],"labels":["OS","PFS","ORR","AE","Subgroup"],"methods":["bonferroni","holm","hochberg","hommel","sidak","bh","by"],"alpha":0.05}}
+{"name":"build_pubmed_clinical_query","arguments":{"mesh_term":"Sepsis","design":"randomized_trial","synonyms":["septicemia"],"intervention":"early goal-directed therapy","scope":"narrow"}}
+{"name":"generate_prisma_2020_flow","arguments":{"records_databases":1200,"records_registers":80,"records_identified_total":1280,"duplicates_removed":200,"records_screened":1080,"records_excluded":900,"reports_sought":180,"reports_not_retrieved":0,"reports_assessed":180,"reports_excluded":40,"studies_included":140}}
 ```
 
 ---
@@ -220,7 +224,7 @@ Citation:
 
 ## Open-source ecosystem
 
-The statistical engines are also available as standalone MIT-licensed CLIs, and the wider Jikeyan toolchain publishes reusable skills, datasets and reporting references. The matrix below lists all **25 public GitHub repositories** in the ecosystem; every one is public and no-auth.
+The statistical engines are also available as standalone MIT-licensed CLIs, and the wider Jikeyan toolchain publishes reusable skills, datasets and reporting references. The matrix below lists all **30 public GitHub repositories** in the ecosystem; every one is public and no-auth.
 
 | Repository | Role |
 | --- | --- |
@@ -245,6 +249,7 @@ The statistical engines are also available as standalone MIT-licensed CLIs, and 
 | [`clinical-multiple-testing-fdr-cli`](https://github.com/871922384/clinical-multiple-testing-fdr-cli) | Zero-dependency seven-method p-value adjustment and group-sequential spending CLI backing tool #23 |
 | [`clinical-competing-risks-cif-cli`](https://github.com/871922384/clinical-competing-risks-cif-cli) | Zero-dependency Aalen-Johansen CIF, Gray test, cause-specific Cox and Fine-Gray CLI backing tool #24 |
 | [`clinical-network-meta-analysis-cli`](https://github.com/871922384/clinical-network-meta-analysis-cli) | Zero-dependency Rücker 2012 graph-theoretical network meta-analysis CLI with P-scores and node-splitting backing tool #25 |
+| [`clinical-biostatistics-r-templates`](https://github.com/871922384/clinical-biostatistics-r-templates) | 16 reproducible R scripts for clinical biostatistics, synthetic datasets and a base-R test suite |
 | [`jikeyan-agent-skill`](https://github.com/871922384/jikeyan-agent-skill) | Agent skill for the Jikeyan public research API |
 | [`clinical-research-and-shift-templates`](https://github.com/871922384/clinical-research-and-shift-templates) | Bilingual clinical-research, submission and shift-rotation templates |
 | [`awesome-shift-work-schedules-and-ics-templates`](https://github.com/871922384/awesome-shift-work-schedules-and-ics-templates) | Curated global shift-work schedule directory with validated ICS templates |
@@ -264,6 +269,8 @@ The statistical engines are also available as standalone MIT-licensed CLIs, and 
 * **Meta-analysis, diagnostic accuracy and survival engines**: pure mathematical research-methodology calculations only. The meta-analysis engine reports heterogeneity and small-study statistics, not clinical effectiveness conclusions. The diagnostic accuracy engine does not diagnose, screen, triage or make patient-level clinical decisions. The survival engine does not provide clinical prognosis or treatment advice. No engine accepts patient identifiers or protected health information, and all outputs are for statistical methodology, manuscript preparation and teaching.
 * **Table 2 regression, randomization and agreement engines**: statistical modelling, allocation-sequence generation and measurement evaluation only. They do not make medical diagnoses, treatment recommendations or patient-level decisions, do not replace a qualified statistician, and must not receive real patient identifiers or PHI. Randomization output is for protocol planning and methods teaching; a real trial must follow GCP, a validated randomization system and independent statistician double-checking. All outputs are for statistical methodology, manuscript preparation and teaching.
 * **GRADE, multiple-imputation and multiple-testing engines**: evidence-grading, missing-data pooling and multiplicity control are research-methodology calculations only. They do not constitute medical diagnosis, patient-level treatment advice or a substitute for a systematic-review team, trial statistician or independent data-monitoring committee. No engine accepts patient identifiers or protected health information, and all outputs are for methodology, manuscript preparation and teaching.
+* **PubMed query builder**: query-string construction only. It does not retrieve full text, does not bypass publisher access controls and is not medical advice.
+* **PRISMA 2020 flow**: arithmetic and SVG rendering only. It contains no literature records, no human-subject records and no medical advice.
 
 ---
 
@@ -276,7 +283,7 @@ npm run test:unit
 npm run test:e2e
 ```
 
-Layout: `bin/` (executable), `src/tools/` (25 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
+Layout: `bin/` (executable), `src/tools/` (27 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
 
 `lookup_doi_pmid` and `search_open_access` accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
 
@@ -284,7 +291,7 @@ Layout: `bin/` (executable), `src/tools/` (25 tools), `src/lib/` (data loading, 
 
 本项目是面向临床科研、医护与 AI Agent 的 MIT 开源 MCP Server + 公开结构化数据集，**免鉴权、即装即用**，Node.js >= 20，纯 ESM JavaScript，仅依赖 `@modelcontextprotocol/sdk` 与 `zod`。
 
-* **25 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分）。
+* **27 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分），以及两个检索与报告工具：PubMed / Europe PMC 平衡布尔检索式与 PRISMA-S 记录、PRISMA 2020 四重守恒校验与可保存矢量 SVG 流程图。
 * **8 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、7,500 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日、120 条双语临床研究术语、8 类研究设计蓝图，符合 HuggingFace Datasets / Zenodo 上传标准。
 * **合规红线**：极排班不做任何薪资计算或医院背书；极阅 / OA / DOI 不宣称 JCR、影响因子、分区或 Zotero 官方合作，不绕过付费墙；极科研时间线不含患者、病例或 PHI 字段，不宣称医疗诊断工具或官方付费智能体；三大统计引擎仅用于科研方法学计算，不构成医疗诊断、临床筛查或预后决策。
 * 官网：<https://jikeyan.cn/tools/> · 英文站：<https://global.jikeyan.cn/en/tools/> · 句型库：<https://jikeyan.cn/phrasebank/>
