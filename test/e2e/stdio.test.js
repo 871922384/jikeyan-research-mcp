@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.3.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.4.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,23 +31,24 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (15) -> tools/call (10 local tools)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (17) -> tools/call (12 local tools)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.3.0');
+    assert.equal(server.version, '1.4.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 15);
+    assert.equal(tools.length, 17);
     assert.deepEqual(tools.map(t => t.name).sort(), [
       'calculate_sample_size', 'calculate_survival_km_logrank', 'design_clinical_study_protocol',
-      'evaluate_diagnostic_accuracy', 'generate_shift_cycle', 'generate_submission_timeline',
-      'get_2027_holiday_shift_calendar', 'lookup_clinical_glossary', 'lookup_doi_pmid',
-      'recommend_clinical_stat', 'reporting_checklist', 'run_meta_analysis',
-      'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank'
+      'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy', 'generate_clinical_table1',
+      'generate_shift_cycle', 'generate_submission_timeline', 'get_2027_holiday_shift_calendar',
+      'lookup_clinical_glossary', 'lookup_doi_pmid', 'recommend_clinical_stat',
+      'reporting_checklist', 'run_meta_analysis', 'search_oa_medical_journals',
+      'search_open_access', 'search_sci_phrasebank'
     ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
@@ -204,6 +205,55 @@ test('MCP stdio E2E: initialize -> tools/list (15) -> tools/call (10 local tools
     assert.ok(surv.log_rank.chi_square > 0);
     assert.ok(surv.log_rank.p_value < 1);
     assert.equal(surv.rmst_comparison.delta_rmst !== undefined, true);
+
+    // tools/call 12: Table 1 baseline characteristics
+    const table1 = structured(await client.callTool({
+      name: 'generate_clinical_table1',
+      arguments: {
+        rows: [
+          { group: 'A', age: 30, los: 2, sex: 'M' }, { group: 'A', age: 34, los: 3, sex: 'M' },
+          { group: 'A', age: 38, los: 5, sex: 'M' }, { group: 'A', age: 42, los: 9, sex: 'M' },
+          { group: 'A', age: 46, los: 20, sex: 'F' },
+          { group: 'B', age: 40, los: 1, sex: 'M' }, { group: 'B', age: 44, los: 4, sex: 'M' },
+          { group: 'B', age: 48, los: 6, sex: 'M' }, { group: 'B', age: 52, los: 7, sex: 'M' },
+          { group: 'B', age: 56, los: 8, sex: 'M' }
+        ],
+        continuous: ['age'], nonnormal: ['los'], categorical: ['sex'], format: 'both'
+      }
+    }));
+    const ageRow = table1.table.rows.find(r => r.variable === 'age');
+    assert.equal(ageRow.overall.text, '43.00 ± 7.96');
+    assert.equal(ageRow.test, "Welch's t-test");
+    assert.ok(Math.abs(ageRow.p_value - 0.0369420377136) < 1e-9);
+    const losRow = table1.table.rows.find(r => r.variable === 'los');
+    assert.equal(losRow.overall.text, '5.50 [3.25, 7.75]');
+    assert.equal(losRow.test, 'Mann-Whitney U');
+    assert.equal(table1.table.rows.find(r => r.variable === 'sex').test, 'Fisher exact test');
+    assert.match(table1.latex, /\\toprule/);
+    assert.match(table1.compliance, /不构成医疗诊断/);
+
+    // tools/call 13: propensity-score covariate balance with Kish ESS
+    const balance = structured(await client.callTool({
+      name: 'evaluate_covariate_balance_psm',
+      arguments: {
+        rows: [
+          { treatment: 1, age: 40, sex: 1, w: 1 }, { treatment: 1, age: 45, sex: 1, w: 1 },
+          { treatment: 1, age: 50, sex: 0, w: 1 }, { treatment: 1, age: 55, sex: 0, w: 1 },
+          { treatment: 0, age: 30, sex: 1, w: 3 }, { treatment: 0, age: 40, sex: 0, w: 1 },
+          { treatment: 0, age: 50, sex: 0, w: 1 }, { treatment: 0, age: 60, sex: 0, w: 1 }
+        ],
+        covariates: ['age', 'sex'], weight_field: 'w'
+      }
+    }));
+    const ageBalance = balance.covariates.find(c => c.covariate === 'age');
+    assert.ok(Math.abs(ageBalance.before.smd - 0.244948974278) < 1e-9);
+    assert.ok(Math.abs(ageBalance.before.variance_ratio - 0.25) < 1e-12);
+    const sexBalance = balance.covariates.find(c => c.covariate === 'sex');
+    assert.equal(sexBalance.type, 'binary');
+    assert.ok(Math.abs(sexBalance.before.smd - 0.534522483825) < 1e-9);
+    assert.equal(sexBalance.after.smd, 0);
+    assert.equal(sexBalance.ess.control, 3);
+    assert.ok(Math.abs(sexBalance.ess.total - 6.25) < 1e-12);
   });
 });
 

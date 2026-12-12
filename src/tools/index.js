@@ -13,6 +13,8 @@ import * as designClinicalStudyProtocol from './design-clinical-study-protocol.j
 import * as runMetaAnalysis from './run-meta-analysis.js';
 import * as evaluateDiagnosticAccuracy from './evaluate-diagnostic-accuracy.js';
 import * as calculateSurvivalKmLogrank from './calculate-survival-km-logrank.js';
+import * as generateClinicalTable1 from './generate-clinical-table1.js';
+import * as evaluateCovariateBalancePsm from './evaluate-covariate-balance-psm.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -29,7 +31,9 @@ export const TOOLS = [
   designClinicalStudyProtocol,
   runMetaAnalysis,
   evaluateDiagnosticAccuracy,
-  calculateSurvivalKmLogrank
+  calculateSurvivalKmLogrank,
+  generateClinicalTable1,
+  evaluateCovariateBalancePsm
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

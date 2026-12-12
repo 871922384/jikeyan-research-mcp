@@ -2,7 +2,7 @@
 
 An **MIT-licensed, no-authentication, install-and-run MCP server** plus **eight open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
 
-15 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
+17 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
 
 ```bash
 npm install
@@ -111,7 +111,7 @@ Local checkout instead of npm:
 
 ---
 
-## The 15 tools
+## The 17 tools
 
 | # | Tool | What it does | Network |
 | --- | --- | --- | --- |
@@ -130,6 +130,8 @@ Local checkout instead of npm:
 | 13 | `run_meta_analysis` | Pool binary (OR/RR/RD, Haldane +0.5 zero-cell correction), continuous (MD/Hedges g SMD) or generic (HR/OR/MD) studies with DerSimonian-Laird random effects, fixed effect or both. Returns per-study effects, 95% CIs and weights, pooled effect, z/p, Cochran Q, I², τ², 95% prediction interval (k ≥ 3) and the Egger regression test (k ≥ 3). | None (pure math) |
 | 14 | `evaluate_diagnostic_accuracy` | Compute sensitivity, specificity, PPV, NPV, accuracy, F1, Youden J and Cohen κ with Wilson and Clopper-Pearson 95% CIs; LR+/LR- with Simel 1991 CIs; DOR with Woolf CI and Haldane correction; optional prevalence recalibration of PPV/NPV and decision-curve net-benefit analysis versus treat-all and treat-none. | None (pure math) |
 | 15 | `calculate_survival_km_logrank` | Kaplan-Meier curves with Greenwood log-log 95% CIs, median survival with Brookmeyer-Crowley CI, landmark survival, the Mantel-Haenszel log-rank test for two or more groups, and RMST / delta-RMST with standard errors, 95% CI and p-value. | None (pure math) |
+| 16 | `generate_clinical_table1` | Build a publication-ready Table 1 from tidy observations: Mean ± SD with Welch t (2 groups) or one-way ANOVA (3+); Median [Q1, Q3] with R type-7 quantiles and tie-corrected Mann-Whitney U or Kruskal-Wallis H; n (%) with Pearson chi-square that switches to two-sided Fisher exact for a 2×2 table whose smallest expected count is below 5; overall and per-group summaries, missing counts, continuous / binary / multi-category SMD, and Markdown or LaTeX booktabs output. | None (pure math) |
+| 17 | `evaluate_covariate_balance_psm` | Propensity-score balance diagnostics: per-covariate treated/control means and SDs, signed SMD, variance ratio and |SMD| threshold flag for binary and continuous covariates; optional weight column adds Kish effective sample size and weighted (post-matching / post-IPTW) SMD and variance-ratio comparison. | None (pure math) |
 
 ### Example calls
 
@@ -149,6 +151,8 @@ Local checkout instead of npm:
 {"name":"run_meta_analysis","arguments":{"input_type":"binary","measure":"OR","model":"both","studies":[{"name":"Trial A","e1":20,"n1":100,"e2":10,"n2":100},{"name":"Trial B","e1":30,"n1":120,"e2":15,"n2":110},{"name":"Trial C","e1":25,"n1":90,"e2":12,"n2":95}]}}
 {"name":"evaluate_diagnostic_accuracy","arguments":{"tp":40,"fp":10,"fn":10,"tn":140,"prevalence":0.2,"dca_thresholds":[0.1,0.2,0.3]}}
 {"name":"calculate_survival_km_logrank","arguments":{"observations":[{"time":6,"event":1,"group":"A"},{"time":10,"event":0,"group":"A"},{"time":8,"event":1,"group":"B"},{"time":12,"event":1,"group":"B"}],"landmarks":[12,24],"rmst_tau":24}}
+{"name":"generate_clinical_table1","arguments":{"rows":[{"group":"A","age":30,"los":2,"sex":"M"},{"group":"A","age":38,"los":5,"sex":"F"},{"group":"B","age":40,"los":1,"sex":"M"},{"group":"B","age":48,"los":6,"sex":"M"}],"continuous":["age"],"nonnormal":["los"],"categorical":["sex"],"format":"both"}}
+{"name":"evaluate_covariate_balance_psm","arguments":{"rows":[{"treatment":1,"age":40,"sex":1},{"treatment":1,"age":55,"sex":0},{"treatment":0,"age":30,"sex":1},{"treatment":0,"age":60,"sex":0}],"covariates":["age","sex"],"smd_threshold":0.1}}
 ```
 
 ---
@@ -192,7 +196,7 @@ Citation:
 
 ## Open-source ecosystem
 
-The three new statistical engines are also available as standalone MIT-licensed CLIs, and the wider Jikeyan toolchain publishes reusable skills, datasets and reporting references. All repositories are public and no-auth.
+The statistical engines are also available as standalone MIT-licensed CLIs, and the wider Jikeyan toolchain publishes reusable skills, datasets and reporting references. All repositories are public and no-auth.
 
 | Repository | Role |
 | --- | --- |
@@ -206,6 +210,8 @@ The three new statistical engines are also available as standalone MIT-licensed 
 | [`meta-analysis-calculator-cli`](https://github.com/871922384/meta-analysis-calculator-cli) | Standalone meta-analysis CLI backing tool #13 |
 | [`diagnostic-test-accuracy-cli`](https://github.com/871922384/diagnostic-test-accuracy-cli) | Standalone diagnostic accuracy and DCA CLI backing tool #14 |
 | [`survival-analysis-km-logrank-cli`](https://github.com/871922384/survival-analysis-km-logrank-cli) | Standalone Kaplan-Meier, log-rank and RMST CLI backing tool #15 |
+| [`clinical-table1-baseline-cli`](https://github.com/871922384/clinical-table1-baseline-cli) | Zero-dependency Table 1 generator backing tool #16 |
+| [`propensity-score-matching-cli`](https://github.com/871922384/propensity-score-matching-cli) | Zero-dependency PSM / IPTW balance and effect CLI backing tool #17 |
 
 ---
 
@@ -217,6 +223,7 @@ The three new statistical engines are also available as standalone MIT-licensed 
 * **Holiday / shift calendar**: reference dates and nominal scheduling hours only. No payroll, wage, overtime or salary calculation; no government, hospital or employer endorsement. China adjustments follow the State Council announcement and other countries follow local official publications.
 * **Submission timeline**: no patient, case-level or PHI fields are accepted or emitted (strict schemas plus a forbidden-field scan). Not a medical diagnostic or treatment tool, and not an official or paid agent service.
 * **Statistics tools**: educational decision support, not a substitute for a qualified statistician, ethics committee or institutional review. Reporting-checklist wording is paraphrased; authoritative wording is published by the EQUATOR Network.
+* **Table 1 and propensity-score balance engines**: statistical typesetting and balance diagnostics only. Table 1 does not store or transmit real patient PHI and does not constitute medical diagnosis or treatment advice; the balance engine is not a causal treatment-effect estimator and must not guide patient-level treatment decisions. All inputs should be de-identified analysis datasets.
 * **Meta-analysis, diagnostic accuracy and survival engines**: pure mathematical research-methodology calculations only. The meta-analysis engine reports heterogeneity and small-study statistics, not clinical effectiveness conclusions. The diagnostic accuracy engine does not diagnose, screen, triage or make patient-level clinical decisions. The survival engine does not provide clinical prognosis or treatment advice. No engine accepts patient identifiers or protected health information, and all outputs are for statistical methodology, manuscript preparation and teaching.
 
 ---
@@ -230,7 +237,7 @@ npm run test:unit
 npm run test:e2e
 ```
 
-Layout: `bin/` (executable), `src/tools/` (15 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting), `src/server.js` (McpServer), `datasets/`, `test/`.
+Layout: `bin/` (executable), `src/tools/` (17 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting), `src/server.js` (McpServer), `datasets/`, `test/`.
 
 `lookup_doi_pmid` and `search_open_access` accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
 
@@ -238,7 +245,7 @@ Layout: `bin/` (executable), `src/tools/` (15 tools), `src/lib/` (data loading, 
 
 本项目是面向临床科研、医护与 AI Agent 的 MIT 开源 MCP Server + 公开结构化数据集，**免鉴权、即装即用**，Node.js >= 20，纯 ESM JavaScript，仅依赖 `@modelcontextprotocol/sdk` 与 `zod`。
 
-* **15 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及三大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）。
+* **17 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比）。
 * **8 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、7,500 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日、120 条双语临床研究术语、8 类研究设计蓝图，符合 HuggingFace Datasets / Zenodo 上传标准。
 * **合规红线**：极排班不做任何薪资计算或医院背书；极阅 / OA / DOI 不宣称 JCR、影响因子、分区或 Zotero 官方合作，不绕过付费墙；极科研时间线不含患者、病例或 PHI 字段，不宣称医疗诊断工具或官方付费智能体；三大统计引擎仅用于科研方法学计算，不构成医疗诊断、临床筛查或预后决策。
 * 官网：<https://jikeyan.cn/tools/> · 英文站：<https://global.jikeyan.cn/en/tools/> · 句型库：<https://jikeyan.cn/phrasebank/>

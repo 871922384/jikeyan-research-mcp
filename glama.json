@@ -1,7 +1,7 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
   "name": "jikeyan-research-mcp",
-  "description": "MIT-licensed, no-auth MCP server for clinical research with 15 tools and 8 CC-BY-4.0 datasets: biostatistics selection, analytic sample size, meta-analysis (DerSimonian-Laird / fixed effect), diagnostic accuracy with DCA, Kaplan-Meier / log-rank / RMST survival analysis, a bilingual SCI phrasebank, international reporting checklists, DOI/PMID metadata lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 holiday shift calendars, a 120-term bilingual clinical glossary and eight clinical study protocol blueprints.",
+  "description": "MIT-licensed, no-auth MCP server for clinical research with 17 tools and 8 CC-BY-4.0 datasets: biostatistics selection, analytic sample size, meta-analysis (DerSimonian-Laird / fixed effect), diagnostic accuracy with DCA, Kaplan-Meier / log-rank / RMST survival analysis, a Table 1 baseline-characteristics generator with SMD and exact tests, propensity-score covariate balance with Kish ESS, a bilingual SCI phrasebank, international reporting checklists, DOI/PMID metadata lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 holiday shift calendars, a 120-term bilingual clinical glossary and eight clinical study protocol blueprints.",
   "license": "MIT",
   "repository": "https://github.com/871922384/jikeyan-research-mcp",
   "homepage": "https://jikeyan.cn/tools/",
@@ -40,6 +40,10 @@
     "kaplan-meier",
     "log-rank",
     "rmst",
-    "decision-curve-analysis"
+    "decision-curve-analysis",
+    "clinical-table1",
+    "propensity-score",
+    "covariate-balance",
+    "smd"
   ]
 }
