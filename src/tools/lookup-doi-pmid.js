@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { fetchJson } from '../lib/http.js';
 import { buildLink, validateLink } from '../lib/links.js';
+import { byokSummary, crossrefHeaders, ncbiUrl, readByokConfig, redactSecrets, redactUrl } from '../lib/academic-byok.js';
 
 export const name = 'lookup_doi_pmid';
 export const title = 'DOI / PMID bibliographic metadata lookup';
-export const description = 'Look up bibliographic metadata for a DOI or PubMed PMID using only legal, public, no-auth academic APIs (Crossref REST, NCBI PubMed E-utilities, Europe PMC REST). Returns title, authors, journal, year, volume, issue, pages, DOI, PMID, PMCID and open-access/licence information when available, plus Vancouver, APA 7 and GB/T 7714 formatted citations and jiyue:// deep links. Metadata only: no full-text retrieval, no paywall or publisher access-control circumvention, no journal metrics or impact factors. Unit tests can inject a fetch mock.';
+export const description = 'Look up bibliographic metadata for a DOI or PubMed PMID using only legal, public, no-auth academic APIs (Crossref REST, NCBI PubMed E-utilities, Europe PMC REST). Returns title, authors, journal, year, volume, issue, pages, DOI, PMID, PMCID and open-access/licence information when available, plus Vancouver, APA 7 and GB/T 7714 formatted citations and jiyue:// deep links. Optional Academic BYOK: NCBI_API_KEY and NCBI_EMAIL are attached to E-utilities calls when set, and CROSSREF_MAILTO upgrades the Crossref User-Agent to the polite pool; keys and addresses are never logged or returned. With an empty environment the tool stays fully zero-auth. Metadata only: no full-text retrieval, no paywall or publisher access-control circumvention, no journal metrics or impact factors. Unit tests can inject a fetch mock.';
 
 export const inputSchema = z.object({
   identifier: z.string().min(3).max(300)
@@ -172,32 +173,34 @@ export function formatCitations(m) {
 
 async function safeFetch(url, deps) {
   try {
-    return await fetchJson(url, { fetchImpl: deps.fetchImpl, timeoutMs: deps.timeoutMs });
+    return await fetchJson(url, { fetchImpl: deps.fetchImpl, timeoutMs: deps.timeoutMs, headers: deps.headers ?? {} });
   } catch (error) {
-    deps.sources.push({ url, status: 'error', error: String(error.message ?? error) });
+    deps.sources.push({ url: redactUrl(url), status: 'error', error: redactSecrets(String(error.message ?? error), deps.cfg) });
     return null;
   }
 }
 
 /**
  * @param {object} params
- * @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number}} [deps]
+ * @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number, env?: Record<string, string|undefined>}} [deps]
  */
 export async function run(params, deps = {}) {
   const { identifier } = inputSchema.parse(params);
+  const cfg = readByokConfig(deps.env ?? globalThis.process?.env ?? {});
   const normalized = normalizeIdentifier(identifier);
   const ctx = {
     fetchImpl: deps.fetchImpl ?? globalThis.fetch,
     timeoutMs: deps.timeoutMs ?? 15000,
+    cfg,
     sources: []
   };
-  const ok = url => ctx.sources.push({ url, status: 'ok' });
+  const ok = url => ctx.sources.push({ url: redactUrl(url), status: 'ok' });
   const parts = [];
 
   if (normalized.type === 'doi') {
     const doi = normalized.value;
     const crossrefUrl = `https://api.crossref.org/works/${encodeURIComponent(doi)}`;
-    const crossref = await safeFetch(crossrefUrl, ctx);
+    const crossref = await safeFetch(crossrefUrl, { ...ctx, headers: crossrefHeaders(cfg) });
     if (crossref) { ok(crossrefUrl); parts.push(parseCrossref(crossref.message)); }
 
     const epmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(`DOI:"${doi}"`)}&format=json&pageSize=1&resultType=core`;
@@ -205,9 +208,9 @@ export async function run(params, deps = {}) {
     if (epmc) { ok(epmcUrl); parts.push(parseEuropePmc(epmc.resultList?.result?.[0])); }
   } else {
     const pmid = normalized.value;
-    const ncbiUrl = `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${encodeURIComponent(pmid)}&retmode=json`;
-    const ncbi = await safeFetch(ncbiUrl, ctx);
-    if (ncbi) { ok(ncbiUrl); parts.push(parseNcbi(ncbi, pmid)); }
+    const ncbiUrlValue = ncbiUrl(`https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=${encodeURIComponent(pmid)}&retmode=json`, cfg);
+    const ncbi = await safeFetch(ncbiUrlValue, ctx);
+    if (ncbi) { ok(ncbiUrlValue); parts.push(parseNcbi(ncbi, pmid)); }
 
     const epmcUrl = `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(`EXT_ID:${pmid} AND SRC:MED`)}&format=json&pageSize=1&resultType=core`;
     const epmc = await safeFetch(epmcUrl, ctx);
@@ -239,6 +242,7 @@ export async function run(params, deps = {}) {
       'https://www.ebi.ac.uk/europepmc/webservices/rest/'
     ],
     deep_links: deepLinks,
+    byok: byokSummary(cfg),
     link: 'https://jikeyan.cn/tools/doi-pmid-lookup/',
     compliance: 'Metadata lookup only via legal public no-auth APIs. No full text retrieval, no paywall or publisher access-control circumvention, no JCR/impact factor/quartile claims, no Zotero or Clarivate affiliation.'
   };

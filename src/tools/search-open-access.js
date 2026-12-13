@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { fetchJson } from '../lib/http.js';
 import { validateLink } from '../lib/links.js';
+import { byokSummary, openAlexUrl, readByokConfig, redactUrl } from '../lib/academic-byok.js';
 
 export const name = 'search_open_access';
 export const title = 'Legally open-access literature search';
-export const description = 'Search legally open-access biomedical literature using public, no-auth APIs: Europe PMC, OpenAlex and DOAJ. Every hit carries an explicit source tag and licence information (e.g. CC-BY, CC-BY-NC, CC0) when the API supplies it, plus DOI/PMID links and a clear note when licence metadata is missing. Only metadata and publisher/DOAJ/Europe PMC landing pages are returned: no paywall, publisher access control or subscription content is bypassed. No JCR, impact factor, quartile, ranking or Zotero/Clarivate affiliation claims. Fetch can be injected for unit tests.';
+export const description = 'Search legally open-access biomedical literature using public, no-auth APIs: Europe PMC, OpenAlex and DOAJ. Every hit carries an explicit source tag and licence information (e.g. CC-BY, CC-BY-NC, CC0) when the API supplies it, plus DOI/PMID links and a clear note when licence metadata is missing. Optional Academic BYOK: OPENALEX_MAILTO and OPENALEX_API_KEY are attached to OpenAlex requests when set; keys and addresses are never logged or returned, and an empty environment keeps the tool fully zero-auth. Only metadata and publisher/DOAJ/Europe PMC landing pages are returned: no paywall, publisher access control or subscription content is bypassed. No JCR, impact factor, quartile, ranking or Zotero/Clarivate affiliation claims. Fetch can be injected for unit tests.';
 
 export const SOURCES = ['europe_pmc', 'openalex', 'doaj'];
 
@@ -83,8 +84,8 @@ const REQUESTS = {
     url: `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(`(${q}) AND OPEN_ACCESS:Y`)}&format=json&pageSize=${n}&resultType=core`,
     parse: parseEuropePmc
   }),
-  openalex: (q, n) => ({
-    url: `https://api.openalex.org/works?search=${encodeURIComponent(q)}&filter=is_oa:true&per-page=${n}`,
+  openalex: (q, n, cfg) => ({
+    url: openAlexUrl(`https://api.openalex.org/works?search=${encodeURIComponent(q)}&filter=is_oa:true&per-page=${n}`, cfg),
     parse: parseOpenAlex
   }),
   doaj: (q, n) => ({
@@ -93,22 +94,23 @@ const REQUESTS = {
   })
 };
 
-/** @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number}} deps */
+/** @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number, env?: Record<string, string|undefined>}} deps */
 export async function run(params, deps = {}) {
   const { query, source, max_results, license } = inputSchema.parse(params);
+  const cfg = readByokConfig(deps.env ?? globalThis.process?.env ?? {});
   const selected = source === 'all' ? SOURCES : [source];
   const sources = [];
   let results = [];
 
   for (const key of selected) {
-    const { url, parse } = REQUESTS[key](query, max_results);
+    const { url, parse } = REQUESTS[key](query, max_results, cfg);
     try {
       const payload = await fetchJson(url, { fetchImpl: deps.fetchImpl ?? globalThis.fetch, timeoutMs: deps.timeoutMs ?? 15000 });
       const hits = parse(payload).slice(0, max_results);
       results = results.concat(hits);
-      sources.push({ source: key, url, status: 'ok', count: hits.length });
+      sources.push({ source: key, url: redactUrl(url), status: 'ok', count: hits.length });
     } catch (error) {
-      sources.push({ source: key, url, status: 'error', count: 0, error: String(error.message ?? error) });
+      sources.push({ source: key, url: redactUrl(url), status: 'error', count: 0, error: String(error.message ?? error) });
     }
   }
 
@@ -134,6 +136,7 @@ export async function run(params, deps = {}) {
       openalex: 'https://api.openalex.org/',
       doaj: 'https://doaj.org/api/'
     },
+    byok: byokSummary(cfg),
     link,
     compliance: 'Legally open-access metadata only. Every result is tagged with its API source and licence (e.g. CC-BY, CC-BY-NC, CC0) when available; missing licence metadata is explicitly flagged rather than assumed. No paywall or publisher access-control circumvention, no full-text download, no JCR/impact factor/quartile or Zotero/Clarivate affiliation claims.'
   };

@@ -10,6 +10,7 @@ import {
   titleSimilarity
 } from '../lib/literature.js';
 import { formatCitations } from './lookup-doi-pmid.js';
+import { byokSummary, crossrefHeaders, openAlexUrl, readByokConfig, redactSecrets } from '../lib/academic-byok.js';
 
 export const name = 'verify_and_auto_cite';
 export const title = 'Zero-hallucination citation verifier and auto-citer';
@@ -30,17 +31,16 @@ export const inputSchema = z.object({
   limit: z.number().int().min(1).max(5).default(3).describe('Candidate references per claim for auto_cite (1-5).')
 }).strict();
 
-const MAILTO = 'rex@jikeyan.cn';
 const TITLE_MATCH_THRESHOLD = 0.8;
 
 const epmcUrl = (query, pageSize = 3) =>
   `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(query)}&format=json&pageSize=${pageSize}&resultType=core`;
 
-async function safe(promise, errors, label) {
+async function safe(promise, errors, label, cfg) {
   try {
     return await promise;
   } catch (error) {
-    errors.push({ step: label, error: String(error.message ?? error) });
+    errors.push({ step: label, error: redactSecrets(String(error.message ?? error), cfg) });
     return null;
   }
 }
@@ -73,28 +73,30 @@ async function lookupCandidates(item, ctx) {
   const records = [];
   const doi = normalizeDoi(item.doi);
   const pmid = normalizePmid(item.pmid);
+  const cfg = ctx.cfg;
+  const crossrefCtx = { ...ctx, headers: crossrefHeaders(cfg) };
 
   if (doi) {
-    const crossref = await safe(fetchJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, ctx), errors, 'crossref');
+    const crossref = await safe(fetchJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, crossrefCtx), errors, 'crossref', cfg);
     if (crossref?.message) records.push(fromCrossref(crossref.message));
-    const epmc = await safe(fetchJson(epmcUrl(`DOI:"${doi}"`, 1), ctx), errors, 'europe_pmc');
+    const epmc = await safe(fetchJson(epmcUrl(`DOI:"${doi}"`, 1), ctx), errors, 'europe_pmc', cfg);
     const hit = epmc?.resultList?.result?.[0];
     if (hit) records.push(fromEuropePmc(hit));
-    const openalex = await safe(fetchJson(`https://api.openalex.org/works/doi:${encodeURIComponent(doi).replace(/%2F/gi, '/')}?mailto=${MAILTO}`, ctx), errors, 'openalex');
+    const openalex = await safe(fetchJson(openAlexUrl(`https://api.openalex.org/works/doi:${encodeURIComponent(doi).replace(/%2F/gi, '/')}`, cfg), ctx), errors, 'openalex', cfg);
     if (openalex?.id) records.push(fromOpenAlex(openalex));
   } else if (pmid) {
-    const epmc = await safe(fetchJson(epmcUrl(`EXT_ID:${pmid} AND SRC:MED`, 1), ctx), errors, 'europe_pmc');
+    const epmc = await safe(fetchJson(epmcUrl(`EXT_ID:${pmid} AND SRC:MED`, 1), ctx), errors, 'europe_pmc', cfg);
     const hit = epmc?.resultList?.result?.[0];
     if (hit) records.push(fromEuropePmc(hit));
-    const openalex = await safe(fetchJson(`https://api.openalex.org/works/pmid:${pmid}?mailto=${MAILTO}`, ctx), errors, 'openalex');
+    const openalex = await safe(fetchJson(openAlexUrl(`https://api.openalex.org/works/pmid:${pmid}`, cfg), ctx), errors, 'openalex', cfg);
     if (openalex?.id) records.push(fromOpenAlex(openalex));
   } else if (item.title) {
     const crossref = await safe(fetchJson(
       `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(item.title)}&rows=3&select=DOI,title,author,container-title,published,published-print,issued,license,type,is-referenced-by-count`,
-      ctx
-    ), errors, 'crossref');
+      crossrefCtx
+    ), errors, 'crossref', cfg);
     for (const row of crossref?.message?.items ?? []) records.push(fromCrossref(row));
-    const epmc = await safe(fetchJson(epmcUrl(`TITLE:"${item.title.replaceAll('"', '')}"`, 3), ctx), errors, 'europe_pmc');
+    const epmc = await safe(fetchJson(epmcUrl(`TITLE:"${item.title.replaceAll('"', '')}"`, 3), ctx), errors, 'europe_pmc', cfg);
     for (const hit of epmc?.resultList?.result ?? []) records.push(fromEuropePmc(hit));
   }
   return { records: dedupeRecords(records.filter(Boolean)), errors };
@@ -138,7 +140,7 @@ const matchedView = record => (record ? {
 } : null);
 
 async function verifyCitations(params, deps) {
-  const ctx = { fetchImpl: deps.fetchImpl ?? globalThis.fetch, timeoutMs: deps.timeoutMs ?? 15000 };
+  const ctx = { fetchImpl: deps.fetchImpl ?? globalThis.fetch, timeoutMs: deps.timeoutMs ?? 15000, cfg: deps.cfg };
   const results = [];
   for (let index = 0; index < params.citations.length; index++) {
     const item = params.citations[index];
@@ -177,17 +179,17 @@ async function verifyCitations(params, deps) {
 }
 
 async function autoCite(params, deps) {
-  const ctx = { fetchImpl: deps.fetchImpl ?? globalThis.fetch, timeoutMs: deps.timeoutMs ?? 15000 };
+  const ctx = { fetchImpl: deps.fetchImpl ?? globalThis.fetch, timeoutMs: deps.timeoutMs ?? 15000, cfg: deps.cfg };
   const claims = [];
   for (const claim of params.claims) {
     const records = [];
     const errors = [];
-    const epmc = await safe(fetchJson(epmcUrl(claim, params.limit * 3), ctx), errors, 'europe_pmc');
+    const epmc = await safe(fetchJson(epmcUrl(claim, params.limit * 3), ctx), errors, 'europe_pmc', deps.cfg);
     for (const hit of epmc?.resultList?.result ?? []) records.push(fromEuropePmc(hit));
     const openalex = await safe(fetchJson(
-      `https://api.openalex.org/works?search=${encodeURIComponent(claim)}&per-page=${params.limit * 3}&sort=cited_by_count:desc&mailto=${MAILTO}`,
+      openAlexUrl(`https://api.openalex.org/works?search=${encodeURIComponent(claim)}&per-page=${params.limit * 3}&sort=cited_by_count:desc`, deps.cfg),
       ctx
-    ), errors, 'openalex');
+    ), errors, 'openalex', deps.cfg);
     for (const hit of openalex?.results ?? []) records.push(fromOpenAlex(hit));
 
     const candidates = dedupeRecords(records)
@@ -212,9 +214,10 @@ async function autoCite(params, deps) {
   return { mode: 'auto_cite', style: params.style, claim_count: claims.length, claims };
 }
 
-/** @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number}} deps */
+/** @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number, env?: Record<string, string|undefined>}} deps */
 export async function run(params, deps = {}) {
   const parsed = inputSchema.parse(params);
+  const cfg = readByokConfig(deps.env ?? globalThis.process?.env ?? {});
   if (parsed.mode === 'verify_citations' && !parsed.citations?.length) {
     throw new Error('citations is required when mode=verify_citations');
   }
@@ -222,12 +225,13 @@ export async function run(params, deps = {}) {
     throw new Error('claims is required when mode=auto_cite');
   }
   const payload = parsed.mode === 'verify_citations'
-    ? await verifyCitations(parsed, deps)
-    : await autoCite(parsed, deps);
+    ? await verifyCitations(parsed, { ...deps, cfg })
+    : await autoCite(parsed, { ...deps, cfg });
 
   const data = {
     tool: name,
     ...payload,
+    byok: byokSummary(cfg),
     compliance: 'Citation checking and bibliography suggestion only, using legal public no-auth APIs (Crossref, Europe PMC, OpenAlex). Identifiers are never invented: only DOIs/PMIDs returned by an upstream API are reported. No paywall or publisher access-control circumvention and no journal metrics, impact factor or quartile claims. Always re-check the final reference list in the target journal format.'
   };
 

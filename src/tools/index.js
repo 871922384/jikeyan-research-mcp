@@ -34,6 +34,7 @@ import * as readOaPaperFulltextSlice from './read-oa-paper-fulltext-slice.js';
 import * as exploreCitationGraph from './explore-citation-graph.js';
 import * as verifyAndAutoCite from './verify-and-auto-cite.js';
 import * as searchClinicalTrialsGov from './search-clinical-trials-gov.js';
+import * as getAcademicByokStatus from './get-academic-byok-status.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -71,7 +72,8 @@ export const TOOLS = [
   readOaPaperFulltextSlice,
   exploreCitationGraph,
   verifyAndAutoCite,
-  searchClinicalTrialsGov
+  searchClinicalTrialsGov,
+  getAcademicByokStatus
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

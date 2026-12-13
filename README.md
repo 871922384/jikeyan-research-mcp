@@ -2,7 +2,7 @@
 
 An **MIT-licensed, no-authentication, install-and-run MCP server** plus **eight open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
 
-36 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
+37 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). **No API keys, no telemetry, no account, no `.env` required** — every tool works zero-auth out of the box. Optional **Academic BYOK** lets you bring your own free academic API keys from local environment variables for up to 10× throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal open-access resolution.
 
 ```bash
 npm install
@@ -27,7 +27,7 @@ Every tool returns **structured JSON** (`structuredContent` plus a JSON text blo
 
 You can inspect this server on [Glama (`jikeyan-research-mcp`)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp) before installing it locally:
 
-- Browse all 36 tool definitions and inspect the Tool Definition Quality Score (TDQS)
+- Browse all 37 tool definitions and inspect the Tool Definition Quality Score (TDQS)
 - Test the server online directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 [![jikeyan-research-mcp MCP server](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp/badge)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp)
@@ -36,7 +36,7 @@ You can inspect this server on [Glama (`jikeyan-research-mcp`)](https://glama.ai
 
 ## Quick start (one-click client configuration)
 
-All clients below use the same stdio command. No environment variables or secrets are needed.
+All clients below use the same stdio command. No environment variables or secrets are needed; the optional BYOK keys are shown further below.
 
 **Claude Desktop** — `claude_desktop_config.json`:
 
@@ -121,18 +121,55 @@ Local checkout instead of npm:
 
 ---
 
+## Unlock 10× Speed with Your Own Free Academic Keys (Optional BYOK)
+
+The server is **100% zero-auth by default**: every tool, dataset and test works with an empty environment. If you want more throughput and richer results, you can supply your own **free** academic API keys. All seven channels are strictly optional, read only from your local process environment, never stored by this project, never logged, and **never sent to Jikeyan servers**. Tool responses expose only boolean `configured: true/false` flags — never a key value or e-mail address.
+
+| Environment variable | What it unlocks | Official free registration |
+| --- | --- | --- |
+| `OPENALEX_API_KEY` | Higher OpenAlex throughput (sent as `api_key=...` on OpenAlex requests) | <https://openalex.org/settings/api> |
+| `OPENALEX_MAILTO` | Polite-pool contact address for OpenAlex (`mailto=...`) | <https://openalex.org/settings/api> |
+| `NCBI_API_KEY` | Raises NCBI E-utilities from 3 to 10 requests per second | <https://www.ncbi.nlm.nih.gov/account/settings/> |
+| `NCBI_EMAIL` | Contact e-mail sent alongside NCBI E-utilities requests | <https://www.ncbi.nlm.nih.gov/account/settings/> |
+| `SEMANTIC_SCHOLAR_API_KEY` | Adds the Semantic Scholar Graph API source with **TLDR summaries and citation counts** (`x-api-key` header) | <https://www.semanticscholar.org/product/api#api-key-form> |
+| `UNPAYWALL_EMAIL` | Enables **Unpaywall v2** legal open-access PDF/landing-page resolution for DOIs | <https://unpaywall.org/products/api> |
+| `CROSSREF_MAILTO` | Upgrades the Crossref `User-Agent` to the polite pool `JikeyanResearchMCP/2.1.0 (mailto:...)` | <https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/> |
+
+Add only the keys you want to your MCP client configuration:
+
+```json
+{
+  "mcpServers": {
+    "jikeyan-research-mcp": {
+      "command": "npx",
+      "args": ["-y", "jikeyan-research-mcp"],
+      "env": {
+        "OPENALEX_API_KEY": "your-free-openalex-key",
+        "CROSSREF_MAILTO": "you@your-institution.example",
+        "UNPAYWALL_EMAIL": "you@your-institution.example",
+        "SEMANTIC_SCHOLAR_API_KEY": "your-free-semantic-scholar-key"
+      }
+    }
+  }
+}
+```
+
+Then ask your agent to call **`get_academic_byok_status`** — a zero-network diagnostic that reports which channels are active, the resulting rate-limit tier and the registration link for anything still missing. With no keys configured it simply returns the zero-auth tier; with keys it confirms activation without ever echoing the values.
+
+---
+
 ## Four pillars
 
-All **36 tools** are organised into four pillars, so an agent can route a clinical-research task to the right engine:
+All **37 tools** are organised into four pillars, so an agent can route a clinical-research task to the right engine:
 
-1. **Literature & Clinical Trials Intelligence** (new in v2.0.0, 5 tools) — multi-source zero-auth search across Europe PMC, OpenAlex, Crossref and bioRxiv/medRxiv with DOI/title deduplication; legal open-access full-text section slicing; OpenAlex citation-graph exploration; zero-hallucination citation verification and auto-citation; ClinicalTrials.gov v2 registry search.
+1. **Literature & Clinical Trials Intelligence** (6 tools) — multi-source zero-auth search across Europe PMC, OpenAlex, Crossref and bioRxiv/medRxiv with DOI/title deduplication; legal open-access full-text section slicing; OpenAlex citation-graph exploration; zero-hallucination citation verification and auto-citation; ClinicalTrials.gov v2 registry search; and a zero-network Academic BYOK status diagnostic.
 2. **R-Verified Clinical Biostatistics** (19 tools) — method selection, sample size, meta-analysis, diagnostic accuracy with DCA, survival analysis, Table 1, propensity-score balance, Table 2 regression, randomization, agreement/reliability, GRADE, multiple imputation, multiplicity control, competing risks, network meta-analysis, calibration, cluster-RCT ICC, interrupted time series and nonparametric tests.
 3. **Systematic Review & Reporting Checklists** (9 tools) — PubMed/Europe PMC query builder, PRISMA 2020 flow diagram, CONSORT/STROBE/PRISMA/TRIPOD/CARE/STARD checklists, bilingual SCI phrasebank, DOI/PMID lookup, open-access search, protocol blueprints, submission timelines and the bilingual clinical glossary.
 4. **Global Shift Scheduling** (3 tools) — 1–31 day rotas, 2027 holiday overlay calendars and offline search of 7,500 medical OA journals around the same researcher workflow.
 
 ---
 
-## The 36 tools
+## The 37 tools
 
 | # | Tool | What it does | Network |
 | --- | --- | --- | --- |
@@ -167,11 +204,12 @@ All **36 tools** are organised into four pillars, so an agent can route a clinic
 | 29 | `calculate_cluster_rct_icc` | Cluster-randomised trial design engine. `icc` mode estimates one-way random-effects ICC(1) from cluster summaries or raw `(cluster, outcome)` rows with exact ANOVA mean squares, the Searle `n0` for unequal clusters, the Searle/Smith 95% CI, design effect, Eldridge unequal-cluster design effect with the coefficient of variation and effective sample size. `power` and `sample_size` modes handle a continuous mean difference or two binary proportions, inflating the individual sample size by the design effect and using the exact t critical value with noncentral-t power. | None (pure math) |
 | 30 | `run_interrupted_time_series` | Segmented interrupted time-series regression `Y_t = b0 + b1*t + b2*post + b3*time_after` with OLS and Newey-West HAC standard errors, t statistics, p-values and 95% CIs, the Durbin-Watson statistic, and counterfactual absolute and relative percentage effects at user horizons. Accepts a 0-based intervention index or a contiguous boolean `post` array. | None (pure math) |
 | 31 | `run_nonparametric_clinical_test` | Nonparametric tests. `mann_whitney` returns U, Wilcoxon W, tie-corrected z and two-sided p, the Hodges-Lehmann median shift with an asymptotic Moses 95% CI, Cliff's delta and Vargha-Delaney A. `wilcoxon_paired` returns the signed-rank V, tie-corrected z and p, the Hodges-Lehmann pseudomedian and the matched rank-biserial correlation. `fisher_2x2` returns the exact two-sided Fisher p-value and the conditional maximum-likelihood odds ratio. | None (pure math) |
-| 32 | `search_multi_source_literature` | One zero-auth literature search across **Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv** (Europe PMC `SRC:PPR`), with DOI/title deduplication, merged provenance, year_from/year_to, oa_only and a study-design concept filter (rct, meta_analysis, cohort, diagnostic). Each upstream request is isolated, so one failure degrades gracefully instead of failing the search. | Public no-auth APIs |
-| 33 | `read_oa_paper_fulltext_slice` | Resolve legal open-access full text from the Europe PMC fullTextXML endpoint by PMCID, PMID or DOI, strip the JATS XML into title, abstract and ordered body sections, then return a clean section or offset slice (`max_chars` default 6000, max 20000) with `has_more` and `next_offset`. No OA XML → non-error response with metadata and the legal DOI/publisher link. | Public no-auth APIs |
-| 34 | `explore_citation_graph` | Zero-auth OpenAlex citation-graph explorer for a DOI, PMID or OpenAlex Work ID: focal metadata, `counts_by_year`, backward references, forward citations ranked by citations or recency, and concept-linked related works, with per-edge partial-failure reporting. | Public no-auth APIs |
+| 32 | `search_multi_source_literature` | One zero-auth literature search across **Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv** (Europe PMC `SRC:PPR`), with DOI/title deduplication, merged provenance, year_from/year_to, oa_only and a study-design concept filter (rct, meta_analysis, cohort, diagnostic). Each upstream request is isolated, so one failure degrades gracefully instead of failing the search. Optional BYOK adds **Semantic Scholar** as a fifth source with TLDR + citation counts and **Unpaywall** legal OA links. | Public no-auth APIs |
+| 33 | `read_oa_paper_fulltext_slice` | Resolve legal open-access full text from the Europe PMC fullTextXML endpoint by PMCID, PMID or DOI, strip the JATS XML into title, abstract and ordered body sections, then return a clean section or offset slice (`max_chars` default 6000, max 20000) with `has_more` and `next_offset`. No OA XML → non-error response with metadata and the legal DOI/publisher link, plus a **Unpaywall v2** legal OA PDF/landing-page fallback when `UNPAYWALL_EMAIL` is set. | Public no-auth APIs |
+| 34 | `explore_citation_graph` | Zero-auth OpenAlex citation-graph explorer for a DOI, PMID or OpenAlex Work ID: focal metadata, `counts_by_year`, backward references, forward citations ranked by citations or recency, and concept-linked related works, with per-edge partial-failure reporting. Optional BYOK adds a non-blocking **Semantic Scholar TLDR + citation** enrichment block via `x-api-key`. | Public no-auth APIs |
 | 35 | `verify_and_auto_cite` | Zero-hallucination citation tool. `verify_citations` cross-checks `{doi?, pmid?, title?, year?}` items against Crossref / Europe PMC / OpenAlex and returns verified, mismatch with exact field diffs, or not_found. `auto_cite` finds verified peer-reviewed candidates for short claims and formats them in Vancouver, APA 7, GB/T 7714 or BibTeX. | Public no-auth APIs |
 | 36 | `search_clinical_trials_gov` | Search the official **ClinicalTrials.gov API v2** by free text (condition, intervention, term) with status/phase filters, or fetch a single trial by NCT ID; returns normalized protocol fields (status, phase, design, allocation, masking, enrollment, conditions, interventions, primary outcomes, dates, sponsor, URL). | Public no-auth API |
+| 37 | `get_academic_byok_status` | Zero-network, instant diagnostic: boolean `configured` flags for all seven optional Academic BYOK channels, the resulting rate-limit tier and the official free registration URL for each, so an agent can guide a user to 10× throughput in seconds. Never reads or returns key values or e-mail addresses. | None (zero network) |
 
 ### Example calls
 
@@ -210,6 +248,7 @@ All **36 tools** are organised into four pillars, so an agent can route a clinic
 {"name":"explore_citation_graph","arguments":{"identifier":"10.1186/s13054-023-00001-1","direction":"both","cited_by_sort":"citations","limit":10}}
 {"name":"verify_and_auto_cite","arguments":{"mode":"verify_citations","citations":[{"doi":"10.1136/bmj.n71","title":"Effect of a clinical decision support intervention on mortality","year":2021}]}}
 {"name":"search_clinical_trials_gov","arguments":{"query":"sepsis early warning","status":"RECRUITING","phase":"PHASE2","limit":10}}
+{"name":"get_academic_byok_status","arguments":{"verbose":true}}
 ```
 
 ---
@@ -286,6 +325,29 @@ The statistical engines are also available as standalone MIT-licensed CLIs, and 
 
 ---
 
+## Community & Open-Source Collaboration
+
+This project is MIT-licensed and built in the open, and contributions from researchers, clinicians, librarians, statisticians, translators and developers worldwide are welcome. You do not need to be a maintainer to make it better.
+
+**Ways to contribute**
+
+* **New tools or data sources** — add a legal public API adapter (with offline fixtures) or a new statistical engine with R/Python parity tests.
+* **Translations and documentation** — improve English or Chinese tool descriptions, README sections, examples and tutorials, or add another language.
+* **Benchmarks and test fixtures** — contribute validation datasets, reference outputs, R/Python parity cases and deterministic offline mocks.
+* **Methodology and compliance review** — report a formula discrepancy with a citation, or flag a compliance boundary that needs tightening.
+* **Bug reports and feature requests** — reproducible issues with the exact tool name, arguments and returned payload are the fastest to fix.
+
+**How to collaborate**
+
+1. Search existing [GitHub Issues](https://github.com/871922384/jikeyan-research-mcp/issues) and open a new issue with a minimal reproducible example.
+2. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for the local setup, test policy and code style.
+3. Add or update tests, run `npm test` until it is fully green, and open a pull request from your branch. Release tagging and publication are handled by the maintainers.
+4. For portal feedback and tool suggestions, use <https://global.jikeyan.cn/en/tools/> (English) or <https://jikeyan.cn/tools/> (Chinese).
+
+Every contribution is reviewed for correctness, offline-testability and the compliance redlines below. Be respectful and evidence-based: cite the paper or standard behind a methodological change, and never include patient data, credentials or paywalled content in an issue or fixture.
+
+---
+
 ## Compliance boundaries
 
 * **Shift scheduling**: no payroll, salary, wage or overtime calculation; nominal hours are scheduling estimates only. No hospital, employer, health system or government endorsement is claimed.
@@ -302,6 +364,7 @@ The statistical engines are also available as standalone MIT-licensed CLIs, and 
 * **PRISMA 2020 flow**: arithmetic and SVG rendering only. It contains no literature records, no human-subject records and no medical advice.
 * **Calibration, cluster-trial, interrupted time-series and nonparametric engines**: research-methodology calculations only. Calibration output evaluates a supplied prediction model and does not diagnose or screen. Cluster-trial output is planning arithmetic, not a substitute for a trial statistician or ethics review. Interrupted time-series output does not establish causation. Nonparametric tests report statistical associations, not clinical conclusions. No engine accepts patient identifiers or protected health information, and all outputs are for methodology, manuscript preparation and teaching.
 * **Literature and clinical-trial intelligence (v2.0.0)**: legal public no-auth metadata and open-access APIs only (Europe PMC, OpenAlex, Crossref, ClinicalTrials.gov v2). Open-access full text is read only from the Europe PMC open-access subset under the article licence; no paywall or publisher access-control circumvention, no full-text redistribution beyond that licence, and no JCR, impact factor, quartile or ranking claims. Citation counts are reported exactly as supplied by OpenAlex or Europe PMC. Citation verification never invents identifiers: only DOIs/PMIDs returned by an upstream API are reported, and final references must still be checked in the target journal format. ClinicalTrials.gov output is registry metadata for research planning, not medical advice, not an individual eligibility determination, and not a substitute for the official protocol or a clinician.
+* **Optional Academic BYOK (v2.1.0)**: the seven BYOK channels are strictly optional local environment variables. Key values and e-mail addresses are never stored, logged, echoed or returned by any tool, error message or diagnostic; only boolean `configured` flags are exposed. No credential is bundled with this repository, no key is required for any tool, and no user secret is transmitted to Jikeyan servers. Unpaywall and Semantic Scholar results remain legal open-access metadata and citation signals only, with no paywall bypass and no ranking or metric claims.
 
 ---
 
@@ -314,7 +377,7 @@ npm run test:unit
 npm run test:e2e
 ```
 
-Layout: `bin/` (executable), `src/tools/` (36 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, literature parsing, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
+Layout: `bin/` (executable), `src/tools/` (37 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, literature parsing, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
 
 `lookup_doi_pmid`, `search_open_access`, `search_multi_source_literature`, `read_oa_paper_fulltext_slice`, `explore_citation_graph`, `verify_and_auto_cite` and `search_clinical_trials_gov` accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
 
@@ -322,8 +385,10 @@ Layout: `bin/` (executable), `src/tools/` (36 tools), `src/lib/` (data loading, 
 
 本项目是面向临床科研、医护与 AI Agent 的 MIT 开源 MCP Server + 公开结构化数据集，**免鉴权、即装即用**，Node.js >= 20，纯 ESM JavaScript，仅依赖 `@modelcontextprotocol/sdk` 与 `zod`。
 
-* **36 大工具**：**文献与临床试验情报（v2.0.0 新增 5 个）**——Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv 四源零鉴权检索（DOI/标题去重、来源合并、年份/OA/研究设计筛选）、合法 OA 全文分节切片（JATS XML → 结构化章节 + offset/max_chars 分页）、OpenAlex 引文网络探索（逐年被引、参考文献、施引文献、相关文献）、零幻觉引文核验与自动引用（DOI/PMID/标题/年份逐字段比对，Vancouver/APA 7/GB-T 7714/BibTeX）、ClinicalTrials.gov v2 注册库检索；临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分），以及两个检索与报告工具：PubMed / Europe PMC 平衡布尔检索式与 PRISMA-S 记录、PRISMA 2020 四重守恒校验与可保存矢量 SVG 流程图，以及四个方法学引擎：预测模型校准（CITL、Cox 校准斜率、O/E 比值、Brier/IPA、Spiegelhalter z、Hosmer-Lemeshow、DeLong AUC、决策曲线净获益）、整群随机试验 ICC(1)（Searle n0、设计效应、Eldridge 不等簇设计效应与 CV、有效样本量、非中心 t 检验效能与样本量）、中断时间序列（分段回归、Newey-West HAC 标准误、Durbin-Watson、反事实绝对/相对效应）、非参数检验（Mann-Whitney U、Wilcoxon 符号秩、Fisher 精确检验、Hodges-Lehmann 估计、Cliff δ、Vargha-Delaney A）。全部 36 个工具按四大支柱组织：文献与临床试验情报、R 验证临床生物统计、系统综述与报告规范、全球排班。
+* **37 大工具**：**文献与临床试验情报（6 个）**、可选 Academic BYOK 状态诊断（`get_academic_byok_status`）——Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv 四源零鉴权检索（DOI/标题去重、来源合并、年份/OA/研究设计筛选）、合法 OA 全文分节切片（JATS XML → 结构化章节 + offset/max_chars 分页）、OpenAlex 引文网络探索（逐年被引、参考文献、施引文献、相关文献）、零幻觉引文核验与自动引用（DOI/PMID/标题/年份逐字段比对，Vancouver/APA 7/GB-T 7714/BibTeX）、ClinicalTrials.gov v2 注册库检索；临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分），以及两个检索与报告工具：PubMed / Europe PMC 平衡布尔检索式与 PRISMA-S 记录、PRISMA 2020 四重守恒校验与可保存矢量 SVG 流程图，以及四个方法学引擎：预测模型校准（CITL、Cox 校准斜率、O/E 比值、Brier/IPA、Spiegelhalter z、Hosmer-Lemeshow、DeLong AUC、决策曲线净获益）、整群随机试验 ICC(1)（Searle n0、设计效应、Eldridge 不等簇设计效应与 CV、有效样本量、非中心 t 检验效能与样本量）、中断时间序列（分段回归、Newey-West HAC 标准误、Durbin-Watson、反事实绝对/相对效应）、非参数检验（Mann-Whitney U、Wilcoxon 符号秩、Fisher 精确检验、Hodges-Lehmann 估计、Cliff δ、Vargha-Delaney A）。全部 37 个工具按四大支柱组织：文献与临床试验情报、R 验证临床生物统计、系统综述与报告规范、全球排班。
 * **8 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、7,500 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日、120 条双语临床研究术语、8 类研究设计蓝图，符合 HuggingFace Datasets / Zenodo 上传标准。
+* **可选 Academic BYOK（v2.1.0，纯本地、零中心密钥）**：7 个可选渠道全部免费且严格可选——`OPENALEX_API_KEY` / `OPENALEX_MAILTO`、`NCBI_API_KEY` / `NCBI_EMAIL`、`SEMANTIC_SCHOLAR_API_KEY`（新增 Semantic Scholar 并行检索与 TLDR/被引增强）、`UNPAYWALL_EMAIL`（Unpaywall v2 合法 OA 链接与全文回退）、`CROSSREF_MAILTO`（Crossref polite pool），最高可解锁约 10 倍吞吐。所有密钥只从本地进程环境读取，不落盘、不写日志、不回显、不上传极科研服务器；工具响应仅暴露布尔 `configured` 标志。新增零网络诊断工具 `get_academic_byok_status`，一次调用即可告知哪些渠道已激活、当前速率档位与官方免费注册链接。不配置任何变量时，全部 37 个工具保持 100% 零鉴权可用。
+* **社区协作**：项目以 MIT 协议开源，欢迎全球研究者、临床医生、统计与图书情报人员、译者与开发者通过 GitHub Issues 与 Pull Requests 贡献新工具/新数据源、翻译与文档、基准测试与离线 fixture、方法学与合规审查、缺陷报告；也可通过官网 <https://global.jikeyan.cn/en/tools/> 或 <https://jikeyan.cn/tools/> 反馈。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 * **合规红线**：极排班不做任何薪资计算或医院背书；极阅 / OA / DOI 不宣称 JCR、影响因子、分区或 Zotero 官方合作，不绕过付费墙；文献情报工具仅访问公开免鉴权 API（Europe PMC、OpenAlex、Crossref、ClinicalTrials.gov），合法 OA 全文严格遵守文章许可，引文核验不虚构 DOI/PMID，ClinicalTrials.gov 结果仅为注册库元数据、不构成医疗建议或个体入组判断；极科研时间线不含患者、病例或 PHI 字段，不宣称医疗诊断工具或官方付费智能体；三大统计引擎仅用于科研方法学计算，不构成医疗诊断、临床筛查或预后决策。
 * 官网：<https://jikeyan.cn/tools/> · 英文站：<https://global.jikeyan.cn/en/tools/> · 句型库：<https://jikeyan.cn/phrasebank/>
 

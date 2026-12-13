@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "io.github.871922384/jikeyan-research-mcp",
-  "description": "Open-source, no-auth MCP server for clinical research with 36 tools and 8 CC-BY-4.0 datasets: multi-source literature intelligence (Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv search with DOI deduplication, legal open-access full-text section slicing, OpenAlex citation-graph exploration, zero-hallucination citation verification and auto-citation, and ClinicalTrials.gov v2 registry search), biostatistics method selection, analytic sample size, DerSimonian-Laird and fixed-effect meta-analysis, diagnostic accuracy with decision-curve analysis, Kaplan-Meier / log-rank / RMST survival analysis, a publication-ready Table 1 generator with Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / chi-square / Fisher exact tests and SMD, propensity-score covariate balance with variance ratios and Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AIC/LRT/Nagelkerke/AUC, Zou 2004 modified Poisson with HC1 robust RR), reproducible RCT randomization (simple, permuted block, stratified) with SHA-256 audit digests, agreement and reliability (Cohen/weighted kappa, Gwet AC1, six ICC forms, Bland-Altman with LoA CIs, Lin CCC, Cronbach alpha), GRADE summary-of-findings with absolute risks and Altman NNT/NNTH intervals, Rubin and Barnard-Rubin multiple-imputation pooling with binary tipping-point grids, seven-method p-value adjustment with R stats::p.adjust parity and Lan-DeMets group-sequential alpha spending, Aalen-Johansen competing-risks CIF with the Gray (1988) K-sample test, Rücker (2012) graph-theoretical network meta-analysis with P-scores, league tables and node-splitting, a bilingual SCI phrasebank, reporting checklists, DOI/PMID lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 public holidays overlaid on shift calendars, a 120-term bilingual clinical research glossary, eight clinical study protocol blueprints, a balanced PubMed / Europe PMC clinical query builder with PRISMA-S records, a PRISMA 2020 flow-diagram generator with four conservation identities and a saveable vector SVG, prediction-model calibration (calibration-in-the-large, Cox slope, O/E ratio, Brier and scaled Brier, Spiegelhalter z, Hosmer-Lemeshow, DeLong AUC, decision-curve net benefit), cluster-randomised trial ICC(1) with Searle n0, design effects and noncentral-t power, interrupted time-series segmented regression with Newey-West HAC errors and counterfactual effects, and nonparametric Mann-Whitney / Wilcoxon signed-rank / Fisher exact tests with Hodges-Lehmann estimates.",
+  "description": "Open-source, no-auth MCP server for clinical research with 37 tools and 8 CC-BY-4.0 datasets, fully zero-auth by default with optional Academic BYOK (local-only free OpenAlex / NCBI / Semantic Scholar / Unpaywall / Crossref credentials, never stored or returned) that unlocks up to 10x throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal OA resolution: multi-source literature intelligence (Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv search with optional Semantic Scholar + Unpaywall enrichment with DOI deduplication, legal open-access full-text section slicing, OpenAlex citation-graph exploration, zero-hallucination citation verification and auto-citation, and ClinicalTrials.gov v2 registry search), biostatistics method selection, analytic sample size, DerSimonian-Laird and fixed-effect meta-analysis, diagnostic accuracy with decision-curve analysis, Kaplan-Meier / log-rank / RMST survival analysis, a publication-ready Table 1 generator with Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / chi-square / Fisher exact tests and SMD, propensity-score covariate balance with variance ratios and Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AIC/LRT/Nagelkerke/AUC, Zou 2004 modified Poisson with HC1 robust RR), reproducible RCT randomization (simple, permuted block, stratified) with SHA-256 audit digests, agreement and reliability (Cohen/weighted kappa, Gwet AC1, six ICC forms, Bland-Altman with LoA CIs, Lin CCC, Cronbach alpha), GRADE summary-of-findings with absolute risks and Altman NNT/NNTH intervals, Rubin and Barnard-Rubin multiple-imputation pooling with binary tipping-point grids, seven-method p-value adjustment with R stats::p.adjust parity and Lan-DeMets group-sequential alpha spending, Aalen-Johansen competing-risks CIF with the Gray (1988) K-sample test, Rücker (2012) graph-theoretical network meta-analysis with P-scores, league tables and node-splitting, a bilingual SCI phrasebank, reporting checklists, DOI/PMID lookup, legal open-access search, submission timelines, nursing shift cycles, offline search of 7,500 DOAJ/OpenAlex medical OA journals, 12-country 2027 public holidays overlaid on shift calendars, a 120-term bilingual clinical research glossary, eight clinical study protocol blueprints, a balanced PubMed / Europe PMC clinical query builder with PRISMA-S records, a PRISMA 2020 flow-diagram generator with four conservation identities and a saveable vector SVG, prediction-model calibration (calibration-in-the-large, Cox slope, O/E ratio, Brier and scaled Brier, Spiegelhalter z, Hosmer-Lemeshow, DeLong AUC, decision-curve net benefit), cluster-randomised trial ICC(1) with Searle n0, design effects and noncentral-t power, interrupted time-series segmented regression with Newey-West HAC errors and counterfactual effects, and nonparametric Mann-Whitney / Wilcoxon signed-rank / Fisher exact tests with Hodges-Lehmann estimates.",
   "status": "active",
   "repository": {
     "url": "https://github.com/871922384/jikeyan-research-mcp",
     "source": "github"
   },
-  "version": "2.0.0",
+  "version": "2.1.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "jikeyan-research-mcp",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "transport": {
         "type": "stdio"
       },
@@ -29,7 +29,50 @@
         }
       ],
       "packageArguments": [],
-      "environmentVariables": []
+      "environmentVariables": [
+        {
+          "name": "OPENALEX_API_KEY",
+          "description": "Optional free OpenAlex API key sent as api_key=... for higher throughput. Local only; never stored or returned.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "OPENALEX_MAILTO",
+          "description": "Optional contact e-mail for the OpenAlex polite pool. Local only; never stored or returned.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "NCBI_API_KEY",
+          "description": "Optional free NCBI E-utilities API key. Local only; never stored or returned.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "NCBI_EMAIL",
+          "description": "Optional NCBI contact e-mail sent with the API key. Local only; never stored or returned.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "SEMANTIC_SCHOLAR_API_KEY",
+          "description": "Optional free Semantic Scholar Graph API key enabling TLDR and citation enrichment. Local only; never stored or returned.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "UNPAYWALL_EMAIL",
+          "description": "Optional contact e-mail enabling Unpaywall v2 legal open-access PDF resolution. Local only; never stored or returned.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "CROSSREF_MAILTO",
+          "description": "Optional contact e-mail upgrading Crossref requests to the polite pool. Local only; never stored or returned.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

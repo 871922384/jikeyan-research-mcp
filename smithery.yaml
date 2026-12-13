@@ -3,12 +3,49 @@ startCommand:
   configSchema:
     type: object
     title: Jikeyan Research MCP
-    description: No configuration or credentials are required for any of the 36 tools or 8 bundled CC-BY-4.0 datasets.
-    properties: {}
+    description: No configuration or credentials are required for any of the 37 tools or 8 bundled CC-BY-4.0 datasets. Optional free Academic BYOK keys stay in the local process environment and unlock higher throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal OA resolution.
+    properties:
+      openalexApiKey:
+        type: string
+        title: OpenAlex API key (optional)
+        description: Free local-only key sent as api_key=... on OpenAlex requests.
+      openalexMailto:
+        type: string
+        title: OpenAlex contact e-mail (optional)
+        description: Polite-pool contact address sent as mailto=... on OpenAlex requests.
+      ncbiApiKey:
+        type: string
+        title: NCBI API key (optional)
+        description: Free local-only key raising the E-utilities limit from 3 to 10 requests per second.
+      ncbiEmail:
+        type: string
+        title: NCBI contact e-mail (optional)
+        description: Contact address sent with NCBI E-utilities requests.
+      semanticScholarApiKey:
+        type: string
+        title: Semantic Scholar API key (optional)
+        description: Enables the Semantic Scholar Graph API source with TLDR summaries and citation counts.
+      unpaywallEmail:
+        type: string
+        title: Unpaywall contact e-mail (optional)
+        description: Enables Unpaywall v2 legal open-access PDF and landing-page resolution.
+      crossrefMailto:
+        type: string
+        title: Crossref contact e-mail (optional)
+        description: Upgrades Crossref requests to the polite pool User-Agent.
     additionalProperties: false
   commandFunction: |-
     (config) => ({
       command: 'node',
-      args: ['bin/jikeyan-research-mcp.js']
+      args: ['bin/jikeyan-research-mcp.js'],
+      env: Object.fromEntries(Object.entries({
+        OPENALEX_API_KEY: config.openalexApiKey,
+        OPENALEX_MAILTO: config.openalexMailto,
+        NCBI_API_KEY: config.ncbiApiKey,
+        NCBI_EMAIL: config.ncbiEmail,
+        SEMANTIC_SCHOLAR_API_KEY: config.semanticScholarApiKey,
+        UNPAYWALL_EMAIL: config.unpaywallEmail,
+        CROSSREF_MAILTO: config.crossrefMailto
+      }).filter(([, value]) => value))
     })
   exampleConfig: {}

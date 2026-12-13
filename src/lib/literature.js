@@ -132,6 +132,30 @@ export function fromCrossref(msg, { source = 'crossref' } = {}) {
   };
 }
 
+/** Semantic Scholar Graph API paper -> normalized internal record. */
+export function fromSemanticScholar(hit, { source = 'semantic_scholar' } = {}) {
+  if (!hit) return null;
+  const external = hit.externalIds ?? {};
+  const authors = (hit.authors ?? []).map(a => ({
+    family: String(a?.name ?? '').trim(),
+    given: ''
+  })).filter(a => a.family);
+  return {
+    title: cleanText(hit.title),
+    authors,
+    year: Number(hit.year) || null,
+    journal: cleanText(hit.venue),
+    doi: normalizeDoi(external.DOI),
+    pmid: normalizePmid(external.PubMed),
+    pmcid: normalizePmcid(external.PubMedCentral),
+    oa_url: hit.openAccessPdf?.url ?? null,
+    cited_by_count: Number.isFinite(hit.citationCount) ? hit.citationCount : 0,
+    is_preprint: false,
+    tldr: cleanText(hit.tldr?.text),
+    source
+  };
+}
+
 const mergeUnique = (a = [], b = []) => {
   const seen = new Set(a.map(x => JSON.stringify(x)));
   return a.concat(b.filter(x => {
@@ -155,6 +179,7 @@ function mergeRecord(into, extra) {
     oa_url: into.oa_url ?? extra.oa_url,
     cited_by_count: Math.max(into.cited_by_count ?? 0, extra.cited_by_count ?? 0),
     is_preprint: into.is_preprint && extra.is_preprint,
+    tldr: into.tldr ?? extra.tldr,
     source: into.source,
     sources: mergeUnique(into.sources, extra.sources)
   };
@@ -204,6 +229,7 @@ export function toPublicRecord(record) {
     oa_url: record.oa_url,
     cited_by_count: record.cited_by_count,
     sources: record.sources ?? [record.source],
-    is_preprint: record.is_preprint
+    is_preprint: record.is_preprint,
+    tldr: record.tldr ?? null
   };
 }

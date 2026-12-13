@@ -1,9 +1,10 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { TOOLS } from './tools/index.js';
 import { formatToolError, formatToolResult } from './lib/response.js';
+import { readByokConfig, redactSecrets } from './lib/academic-byok.js';
 
 export const SERVER_NAME = 'jikeyan-research-mcp';
-export const SERVER_VERSION = '2.0.0';
+export const SERVER_VERSION = '2.1.0';
 
 const NETWORK_TOOLS = new Set([
   'lookup_doi_pmid',
@@ -16,14 +17,15 @@ const NETWORK_TOOLS = new Set([
 ]);
 
 /**
- * Create the MCP server with all 36 tools registered.
- * @param {{fetchImpl?: typeof globalThis.fetch}} [deps] optional fetch injection for tests
+ * Create the MCP server with all 37 tools registered.
+ * @param {{fetchImpl?: typeof globalThis.fetch, env?: Record<string, string|undefined>}} [deps] optional fetch / environment injection for tests
  */
 export function createServer(deps = {}) {
   const server = new McpServer(
     { name: SERVER_NAME, version: SERVER_VERSION },
     { capabilities: { tools: { listChanged: false } } }
   );
+  const cfg = readByokConfig(deps.env ?? globalThis.process?.env ?? {});
 
   for (const tool of TOOLS) {
     server.registerTool(tool.name, {
@@ -41,7 +43,7 @@ export function createServer(deps = {}) {
         const { data, markdown } = await tool.run(args, deps);
         return formatToolResult(data, markdown);
       } catch (error) {
-        return formatToolError(error?.message ?? String(error));
+        return formatToolError(redactSecrets(error?.message ?? String(error), cfg));
       }
     });
   }

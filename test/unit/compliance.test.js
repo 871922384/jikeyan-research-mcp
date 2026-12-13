@@ -119,8 +119,10 @@ test('generated deep links use only the documented protocol allowlist', () => {
 
 test('website links point only to documented first-party / standards domains', () => {
   const allowed = new Set(['jikeyan.cn', 'global.jikeyan.cn', 'jipaiban.junshian.cn', 'www.equator-network.org',
-    'api.crossref.org', 'eutils.ncbi.nlm.nih.gov', 'www.ebi.ac.uk', 'api.openalex.org', 'openalex.org', 'doaj.org',
+    'api.crossref.org', 'eutils.ncbi.nlm.nih.gov', 'www.ncbi.nlm.nih.gov', 'www.ebi.ac.uk', 'api.openalex.org', 'openalex.org', 'doaj.org',
     'doi.org', 'europepmc.org', 'pubmed.ncbi.nlm.nih.gov', 'github.com', 'creativecommons.org',
+    'api.semanticscholar.org', 'www.semanticscholar.org', 'api.unpaywall.org', 'unpaywall.org',
+    'www.crossref.org', 'crossref.org',
     'clinicaltrials.gov', 'glama.ai', 'static.modelcontextprotocol.io', 'registry.npmjs.org', 'www.w3.org']);
   const urls = FILES.filter(f => f !== 'package-lock.json')
     .flatMap(f => [...read(f).matchAll(/https?:\/\/[^\s"'`,)\]]+/g)].map(m => m[0]));

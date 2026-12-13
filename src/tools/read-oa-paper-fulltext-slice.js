@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { fetchJson, fetchText } from '../lib/http.js';
 import { normalizeDoi, normalizePmcid, normalizePmid } from '../lib/literature.js';
+import { byokSummary, readByokConfig, unpaywallUrl } from '../lib/academic-byok.js';
 
 export const name = 'read_oa_paper_fulltext_slice';
 export const title = 'Legal open-access full-text section slicer';
-export const description = 'Resolve the legal open-access full text of a paper from the Europe PMC open-access subset (PMCID, PMID or DOI accepted) and return a clean, readable slice instead of raw XML. The Europe PMC fullTextXML endpoint is parsed into a structured document (title, abstract, ordered body sections with heading, character count and index) and then paginated with either a section filter or offset plus max_chars (default 6000, maximum 20000), always reporting has_more and next_offset so an AI agent can read long papers without overflowing its context window. If no open-access full-text XML exists, the tool returns a non-error response with the bibliographic metadata and the legal publisher and DOI links rather than attempting any paywall bypass. Open-access full text only: no subscription content, no publisher access-control circumvention and no full-text redistribution beyond what the open licence permits. A fetch implementation can be injected for fully offline unit tests.';
+export const description = 'Resolve the legal open-access full text of a paper from the Europe PMC open-access subset (PMCID, PMID or DOI accepted) and return a clean, readable slice instead of raw XML. The Europe PMC fullTextXML endpoint is parsed into a structured document (title, abstract, ordered body sections with heading, character count and index) and then paginated with either a section filter or offset plus max_chars (default 6000, maximum 20000), always reporting has_more and next_offset so an AI agent can read long papers without overflowing its context window. If no open-access full-text XML exists, the tool returns a non-error response with the bibliographic metadata and the legal publisher and DOI links rather than attempting any paywall bypass. When the optional UNPAYWALL_EMAIL environment variable is set, a missing JATS XML falls back to a Unpaywall v2 lookup that reports the legal open-access PDF or landing page for the DOI; without it the tool stays fully zero-auth. Open-access full text only: no subscription content, no publisher access-control circumvention and no full-text redistribution beyond what the open licence permits. A fetch implementation can be injected for fully offline unit tests.';
 
 const MAX_CHARS = 20000;
 
@@ -128,10 +129,11 @@ const metadataOf = hit => hit ? {
   is_open_access: hit.isOpenAccess === 'Y'
 } : null;
 
-/** @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number}} deps */
+/** @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number, env?: Record<string, string|undefined>}} deps */
 export async function run(params, deps = {}) {
   const { identifier, section, offset, max_chars } = inputSchema.parse(params);
   const id = parseIdentifier(identifier);
+  const cfg = readByokConfig(deps.env ?? globalThis.process?.env ?? {});
   const ctx = { fetchImpl: deps.fetchImpl ?? globalThis.fetch, timeoutMs: deps.timeoutMs ?? 15000 };
   const searchQuery = id.type === 'pmcid'
     ? `PMCID:${id.value}`
@@ -153,28 +155,60 @@ export async function run(params, deps = {}) {
   const doi = id.type === 'doi' ? id.value : metadata?.doi ?? null;
   const pmid = id.type === 'pmid' ? id.value : metadata?.pmid ?? null;
 
-  const unavailable = (reason) => {
+  const resolveUnpaywall = async () => {
+    const url = unpaywallUrl(doi, cfg);
+    if (!url) return null;
+    try {
+      const payload = await fetchJson(url, ctx);
+      const location = payload?.best_oa_location ?? payload?.first_oa_location ?? null;
+      const pdf = location?.url_for_pdf ?? null;
+      const landing = location?.url ?? location?.url_for_landing_page ?? null;
+      if (!pdf && !landing) return null;
+      return {
+        oa_status: payload?.oa_status ?? null,
+        is_oa: Boolean(payload?.is_oa),
+        pdf_url: pdf,
+        landing_page_url: landing,
+        host_type: location?.host_type ?? null,
+        license: location?.license ?? null
+      };
+    } catch {
+      return null;
+    }
+  };
+
+  const unavailable = async (reason) => {
+    const unpaywall = await resolveUnpaywall();
+    const resolvedReason = unpaywall
+      ? `${reason} Unpaywall reports a legal open-access copy (${unpaywall.oa_status ?? 'oa'}), linked below.`
+      : reason;
     const data = {
       tool: name,
       available: false,
       query: { raw: identifier, type: id.type, value: id.value },
       resolved: { pmcid, pmid, doi },
       metadata,
-      reason,
+      reason: resolvedReason,
+      unpaywall,
       legal_links: {
         doi: doi ? `https://doi.org/${doi}` : null,
-        europe_pmc: pmid ? `https://europepmc.org/article/MED/${pmid}` : null
+        europe_pmc: pmid ? `https://europepmc.org/article/MED/${pmid}` : null,
+        unpaywall_pdf: unpaywall?.pdf_url ?? null,
+        unpaywall_landing_page: unpaywall?.landing_page_url ?? null
       },
-      compliance: 'Legal open-access full text only. No paywall, subscription or publisher access-control bypass is attempted; when no open-access XML exists the reader links to the DOI and publisher landing page instead.'
+      byok: byokSummary(cfg),
+      compliance: 'Legal open-access full text only. No paywall, subscription or publisher access-control bypass is attempted; when no open-access XML exists the reader links to the DOI, the publisher landing page and any legal Unpaywall open-access copy instead.'
     };
     return {
       data,
       markdown: [
         `# Open-access full text unavailable${metadata?.title ? `: ${metadata.title}` : ''}`,
         '',
-        `- ${reason}`,
+        `- ${resolvedReason}`,
         `- DOI: ${doi ?? 'n/a'} · PMID: ${pmid ?? 'n/a'} · PMCID: ${pmcid ?? 'n/a'}`,
         ...(doi ? [`- Legal publisher/DOI link: https://doi.org/${doi}`] : []),
+        ...(unpaywall?.pdf_url ? [`- Unpaywall legal OA PDF: ${unpaywall.pdf_url}`] : []),
+        ...(unpaywall?.landing_page_url ? [`- Unpaywall OA landing page: ${unpaywall.landing_page_url}`] : []),
         '',
         `_${data.compliance}_`
       ].join('\n')
@@ -226,6 +260,7 @@ export async function run(params, deps = {}) {
       text: sliced.text
     },
     source: { api: 'Europe PMC open-access full-text XML', url: xmlUrl, pmcid },
+    byok: byokSummary(cfg),
     compliance: 'Legal open-access full text only, read from the Europe PMC open-access subset. No paywall, subscription or publisher access-control circumvention; respect the article licence when reusing text.'
   };
 
