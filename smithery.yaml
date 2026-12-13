@@ -3,7 +3,7 @@ startCommand:
   configSchema:
     type: object
     title: Jikeyan Research MCP
-    description: No configuration or credentials are required for any of the 27 tools or 8 bundled CC-BY-4.0 datasets.
+    description: No configuration or credentials are required for any of the 31 tools or 8 bundled CC-BY-4.0 datasets.
     properties: {}
     additionalProperties: false
   commandFunction: |-

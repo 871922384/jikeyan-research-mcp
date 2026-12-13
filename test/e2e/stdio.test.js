@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.8.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.9.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,26 +31,28 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (27) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (31) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.8.0');
+    assert.equal(server.version, '1.9.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 27);
+    assert.equal(tools.length, 31);
     assert.deepEqual(tools.map(t => t.name).sort(), [
-      'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'build_pubmed_clinical_query', 'calculate_sample_size',
-      'calculate_survival_km_logrank', 'design_clinical_study_protocol',
-      'evaluate_agreement_reliability', 'evaluate_covariate_balance_psm',
-      'evaluate_diagnostic_accuracy', 'generate_clinical_table1', 'generate_prisma_2020_flow', 'generate_rct_randomization',
-      'generate_shift_cycle', 'generate_submission_timeline', 'get_2027_holiday_shift_calendar',
-      'grade_evidence_sof', 'lookup_clinical_glossary', 'lookup_doi_pmid',
-      'pool_multiple_imputation_rubin', 'recommend_clinical_stat', 'reporting_checklist',
-      'run_clinical_regression', 'run_meta_analysis', 'run_network_meta_analysis',
+      'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'build_pubmed_clinical_query',
+      'calculate_cluster_rct_icc', 'calculate_sample_size', 'calculate_survival_km_logrank',
+      'design_clinical_study_protocol', 'evaluate_agreement_reliability',
+      'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy',
+      'evaluate_model_calibration', 'generate_clinical_table1', 'generate_prisma_2020_flow',
+      'generate_rct_randomization', 'generate_shift_cycle', 'generate_submission_timeline',
+      'get_2027_holiday_shift_calendar', 'grade_evidence_sof', 'lookup_clinical_glossary',
+      'lookup_doi_pmid', 'pool_multiple_imputation_rubin', 'recommend_clinical_stat',
+      'reporting_checklist', 'run_clinical_regression', 'run_interrupted_time_series',
+      'run_meta_analysis', 'run_network_meta_analysis', 'run_nonparametric_clinical_test',
       'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank'
     ]);
     for (const t of tools) {
@@ -486,6 +488,66 @@ test('MCP stdio E2E: initialize -> tools/list (27) -> tools/call (local statisti
     assert.match(prisma.svg, /Studies included in review/);
     assert.match(prisma.markdown_table, /\| Studies included in review \| 140 \|/);
     assert.equal(prisma.svg_filename, 'prisma-2020-flow.svg');
+
+    // tools/call 25: prediction-model calibration + DCA
+    const calib = structured(await client.callTool({
+      name: 'evaluate_model_calibration',
+      arguments: {
+        probabilities: [0.02, 0.05, 0.08, 0.12, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4,
+          0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9],
+        outcomes: [0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1]
+      }
+    }));
+    assert.ok(Math.abs(calib.auc.value - 0.864583333333) < 1e-9);
+    assert.ok(Math.abs(calib.brier.score - 0.179185) < 1e-12);
+    assert.equal(calib.hosmer_lemeshow.df, 8);
+    assert.equal(calib.net_benefit.rows.length, 6);
+    assert.equal(calib.links.github, 'https://github.com/871922384/jikeyan-research-mcp');
+
+    // tools/call 26: cluster-RCT ICC + design effect
+    const icc = structured(await client.callTool({
+      name: 'calculate_cluster_rct_icc',
+      arguments: {
+        mode: 'icc',
+        clusters: [
+          { cluster: 'c1', n: 5, mean: 10, sd: 2 }, { cluster: 'c2', n: 4, mean: 12, sd: 1.5 },
+          { cluster: 'c3', n: 6, mean: 11, sd: 2.5 }, { cluster: 'c4', n: 5, mean: 15, sd: 3 },
+          { cluster: 'c5', n: 3, mean: 13, sd: 1 }, { cluster: 'c6', n: 7, mean: 14, sd: 2.2 },
+          { cluster: 'c7', n: 4, mean: 9, sd: 1.8 }, { cluster: 'c8', n: 5, mean: 16, sd: 2.6 }
+        ]
+      }
+    }));
+    assert.ok(Math.abs(icc.icc_analysis.icc - 0.493101620597) < 1e-9);
+    assert.ok(Math.abs(icc.icc_analysis.design_effect - 2.89112599548) < 1e-9);
+    assert.equal(icc.icc_analysis.total_n, 39);
+
+    // tools/call 27: interrupted time series (OLS + Newey-West)
+    const its = structured(await client.callTool({
+      name: 'run_interrupted_time_series',
+      arguments: {
+        outcomes: [100, 102, 101, 104, 103, 105, 107, 106, 108, 109, 110, 112,
+          118, 120, 119, 122, 123, 124, 126, 125, 127, 128, 130, 131],
+        intervention_index: 12, horizons: [1, 12]
+      }
+    }));
+    assert.ok(Math.abs(its.ols.coefficients[2].estimate - 5.75990675991) < 1e-9);
+    assert.ok(Math.abs(its.newey_west.coefficients[3].se - 0.055441630305) < 1e-9);
+    assert.ok(Math.abs(its.durbin_watson - 2.98191396191) < 1e-9);
+    assert.equal(its.counterfactual.rows.length, 2);
+
+    // tools/call 28: nonparametric Mann-Whitney U
+    const np = structured(await client.callTool({
+      name: 'run_nonparametric_clinical_test',
+      arguments: {
+        method: 'mann_whitney',
+        x: [12, 15, 14, 10, 18, 16, 13, 11, 17, 19],
+        y: [16, 19, 18, 21, 22, 17, 20, 15, 23, 24]
+      }
+    }));
+    assert.equal(np.u, 12.5);
+    assert.ok(Math.abs(np.z + 2.84007706513) < 1e-9);
+    assert.ok(Math.abs(np.p_value - 0.00451026363118) < 1e-9);
+    assert.equal(np.hodges_lehmann_shift, 5);
   });
 });
 

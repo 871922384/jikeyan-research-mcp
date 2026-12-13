@@ -25,6 +25,10 @@ import * as analyzeCompetingRisksCif from './analyze-competing-risks-cif.js';
 import * as runNetworkMetaAnalysis from './run-network-meta-analysis.js';
 import * as buildPubmedClinicalQuery from './build-pubmed-clinical-query.js';
 import * as generatePrisma2020Flow from './generate-prisma-2020-flow.js';
+import * as evaluateModelCalibration from './evaluate-model-calibration.js';
+import * as calculateClusterRctIcc from './calculate-cluster-rct-icc.js';
+import * as runInterruptedTimeSeries from './run-interrupted-time-series.js';
+import * as runNonparametricClinicalTest from './run-nonparametric-clinical-test.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -53,7 +57,11 @@ export const TOOLS = [
   analyzeCompetingRisksCif,
   runNetworkMetaAnalysis,
   buildPubmedClinicalQuery,
-  generatePrisma2020Flow
+  generatePrisma2020Flow,
+  evaluateModelCalibration,
+  calculateClusterRctIcc,
+  runInterruptedTimeSeries,
+  runNonparametricClinicalTest
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

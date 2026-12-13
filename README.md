@@ -2,7 +2,7 @@
 
 An **MIT-licensed, no-authentication, install-and-run MCP server** plus **eight open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
 
-27 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
+31 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). No API keys, no telemetry, no account, no `.env`.
 
 ```bash
 npm install
@@ -27,7 +27,7 @@ Every tool returns **structured JSON** (`structuredContent` plus a JSON text blo
 
 You can inspect this server on [Glama (`jikeyan-research-mcp`)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp) before installing it locally:
 
-- Browse all 27 tool definitions and inspect the Tool Definition Quality Score (TDQS)
+- Browse all 31 tool definitions and inspect the Tool Definition Quality Score (TDQS)
 - Test the server online directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 [![jikeyan-research-mcp MCP server](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp/badge)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp)
@@ -121,7 +121,7 @@ Local checkout instead of npm:
 
 ---
 
-## The 27 tools
+## The 31 tools
 
 | # | Tool | What it does | Network |
 | --- | --- | --- | --- |
@@ -152,6 +152,10 @@ Local checkout instead of npm:
 | 25 | `run_network_meta_analysis` | Rücker (2012) graph-theoretical network meta-analysis for two-arm and multi-arm trials: exact Moore-Penrose pseudoinverse down-weighting, connectivity validation, common-effect and generalised DerSimonian-Laird random effects (τ², `Q_total = Q_within + Q_between`, I²), every treatment versus the reference with 95% CIs, a full all-pairs league table (Markdown + matrix), Rücker & Schwarzer (2015) P-score ranking summing exactly to K/2, and back-calculation node-splitting for closed loops. | None (pure math) |
 | 26 | `build_pubmed_clinical_query` | Build a balanced PubMed Boolean query and a matching Europe PMC query for ten study designs, with optional synonyms and PICO elements. Broad scope keeps concept + design; narrow scope adds intervention, comparator, outcome and a has-abstract limit. Returns the exact queries, a PRISMA-S source record, balanced-parenthesis validation and a direct MeSH browser link. | None (string construction) |
 | 27 | `generate_prisma_2020_flow` | Convert PRISMA 2020 screening counts into a saveable vector SVG flow diagram and a Markdown summary table, while checking four arithmetic conservation identities (identified, screened, assessed, included). Returns pass/fail detail per identity and a `valid` flag; broken flows are reported, never silently fixed. | None (pure math + SVG) |
+| 28 | `evaluate_model_calibration` | Calibration evaluation for a binary prediction model: calibration-in-the-large intercept (offset logistic) with SE and 95% CI, Cox logistic recalibration intercept and slope with a Wald test of slope = 1, observed/expected ratio with an exact Poisson CI, Brier score and scaled Brier (index of prediction accuracy), Spiegelhalter z, Hosmer-Lemeshow chi-square with grouped observed-versus-expected detail, DeLong AUC with a 95% CI, and decision-curve net benefit across user thresholds versus treat-all and treat-none. | None (pure math) |
+| 29 | `calculate_cluster_rct_icc` | Cluster-randomised trial design engine. `icc` mode estimates one-way random-effects ICC(1) from cluster summaries or raw `(cluster, outcome)` rows with exact ANOVA mean squares, the Searle `n0` for unequal clusters, the Searle/Smith 95% CI, design effect, Eldridge unequal-cluster design effect with the coefficient of variation and effective sample size. `power` and `sample_size` modes handle a continuous mean difference or two binary proportions, inflating the individual sample size by the design effect and using the exact t critical value with noncentral-t power. | None (pure math) |
+| 30 | `run_interrupted_time_series` | Segmented interrupted time-series regression `Y_t = b0 + b1*t + b2*post + b3*time_after` with OLS and Newey-West HAC standard errors, t statistics, p-values and 95% CIs, the Durbin-Watson statistic, and counterfactual absolute and relative percentage effects at user horizons. Accepts a 0-based intervention index or a contiguous boolean `post` array. | None (pure math) |
+| 31 | `run_nonparametric_clinical_test` | Nonparametric tests. `mann_whitney` returns U, Wilcoxon W, tie-corrected z and two-sided p, the Hodges-Lehmann median shift with an asymptotic Moses 95% CI, Cliff's delta and Vargha-Delaney A. `wilcoxon_paired` returns the signed-rank V, tie-corrected z and p, the Hodges-Lehmann pseudomedian and the matched rank-biserial correlation. `fisher_2x2` returns the exact two-sided Fisher p-value and the conditional maximum-likelihood odds ratio. | None (pure math) |
 
 ### Example calls
 
@@ -181,6 +185,10 @@ Local checkout instead of npm:
 {"name":"adjust_multiple_testing_fdr","arguments":{"mode":"adjust","p_values":[0.01,0.04,0.03,0.005,0.2],"labels":["OS","PFS","ORR","AE","Subgroup"],"methods":["bonferroni","holm","hochberg","hommel","sidak","bh","by"],"alpha":0.05}}
 {"name":"build_pubmed_clinical_query","arguments":{"mesh_term":"Sepsis","design":"randomized_trial","synonyms":["septicemia"],"intervention":"early goal-directed therapy","scope":"narrow"}}
 {"name":"generate_prisma_2020_flow","arguments":{"records_databases":1200,"records_registers":80,"records_identified_total":1280,"duplicates_removed":200,"records_screened":1080,"records_excluded":900,"reports_sought":180,"reports_not_retrieved":0,"reports_assessed":180,"reports_excluded":40,"studies_included":140}}
+{"name":"evaluate_model_calibration","arguments":{"probabilities":[0.02,0.05,0.08,0.12,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9],"outcomes":[0,0,0,0,1,0,1,0,1,1,0,1,1,0,1,1,1,1,1,1],"groups":10}}
+{"name":"calculate_cluster_rct_icc","arguments":{"mode":"sample_size","outcome_type":"continuous","mean_difference":5,"sd":10,"icc":0.1,"cluster_size":20,"cv":0.3,"power":0.8}}
+{"name":"run_interrupted_time_series","arguments":{"outcomes":[100,102,101,104,103,105,107,106,108,109,110,112,118,120,119,122,123,124,126,125,127,128,130,131],"intervention_index":12,"horizons":[1,6,12]}}
+{"name":"run_nonparametric_clinical_test","arguments":{"method":"mann_whitney","x":[12,15,14,10,18,16,13,11,17,19],"y":[16,19,18,21,22,17,20,15,23,24]}}
 ```
 
 ---
@@ -271,6 +279,7 @@ The statistical engines are also available as standalone MIT-licensed CLIs, and 
 * **GRADE, multiple-imputation and multiple-testing engines**: evidence-grading, missing-data pooling and multiplicity control are research-methodology calculations only. They do not constitute medical diagnosis, patient-level treatment advice or a substitute for a systematic-review team, trial statistician or independent data-monitoring committee. No engine accepts patient identifiers or protected health information, and all outputs are for methodology, manuscript preparation and teaching.
 * **PubMed query builder**: query-string construction only. It does not retrieve full text, does not bypass publisher access controls and is not medical advice.
 * **PRISMA 2020 flow**: arithmetic and SVG rendering only. It contains no literature records, no human-subject records and no medical advice.
+* **Calibration, cluster-trial, interrupted time-series and nonparametric engines**: research-methodology calculations only. Calibration output evaluates a supplied prediction model and does not diagnose or screen. Cluster-trial output is planning arithmetic, not a substitute for a trial statistician or ethics review. Interrupted time-series output does not establish causation. Nonparametric tests report statistical associations, not clinical conclusions. No engine accepts patient identifiers or protected health information, and all outputs are for methodology, manuscript preparation and teaching.
 
 ---
 
@@ -283,7 +292,7 @@ npm run test:unit
 npm run test:e2e
 ```
 
-Layout: `bin/` (executable), `src/tools/` (27 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
+Layout: `bin/` (executable), `src/tools/` (31 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
 
 `lookup_doi_pmid` and `search_open_access` accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
 
@@ -291,7 +300,7 @@ Layout: `bin/` (executable), `src/tools/` (27 tools), `src/lib/` (data loading, 
 
 本项目是面向临床科研、医护与 AI Agent 的 MIT 开源 MCP Server + 公开结构化数据集，**免鉴权、即装即用**，Node.js >= 20，纯 ESM JavaScript，仅依赖 `@modelcontextprotocol/sdk` 与 `zod`。
 
-* **27 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分），以及两个检索与报告工具：PubMed / Europe PMC 平衡布尔检索式与 PRISMA-S 记录、PRISMA 2020 四重守恒校验与可保存矢量 SVG 流程图。
+* **31 大工具**：临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分），以及两个检索与报告工具：PubMed / Europe PMC 平衡布尔检索式与 PRISMA-S 记录、PRISMA 2020 四重守恒校验与可保存矢量 SVG 流程图，以及四个新增方法学引擎：预测模型校准（CITL、Cox 校准斜率、O/E 比值、Brier/IPA、Spiegelhalter z、Hosmer-Lemeshow、DeLong AUC、决策曲线净获益）、整群随机试验 ICC(1)（Searle n0、设计效应、Eldridge 不等簇设计效应与 CV、有效样本量、非中心 t 检验效能与样本量）、中断时间序列（分段回归、Newey-West HAC 标准误、Durbin-Watson、反事实绝对/相对效应）、非参数检验（Mann-Whitney U、Wilcoxon 符号秩、Fisher 精确检验、Hodges-Lehmann 估计、Cliff δ、Vargha-Delaney A）。
 * **8 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、7,500 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日、120 条双语临床研究术语、8 类研究设计蓝图，符合 HuggingFace Datasets / Zenodo 上传标准。
 * **合规红线**：极排班不做任何薪资计算或医院背书；极阅 / OA / DOI 不宣称 JCR、影响因子、分区或 Zotero 官方合作，不绕过付费墙；极科研时间线不含患者、病例或 PHI 字段，不宣称医疗诊断工具或官方付费智能体；三大统计引擎仅用于科研方法学计算，不构成医疗诊断、临床筛查或预后决策。
 * 官网：<https://jikeyan.cn/tools/> · 英文站：<https://global.jikeyan.cn/en/tools/> · 句型库：<https://jikeyan.cn/phrasebank/>
