@@ -78,7 +78,7 @@ test('get_academic_byok_status: all channels active with zero raw values leaked'
   for (const value of Object.values(SECRETS)) {
     assert.ok(!payload.includes(value), `secret leaked: ${value}`);
   }
-  });
+});
 
 test('get_academic_byok_status: verbose=false omits registration guidance but keeps flags', async () => {
   const { data } = await byok.run({ verbose: false }, { env: SECRETS });
