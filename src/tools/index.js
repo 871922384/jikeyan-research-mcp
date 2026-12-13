@@ -29,6 +29,11 @@ import * as evaluateModelCalibration from './evaluate-model-calibration.js';
 import * as calculateClusterRctIcc from './calculate-cluster-rct-icc.js';
 import * as runInterruptedTimeSeries from './run-interrupted-time-series.js';
 import * as runNonparametricClinicalTest from './run-nonparametric-clinical-test.js';
+import * as searchMultiSourceLiterature from './search-multi-source-literature.js';
+import * as readOaPaperFulltextSlice from './read-oa-paper-fulltext-slice.js';
+import * as exploreCitationGraph from './explore-citation-graph.js';
+import * as verifyAndAutoCite from './verify-and-auto-cite.js';
+import * as searchClinicalTrialsGov from './search-clinical-trials-gov.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -61,7 +66,12 @@ export const TOOLS = [
   evaluateModelCalibration,
   calculateClusterRctIcc,
   runInterruptedTimeSeries,
-  runNonparametricClinicalTest
+  runNonparametricClinicalTest,
+  searchMultiSourceLiterature,
+  readOaPaperFulltextSlice,
+  exploreCitationGraph,
+  verifyAndAutoCite,
+  searchClinicalTrialsGov
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

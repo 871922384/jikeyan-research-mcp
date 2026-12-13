@@ -12,7 +12,7 @@ async function withClient(fn) {
     args: [BIN],
     stderr: 'pipe'
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '1.9.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '2.0.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -31,29 +31,32 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (31) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (36) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '1.9.0');
+    assert.equal(server.version, '2.0.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 31);
+    assert.equal(tools.length, 36);
     assert.deepEqual(tools.map(t => t.name).sort(), [
       'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'build_pubmed_clinical_query',
       'calculate_cluster_rct_icc', 'calculate_sample_size', 'calculate_survival_km_logrank',
       'design_clinical_study_protocol', 'evaluate_agreement_reliability',
       'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy',
-      'evaluate_model_calibration', 'generate_clinical_table1', 'generate_prisma_2020_flow',
-      'generate_rct_randomization', 'generate_shift_cycle', 'generate_submission_timeline',
-      'get_2027_holiday_shift_calendar', 'grade_evidence_sof', 'lookup_clinical_glossary',
-      'lookup_doi_pmid', 'pool_multiple_imputation_rubin', 'recommend_clinical_stat',
-      'reporting_checklist', 'run_clinical_regression', 'run_interrupted_time_series',
-      'run_meta_analysis', 'run_network_meta_analysis', 'run_nonparametric_clinical_test',
-      'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank'
+      'evaluate_model_calibration', 'explore_citation_graph', 'generate_clinical_table1',
+      'generate_prisma_2020_flow', 'generate_rct_randomization', 'generate_shift_cycle',
+      'generate_submission_timeline', 'get_2027_holiday_shift_calendar', 'grade_evidence_sof',
+      'lookup_clinical_glossary', 'lookup_doi_pmid', 'pool_multiple_imputation_rubin',
+      'read_oa_paper_fulltext_slice', 'recommend_clinical_stat', 'reporting_checklist',
+      'run_clinical_regression', 'run_interrupted_time_series', 'run_meta_analysis',
+      'run_network_meta_analysis', 'run_nonparametric_clinical_test',
+      'search_clinical_trials_gov', 'search_multi_source_literature',
+      'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank',
+      'verify_and_auto_cite'
     ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');

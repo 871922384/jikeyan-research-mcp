@@ -1,7 +1,7 @@
 {
   "name": "jikeyan-research-mcp",
-  "version": "1.9.0",
-  "description": "Open-source, no-auth MCP server and structured datasets for clinical research: biostatistics selection, sample size, meta-analysis (DerSimonian-Laird / fixed effect), diagnostic accuracy with DCA, Kaplan-Meier / log-rank / RMST survival analysis, publication-ready Table 1 baseline characteristics with SMD and exact tests, propensity-score covariate balance with Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AUC, Zou 2004 modified Poisson robust RR), reproducible RCT randomization with SHA-256 audit digests, agreement and reliability (Cohen / weighted kappa, Gwet AC1, six ICC forms, Bland-Altman, Lin CCC, Cronbach alpha), GRADE summary-of-findings with Altman NNT intervals, Rubin and Barnard-Rubin multiple-imputation pooling with binary tipping points, seven-method p-value adjustment with R parity and Lan-DeMets group-sequential boundaries, Aalen-Johansen competing-risks CIF with the Gray (1988) test, Rücker (2012) graph-theoretical network meta-analysis with P-scores and node-splitting, prediction-model calibration (calibration-in-the-large, Cox slope, O/E, Brier, Spiegelhalter z, Hosmer-Lemeshow, DeLong AUC, decision-curve net benefit), cluster-randomised trial ICC(1) with Searle n0, design effects and noncentral-t power, interrupted time-series segmented regression with Newey-West HAC errors and counterfactual effects, nonparametric Mann-Whitney / Wilcoxon signed-rank / Fisher exact tests with Hodges-Lehmann estimates, SCI phrasebank, reporting checklists, DOI/PMID lookup, open-access search, 7,500 medical OA journals, a 120-term bilingual clinical glossary, eight study-protocol blueprints, submission timelines, nursing shift cycles and 2027 holiday calendars.",
+  "version": "2.0.0",
+  "description": "Open-source, no-auth MCP server and structured datasets for clinical research with 36 tools: multi-source literature intelligence (Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv search, legal open-access full-text slicing, citation-graph exploration, zero-hallucination citation verification and auto-citation, ClinicalTrials.gov v2 registry search), biostatistics selection, sample size, meta-analysis (DerSimonian-Laird / fixed effect), diagnostic accuracy with DCA, Kaplan-Meier / log-rank / RMST survival analysis, publication-ready Table 1 baseline characteristics with SMD and exact tests, propensity-score covariate balance with Kish ESS, Table 2 regression (OLS with VIF, logistic OR with AUC, Zou 2004 modified Poisson robust RR), reproducible RCT randomization with SHA-256 audit digests, agreement and reliability (Cohen / weighted kappa, Gwet AC1, six ICC forms, Bland-Altman, Lin CCC, Cronbach alpha), GRADE summary-of-findings with Altman NNT intervals, Rubin and Barnard-Rubin multiple-imputation pooling with binary tipping points, seven-method p-value adjustment with R parity and Lan-DeMets group-sequential boundaries, Aalen-Johansen competing-risks CIF with the Gray (1988) test, Rücker (2012) graph-theoretical network meta-analysis with P-scores and node-splitting, prediction-model calibration (calibration-in-the-large, Cox slope, O/E, Brier, Spiegelhalter z, Hosmer-Lemeshow, DeLong AUC, decision-curve net benefit), cluster-randomised trial ICC(1) with Searle n0, design effects and noncentral-t power, interrupted time-series segmented regression with Newey-West HAC errors and counterfactual effects, nonparametric Mann-Whitney / Wilcoxon signed-rank / Fisher exact tests with Hodges-Lehmann estimates, SCI phrasebank, reporting checklists, DOI/PMID lookup, open-access search, 7,500 medical OA journals, a 120-term bilingual clinical glossary, eight study-protocol blueprints, submission timelines, nursing shift cycles and 2027 holiday calendars.",
   "type": "module",
   "license": "MIT",
   "author": "Jikeyan Research MCP contributors",
@@ -154,7 +154,20 @@
     "wilcoxon",
     "hodges-lehmann",
     "cliffs-delta",
-    "fisher-exact"
+    "fisher-exact",
+    "literature-search",
+    "europe-pmc",
+    "openalex",
+    "crossref",
+    "preprint",
+    "biorxiv",
+    "medrxiv",
+    "citation-graph",
+    "citation-verification",
+    "auto-cite",
+    "clinicaltrials-gov",
+    "full-text",
+    "open-access-fulltext"
   ],
   "repository": {
     "type": "git",

@@ -172,20 +172,20 @@ test('ecosystem manifests are valid JSON and consistent with package.json', () =
   assert.equal(pkg.repository.url, 'https://github.com/871922384/jikeyan-research-mcp');
   assert.deepEqual(Object.keys(pkg.dependencies).sort(), ['@modelcontextprotocol/sdk', 'zod']);
   assert.match(pkg.scripts.test, /^node --test/);
-  for (const kw of ['mcp', 'clinical-research', 'biostatistics', 'pubmed', 'open-access', 'nursing', 'shift-schedule', 'sci-writing']) {
+  for (const kw of ['mcp', 'clinical-research', 'biostatistics', 'pubmed', 'open-access', 'nursing', 'shift-schedule', 'sci-writing', 'literature-search', 'citation-graph', 'clinicaltrials-gov']) {
     assert.ok(pkg.keywords.includes(kw), kw);
   }
   assert.equal(registry.name, 'io.github.871922384/jikeyan-research-mcp');
   assert.equal(registry.version, pkg.version);
   assert.equal(registry.packages[0].version, pkg.version);
-  assert.match(registry.description, /31 tools and 8 CC-BY-4\.0 datasets/);
+  assert.match(registry.description, /36 tools and 8 CC-BY-4\.0 datasets/);
   assert.equal(registry.packages[0].identifier, 'jikeyan-research-mcp');
   assert.equal(registry.packages[0].transport.type, 'stdio');
   assert.deepEqual(registry.packages[0].environmentVariables, []);
   assert.equal(glama.repository, 'https://github.com/871922384/jikeyan-research-mcp');
   assert.equal(glama.requiresAuth, false);
-  assert.match(glama.description, /31 tools/);
-  assert.match(read('smithery.yaml'), /31 tools/);
+  assert.match(glama.description, /36 tools/);
+  assert.match(read('smithery.yaml'), /36 tools/);
   assert.match(read('smithery.yaml'), /type: stdio/);
   assert.match(read('LICENSE'), /MIT License/);
   assert.match(read('.gitignore'), /node_modules/);

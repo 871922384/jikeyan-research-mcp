@@ -3,12 +3,20 @@ import { TOOLS } from './tools/index.js';
 import { formatToolError, formatToolResult } from './lib/response.js';
 
 export const SERVER_NAME = 'jikeyan-research-mcp';
-export const SERVER_VERSION = '1.9.0';
+export const SERVER_VERSION = '2.0.0';
 
-const NETWORK_TOOLS = new Set(['lookup_doi_pmid', 'search_open_access']);
+const NETWORK_TOOLS = new Set([
+  'lookup_doi_pmid',
+  'search_open_access',
+  'search_multi_source_literature',
+  'read_oa_paper_fulltext_slice',
+  'explore_citation_graph',
+  'verify_and_auto_cite',
+  'search_clinical_trials_gov'
+]);
 
 /**
- * Create the MCP server with all 31 tools registered.
+ * Create the MCP server with all 36 tools registered.
  * @param {{fetchImpl?: typeof globalThis.fetch}} [deps] optional fetch injection for tests
  */
 export function createServer(deps = {}) {
