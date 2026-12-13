@@ -24,7 +24,7 @@ async function withClient(fn, extraEnv = {}) {
     stderr: 'pipe',
     env: cleanEnv(extraEnv)
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '2.2.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '2.3.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -43,17 +43,17 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (41) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (44) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '2.2.0');
+    assert.equal(server.version, '2.3.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 41);
+    assert.equal(tools.length, 44);
     assert.deepEqual(tools.map(t => t.name).sort(), [
       'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'build_pubmed_clinical_query',
       'calculate_cluster_rct_icc', 'calculate_sample_size', 'calculate_survival_km_logrank',
@@ -64,19 +64,27 @@ test('MCP stdio E2E: initialize -> tools/list (41) -> tools/call (local statisti
       'generate_submission_timeline', 'get_2027_holiday_shift_calendar', 'get_academic_byok_status',
       'get_hosted_reference_check_job', 'get_hosted_tool_credits', 'grade_evidence_sof',
       'lookup_clinical_glossary', 'lookup_doi_pmid', 'pool_multiple_imputation_rubin',
+      'quote_hosted_manuscript_review',
       'quote_hosted_reference_check',
-      'read_oa_paper_fulltext_slice', 'recommend_clinical_stat', 'reporting_checklist',
-      'run_clinical_regression', 'run_hosted_reference_check', 'run_interrupted_time_series',
+      'read_oa_paper_fulltext_slice', 'recheck_hosted_manuscript_review', 'recommend_clinical_stat',
+      'reporting_checklist',
+      'run_clinical_regression', 'run_hosted_manuscript_review', 'run_hosted_reference_check',
+      'run_interrupted_time_series',
       'run_meta_analysis', 'run_network_meta_analysis', 'run_nonparametric_clinical_test',
       'search_clinical_trials_gov', 'search_multi_source_literature',
       'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank',
       'verify_and_auto_cite'
     ]);
+    const writableTools = new Set([
+      'run_hosted_reference_check',
+      'run_hosted_manuscript_review',
+      'recheck_hosted_manuscript_review'
+    ]);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
       assert.ok(Object.keys(t.inputSchema.properties).length > 0, `${t.name} missing properties`);
       assert.ok(t.description.length > 100);
-      assert.equal(t.annotations.readOnlyHint, t.name === 'run_hosted_reference_check' ? false : true, t.name);
+      assert.equal(t.annotations.readOnlyHint, writableTools.has(t.name) ? false : true, t.name);
     }
 
     // tools/call 0: optional Academic BYOK status under a key-free environment
@@ -88,21 +96,50 @@ test('MCP stdio E2E: initialize -> tools/list (41) -> tools/call (local statisti
     assert.equal(byokZero.jikeyan_tool_api_key, false);
     assert.equal(byokZero.total_channels, 8);
 
-    // tools/call 0b: all four hosted pilot tools degrade to structured guidance, with no network and no spend
+    // tools/call 0b: all seven hosted pilot tools degrade to structured guidance, with no network and no spend
     const hostedGuidance = [
       await client.callTool({ name: 'quote_hosted_reference_check', arguments: { citations: [{ doi: '10.1136/bmj.n71' }] } }),
       await client.callTool({ name: 'run_hosted_reference_check', arguments: { quote_id: 'q_2027_7f3a91', max_points: 5, confirm_spend: true } }),
       await client.callTool({ name: 'get_hosted_reference_check_job', arguments: { job_id: 'job_2027_44b2e1' } }),
-      await client.callTool({ name: 'get_hosted_tool_credits', arguments: {} })
+      await client.callTool({ name: 'get_hosted_tool_credits', arguments: {} }),
+      await client.callTool({
+        name: 'quote_hosted_manuscript_review',
+        arguments: {
+          language: 'en',
+          services: ['reader'],
+          blocks: [{ block_id: 'a1', section: 'Abstract', text: 'Exposure X reduced the event rate.' }],
+          private_upload_consent: true
+        }
+      }),
+      await client.callTool({
+        name: 'run_hosted_manuscript_review',
+        arguments: { quote_id: 'q_ms_2027_9c4e21', max_points: 280, private_upload_consent: true, confirm_spend: true }
+      }),
+      await client.callTool({ name: 'recheck_hosted_manuscript_review', arguments: { parent_job_id: 'job_ms_2027_71ab30' } })
     ];
     for (const result of hostedGuidance) {
       const guidance = structured(result);
       assert.equal(guidance.available, false);
       assert.equal(guidance.status, 'hosted_key_not_configured');
-      assert.equal(guidance.free_alternative.tool, 'verify_and_auto_cite');
-      assert.equal(guidance.free_alternative.zero_auth, true);
-      assert.match(result.content[0].text, /verify_and_auto_cite/);
+      if (guidance.offline_demo) {
+        assert.equal(guidance.offline_demo.arguments.action, 'demo');
+        assert.equal(guidance.free_zero_auth.tool_count, 37);
+        assert.match(result.content[0].text, /demo/);
+      } else {
+        assert.equal(guidance.free_alternative.tool, 'verify_and_auto_cite');
+        assert.equal(guidance.free_alternative.zero_auth, true);
+        assert.match(result.content[0].text, /verify_and_auto_cite/);
+      }
     }
+
+    // tools/call 0c: the manuscript-review demo is fully offline even without a key
+    const demo = structured(await client.callTool({
+      name: 'quote_hosted_manuscript_review', arguments: { action: 'demo' }
+    }));
+    assert.equal(demo.offline, true);
+    assert.equal(demo.network_calls, 0);
+    assert.equal(demo.synthetic_manuscript.id, 'demo-v1');
+    assert.equal(demo.example_finding.finding_id, 'F1');
 
     // tools/call 1: sample size
     const n = structured(await client.callTool({
@@ -631,7 +668,7 @@ test('MCP stdio E2E: hosted pilot key is reported as a boolean and never leaked'
   const key = 'e2e-hosted-pilot-key-4a7d19';
   await withClient(async client => {
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 41);
+    assert.equal(tools.length, 44);
     const result = await client.callTool({ name: 'get_academic_byok_status', arguments: { verbose: true } });
     const data = structured(result);
     assert.equal(data.jikeyan_tool_api_key, true);
@@ -651,5 +688,25 @@ test('MCP stdio E2E: hosted spend gate rejects a call without confirm_spend: tru
     });
     assert.equal(blocked.isError, true);
     assert.match(blocked.content[0].text, /Error|Invalid|confirm_spend/i);
+  }, { JIKEYAN_TOOL_API_KEY: 'e2e-hosted-pilot-key-4a7d19' });
+});
+
+test('MCP stdio E2E: manuscript-review consent and spend gates reject before any network call', { timeout: 30000 }, async () => {
+  const args = { quote_id: 'q_ms_2027_9c4e21', max_points: 280, private_upload_consent: true, confirm_spend: true };
+  await withClient(async client => {
+    for (const blockedArgs of [
+      { ...args, confirm_spend: false },
+      { ...args, private_upload_consent: false },
+      { quote_id: args.quote_id, max_points: 280, private_upload_consent: true }
+    ]) {
+      const blocked = await client.callTool({ name: 'run_hosted_manuscript_review', arguments: blockedArgs });
+      assert.equal(blocked.isError, true);
+      assert.match(blocked.content[0].text, /Error|Invalid|confirm_spend|consent/i);
+    }
+    const recheckBlocked = await client.callTool({
+      name: 'recheck_hosted_manuscript_review', arguments: { action: 'delete_artifact' }
+    });
+    assert.equal(recheckBlocked.isError, true);
+    assert.match(recheckBlocked.content[0].text, /artifact_id_required|Error/i);
   }, { JIKEYAN_TOOL_API_KEY: 'e2e-hosted-pilot-key-4a7d19' });
 });

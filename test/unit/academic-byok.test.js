@@ -166,7 +166,7 @@ test('search_multi_source_literature: keys, headers, Semantic Scholar and Unpayw
   assert.ok(openalexReq.includes('mailto=lab-openalex%40example.org'));
 
   const crossrefReq = headers.find(h => h.url.includes('api.crossref.org'));
-  assert.match(crossrefReq.headers['User-Agent'], /JikeyanResearchMCP\/2\.2\.0 \(mailto:lab-crossref@example\.org\)/);
+  assert.match(crossrefReq.headers['User-Agent'], /JikeyanResearchMCP\/2\.3\.0 \(mailto:lab-crossref@example\.org\)/);
 
   const s2Req = headers.find(h => h.url.includes('api.semanticscholar.org'));
   assert.equal(s2Req.headers['x-api-key'], 'test-s2-key-789');
@@ -340,7 +340,7 @@ test('lookup_doi_pmid: Crossref polite-pool User-Agent is applied only when CROS
     return jsonResponse(EPMC_FIXTURE);
   };
   await lookup.run({ identifier: '10.1136/bmj.n71' }, { fetchImpl, env: SECRETS });
-  assert.match(uas.find(Boolean), /JikeyanResearchMCP\/2\.2\.0 \(mailto:lab-crossref@example\.org\)/);
+  assert.match(uas.find(Boolean), /JikeyanResearchMCP\/2\.3\.0 \(mailto:lab-crossref@example\.org\)/);
 
   const baseUas = [];
   await lookup.run({ identifier: '10.1136/bmj.n71' }, {

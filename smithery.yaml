@@ -3,7 +3,7 @@ startCommand:
   configSchema:
     type: object
     title: Jikeyan Research MCP
-    description: No configuration or credentials are required for any of the 41 tools or 8 bundled CC-BY-4.0 datasets. Optional free Academic BYOK keys stay in the local process environment and unlock higher throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal OA resolution. The hosted tool pilot is explicit opt-in; without its key every hosted tool returns free zero-auth guidance.
+    description: No configuration or credentials are required for any of the 44 tools or 8 bundled CC-BY-4.0 datasets. Optional free Academic BYOK keys stay in the local process environment and unlock higher throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal OA resolution. The hosted tool pilot is explicit opt-in; without its key every hosted tool returns free zero-auth guidance. Seven optional hosted tools cover reference checks and the manuscript-review pilot, including a fully offline synthetic demo and explicit consent and spend gates.
     properties:
       openalexApiKey:
         type: string

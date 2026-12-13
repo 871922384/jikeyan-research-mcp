@@ -39,6 +39,9 @@ import * as quoteHostedReferenceCheck from './quote-hosted-reference-check.js';
 import * as runHostedReferenceCheck from './run-hosted-reference-check.js';
 import * as getHostedReferenceCheckJob from './get-hosted-reference-check-job.js';
 import * as getHostedToolCredits from './get-hosted-tool-credits.js';
+import * as quoteHostedManuscriptReview from './quote-hosted-manuscript-review.js';
+import * as runHostedManuscriptReview from './run-hosted-manuscript-review.js';
+import * as recheckHostedManuscriptReview from './recheck-hosted-manuscript-review.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -81,7 +84,10 @@ export const TOOLS = [
   quoteHostedReferenceCheck,
   runHostedReferenceCheck,
   getHostedReferenceCheckJob,
-  getHostedToolCredits
+  getHostedToolCredits,
+  quoteHostedManuscriptReview,
+  runHostedManuscriptReview,
+  recheckHostedManuscriptReview
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

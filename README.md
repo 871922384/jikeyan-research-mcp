@@ -2,7 +2,7 @@
 
 An **MIT-licensed, no-authentication, install-and-run MCP server** plus **eight open structured datasets** for clinical researchers, clinicians, nurses and AI agents.
 
-41 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). **No API keys, no telemetry, no account, no `.env` required** — every tool works zero-auth out of the box. Optional **Academic BYOK** lets you bring your own free academic API keys from local environment variables for up to 10× throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal open-access resolution. An explicit-opt-in **Jikeyan Hosted Tool API** pilot adds four paid-pilot tools that stay dormant until you set `JIKEYAN_TOOL_API_KEY`.
+44 production-quality MCP tools, pure ESM JavaScript, Node.js >= 20, only two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`). **No API keys, no telemetry, no account, no `.env` required** — every tool works zero-auth out of the box. Optional **Academic BYOK** lets you bring your own free academic API keys from local environment variables for up to 10× throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal open-access resolution. An explicit-opt-in **Jikeyan Hosted Tool API** pilot adds seven paid-pilot tools (four reference-check plus three manuscript-review) that stay dormant until you set `JIKEYAN_TOOL_API_KEY`.
 
 ```bash
 npm install
@@ -27,7 +27,7 @@ Every tool returns **structured JSON** (`structuredContent` plus a JSON text blo
 
 You can inspect this server on [Glama (`jikeyan-research-mcp`)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp) before installing it locally:
 
-- Browse all 41 tool definitions and inspect the Tool Definition Quality Score (TDQS)
+- Browse all 44 tool definitions and inspect the Tool Definition Quality Score (TDQS)
 - Test the server online directly in your browser using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 [![jikeyan-research-mcp MCP server](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp/badge)](https://glama.ai/mcp/servers/871922384/jikeyan-research-mcp)
@@ -133,7 +133,7 @@ The server is **100% zero-auth by default**: every tool, dataset and test works 
 | `NCBI_EMAIL` | Contact e-mail sent alongside NCBI E-utilities requests | <https://www.ncbi.nlm.nih.gov/account/settings/> |
 | `SEMANTIC_SCHOLAR_API_KEY` | Adds the Semantic Scholar Graph API source with **TLDR summaries and citation counts** (`x-api-key` header) | <https://www.semanticscholar.org/product/api#api-key-form> |
 | `UNPAYWALL_EMAIL` | Enables **Unpaywall v2** legal open-access PDF/landing-page resolution for DOIs | <https://unpaywall.org/products/api> |
-| `CROSSREF_MAILTO` | Upgrades the Crossref `User-Agent` to the polite pool `JikeyanResearchMCP/2.2.0 (mailto:...)` | <https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/> |
+| `CROSSREF_MAILTO` | Upgrades the Crossref `User-Agent` to the polite pool `JikeyanResearchMCP/2.3.0 (mailto:...)` | <https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/> |
 
 Add only the keys you want to your MCP client configuration:
 
@@ -160,12 +160,14 @@ Then ask your agent to call **`get_academic_byok_status`** — a zero-network di
 
 ## Optional Jikeyan Hosted Tool API pilot (explicit opt-in)
 
-Four hosted tools are **off by default** and never contact the network unless you set `JIKEYAN_TOOL_API_KEY`. They talk to the Jikeyan Hosted Tool API (`JIKEYAN_API_BASE_URL`, default `https://api.jikeyan.cn`) and are the only tools that can spend prepaid points.
+Seven hosted tools are **off by default** and never contact the network unless you set `JIKEYAN_TOOL_API_KEY`. They talk to the Jikeyan Hosted Tool API (`JIKEYAN_API_BASE_URL`, default `https://api.jikeyan.cn`) and are the only tools that can spend prepaid points.
 
 | Environment variable | What it unlocks |
 | --- | --- |
 | `JIKEYAN_TOOL_API_KEY` | Opts in to the hosted pilot; sent only as an `Authorization` header, never in a URL |
 | `JIKEYAN_API_BASE_URL` | Optional API origin override (default `https://api.jikeyan.cn`) |
+
+### Reference-check tools
 
 | Tool | Cost | What it does |
 | --- | --- | --- |
@@ -174,22 +176,30 @@ Four hosted tools are **off by default** and never contact the network unless yo
 | `get_hosted_reference_check_job` | **Free** | Reads job status, numeric progress, points spent, per-reference results and the CSV/JSON evidence links |
 | `get_hosted_tool_credits` | **Free** | Reads available, frozen and total points plus the per-key limits |
 
-With `JIKEYAN_TOOL_API_KEY` unset, all four tools return a structured, non-error guidance block that points at the free zero-auth `verify_and_auto_cite` tool instead of failing. The key is never stored, logged, embedded in a URL or echoed in a response or error message.
+### Manuscript-review pilot tools
+
+| Tool | Cost | What it does |
+| --- | --- | --- |
+| `quote_hosted_manuscript_review` | **Free** | Validates language (6,000 English words / 10,000 Chinese characters / 30 pages), section coverage and upload consent locally, then returns `quote_id`, `artifact_id`, `input_hash`, per-service `allocation`, `max_points` and `expires_at` for one service (reader 20, voice 50, reporting 70, blind_review 180) or the preflight bundle (280 points). `action: "demo"` returns the offline `demo-v1` manuscript and `F1` finding example with no key and no network |
+| `run_hosted_manuscript_review` | Points | Starts a review job behind four gates: an explicit `quote_id`, a `max_points` ceiling, `private_upload_consent: true` and `confirm_spend: true`, with an automatic UUID `Idempotency-Key` for safe retries |
+| `recheck_hosted_manuscript_review` | Free / Points | Compares a revised manuscript with its parent job; omitting `confirm_spend` keeps the free retention-window diff, while `confirm_spend: true` buys the paid targeted recheck. `action: "delete_artifact"` deletes the retained artifact |
+
+With `JIKEYAN_TOOL_API_KEY` unset, all seven tools return a structured, non-error guidance block instead of failing: the four reference-check tools point at the free zero-auth `verify_and_auto_cite` tool, and the three manuscript-review tools point at the key-free offline demo plus the 37 zero-auth tools. The key is never stored, logged, embedded in a URL or echoed in a response or error message, and manuscript text is never placed in a URL or an error log.
 
 ---
 
 ## Four pillars
 
-All **41 tools** are organised into four pillars, so an agent can route a clinical-research task to the right engine:
+All **44 tools** are organised into four pillars, so an agent can route a clinical-research task to the right engine:
 
-1. **Literature & Clinical Trials Intelligence** (10 tools, including 4 opt-in hosted tools) — multi-source zero-auth search across Europe PMC, OpenAlex, Crossref and bioRxiv/medRxiv with DOI/title deduplication; legal open-access full-text section slicing; OpenAlex citation-graph exploration; zero-hallucination citation verification and auto-citation; ClinicalTrials.gov v2 registry search; and a zero-network Academic BYOK status diagnostic.
+1. **Literature & Clinical Trials Intelligence** (13 tools, including 7 opt-in hosted tools) — multi-source zero-auth search across Europe PMC, OpenAlex, Crossref and bioRxiv/medRxiv with DOI/title deduplication; legal open-access full-text section slicing; OpenAlex citation-graph exploration; zero-hallucination citation verification and auto-citation; ClinicalTrials.gov v2 registry search; and a zero-network Academic BYOK status diagnostic.
 2. **R-Verified Clinical Biostatistics** (19 tools) — method selection, sample size, meta-analysis, diagnostic accuracy with DCA, survival analysis, Table 1, propensity-score balance, Table 2 regression, randomization, agreement/reliability, GRADE, multiple imputation, multiplicity control, competing risks, network meta-analysis, calibration, cluster-RCT ICC, interrupted time series and nonparametric tests.
 3. **Systematic Review & Reporting Checklists** (9 tools) — PubMed/Europe PMC query builder, PRISMA 2020 flow diagram, CONSORT/STROBE/PRISMA/TRIPOD/CARE/STARD checklists, bilingual SCI phrasebank, DOI/PMID lookup, open-access search, protocol blueprints, submission timelines and the bilingual clinical glossary.
 4. **Global Shift Scheduling** (3 tools) — 1–31 day rotas, 2027 holiday overlay calendars and offline search of 7,500 medical OA journals around the same researcher workflow.
 
 ---
 
-## The 41 tools
+## The 44 tools
 
 | # | Tool | What it does | Network |
 | --- | --- | --- | --- |
@@ -234,6 +244,9 @@ All **41 tools** are organised into four pillars, so an agent can route a clinic
 | 39 | `run_hosted_reference_check` | Start a hosted reference-check job under a mandatory spend gate (`quote_id` + `max_points` + `confirm_spend: true`) with an automatic UUID `Idempotency-Key` for safe retries. | Opt-in hosted API |
 | 40 | `get_hosted_reference_check_job` | Free read of job status, numeric progress, points spent, per-reference results and CSV/JSON evidence links. | Opt-in hosted API |
 | 41 | `get_hosted_tool_credits` | Free read of available, frozen and total points plus the per-key limits. | Opt-in hosted API |
+| 42 | `quote_hosted_manuscript_review` | Free manuscript-review quote: local language, length (6,000 EN words / 10,000 ZH characters / 30 pages), section-coverage and consent validation, then `quote_id`, `artifact_id`, `input_hash`, `allocation`, `max_points` and `expires_at` for a single service or the 280-point preflight bundle. `action: "demo"` returns the offline `demo-v1` + `F1` example with no key and no network. | Opt-in hosted API |
+| 43 | `run_hosted_manuscript_review` | Start a manuscript-review job behind `quote_id`, `max_points`, `private_upload_consent: true` and `confirm_spend: true`, with an automatic UUID `Idempotency-Key`; manuscript text is referenced, not retransmitted. | Opt-in hosted API |
+| 44 | `recheck_hosted_manuscript_review` | Free retention-window diff by default, paid targeted recheck with `confirm_spend: true`, or `action: "delete_artifact"` to delete the retained manuscript and report. | Opt-in hosted API |
 
 ### Example calls
 
@@ -277,6 +290,10 @@ All **41 tools** are organised into four pillars, so an agent can route a clinic
 {"name":"run_hosted_reference_check","arguments":{"quote_id":"q_2027_7f3a91","max_points":12,"confirm_spend":true}}
 {"name":"get_hosted_reference_check_job","arguments":{"job_id":"job_2027_44b2e1"}}
 {"name":"get_hosted_tool_credits","arguments":{"verbose":true}}
+{"name":"quote_hosted_manuscript_review","arguments":{"action":"demo"}}
+{"name":"quote_hosted_manuscript_review","arguments":{"language":"en","services":["preflight"],"blocks":[{"block_id":"a1","section":"Abstract","text":"Exposure X reduced the event rate."},{"block_id":"m1","section":"Methods","text":"We conducted a retrospective cohort study."},{"block_id":"r1","section":"Results","text":"There were 12 events among 100 exposed and 18 among 100 unexposed participants."},{"block_id":"d1","section":"Discussion","text":"It is worth noting that exposure X prevented these events."}],"private_upload_consent":true}}
+{"name":"run_hosted_manuscript_review","arguments":{"quote_id":"q_ms_2027_9c4e21","max_points":280,"private_upload_consent":true,"confirm_spend":true}}
+{"name":"recheck_hosted_manuscript_review","arguments":{"parent_job_id":"job_ms_2027_71ab30","language":"en","blocks":[{"block_id":"a1","section":"Abstract","text":"Exposure X was associated with a lower observed event rate."}],"confirm_spend":false}}
 ```
 
 ---
@@ -393,7 +410,7 @@ Every contribution is reviewed for correctness, offline-testability and the comp
 * **Calibration, cluster-trial, interrupted time-series and nonparametric engines**: research-methodology calculations only. Calibration output evaluates a supplied prediction model and does not diagnose or screen. Cluster-trial output is planning arithmetic, not a substitute for a trial statistician or ethics review. Interrupted time-series output does not establish causation. Nonparametric tests report statistical associations, not clinical conclusions. No engine accepts patient identifiers or protected health information, and all outputs are for methodology, manuscript preparation and teaching.
 * **Literature and clinical-trial intelligence (v2.0.0)**: legal public no-auth metadata and open-access APIs only (Europe PMC, OpenAlex, Crossref, ClinicalTrials.gov v2). Open-access full text is read only from the Europe PMC open-access subset under the article licence; no paywall or publisher access-control circumvention, no full-text redistribution beyond that licence, and no JCR, impact factor, quartile or ranking claims. Citation counts are reported exactly as supplied by OpenAlex or Europe PMC. Citation verification never invents identifiers: only DOIs/PMIDs returned by an upstream API are reported, and final references must still be checked in the target journal format. ClinicalTrials.gov output is registry metadata for research planning, not medical advice, not an individual eligibility determination, and not a substitute for the official protocol or a clinician.
 * **Optional Academic BYOK (v2.1.0, extended in v2.2.0)**: the seven BYOK channels are strictly optional local environment variables. Key values and e-mail addresses are never stored, logged, echoed or returned by any tool, error message or diagnostic; only boolean `configured` flags are exposed. No credential is bundled with this repository, no key is required for any tool, and no user secret is transmitted to Jikeyan servers. Unpaywall and Semantic Scholar results remain legal open-access metadata and citation signals only, with no paywall bypass and no ranking or metric claims.
-* **Jikeyan Hosted Tool API pilot (v2.2.0)**: explicit opt-in and prepaid-point billing only. Quoting, job reads and balance reads are free; only `run_hosted_reference_check` spends points, and only behind a `quote_id`, a caller-supplied `max_points` ceiling and `confirm_spend: true`, with an automatic `Idempotency-Key` so retries cannot double-charge. The key is never stored, logged, placed in a URL or returned. Hosted evidence does not relax the no-paywall and no-metric-claims boundaries above, and every reference must still be re-checked in the target journal format.
+* **Jikeyan Hosted Tool API pilot (v2.2.0, extended in v2.3.0)**: explicit opt-in and prepaid-point billing only. Quoting, job reads and balance reads are free; only `run_hosted_reference_check` and `run_hosted_manuscript_review` spend points, and only behind a `quote_id`, a caller-supplied `max_points` ceiling and `confirm_spend: true`, with an automatic `Idempotency-Key` so retries cannot double-charge. The manuscript-review pilot additionally requires `private_upload_consent: true` before any manuscript text is uploaded, keeps manuscript text out of URLs and error logs, and supports an offline synthetic demo with no key and no network. The key is never stored, logged, placed in a URL or returned. Hosted evidence does not relax the no-paywall and no-metric-claims boundaries above, and every reference must still be re-checked in the target journal format.
 
 ---
 
@@ -406,18 +423,18 @@ npm run test:unit
 npm run test:e2e
 ```
 
-Layout: `bin/` (executable), `src/tools/` (41 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, literature parsing, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
+Layout: `bin/` (executable), `src/tools/` (44 tools), `src/lib/` (data loading, AS241 probit, ICS, links, HTTP, response formatting, literature parsing, GRADE, Rubin, multiple testing, competing risks, graph-theoretical network meta-analysis), `src/server.js` (McpServer), `datasets/`, `test/`.
 
-`lookup_doi_pmid`, `search_open_access`, `search_multi_source_literature`, `read_oa_paper_fulltext_slice`, `explore_citation_graph`, `verify_and_auto_cite`, `search_clinical_trials_gov` and the four hosted pilot tools accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
+`lookup_doi_pmid`, `search_open_access`, `search_multi_source_literature`, `read_oa_paper_fulltext_slice`, `explore_citation_graph`, `verify_and_auto_cite`, `search_clinical_trials_gov` and the seven hosted pilot tools accept an injected `fetch` implementation in their `run(params, deps)` signature, so unit tests never need network access.
 
 ## 中文说明
 
 本项目是面向临床科研、医护与 AI Agent 的 MIT 开源 MCP Server + 公开结构化数据集，**免鉴权、即装即用**，Node.js >= 20，纯 ESM JavaScript，仅依赖 `@modelcontextprotocol/sdk` 与 `zod`。
 
-* **41 大工具**：**文献与临床试验情报（10 个，含 4 个可选托管工具）**、可选 Academic BYOK 状态诊断（`get_academic_byok_status`）——Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv 四源零鉴权检索（DOI/标题去重、来源合并、年份/OA/研究设计筛选）、合法 OA 全文分节切片（JATS XML → 结构化章节 + offset/max_chars 分页）、OpenAlex 引文网络探索（逐年被引、参考文献、施引文献、相关文献）、零幻觉引文核验与自动引用（DOI/PMID/标题/年份逐字段比对，Vancouver/APA 7/GB-T 7714/BibTeX）、ClinicalTrials.gov v2 注册库检索；临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分），以及两个检索与报告工具：PubMed / Europe PMC 平衡布尔检索式与 PRISMA-S 记录、PRISMA 2020 四重守恒校验与可保存矢量 SVG 流程图，以及四个方法学引擎：预测模型校准（CITL、Cox 校准斜率、O/E 比值、Brier/IPA、Spiegelhalter z、Hosmer-Lemeshow、DeLong AUC、决策曲线净获益）、整群随机试验 ICC(1)（Searle n0、设计效应、Eldridge 不等簇设计效应与 CV、有效样本量、非中心 t 检验效能与样本量）、中断时间序列（分段回归、Newey-West HAC 标准误、Durbin-Watson、反事实绝对/相对效应）、非参数检验（Mann-Whitney U、Wilcoxon 符号秩、Fisher 精确检验、Hodges-Lehmann 估计、Cliff δ、Vargha-Delaney A）。全部 41 个工具按四大支柱组织：文献与临床试验情报、R 验证临床生物统计、系统综述与报告规范、全球排班。
+* **44 大工具**：**文献与临床试验情报（13 个，含 7 个可选托管工具）**、可选 Academic BYOK 状态诊断（`get_academic_byok_status`）——Europe PMC + OpenAlex + Crossref + bioRxiv/medRxiv 四源零鉴权检索（DOI/标题去重、来源合并、年份/OA/研究设计筛选）、合法 OA 全文分节切片（JATS XML → 结构化章节 + offset/max_chars 分页）、OpenAlex 引文网络探索（逐年被引、参考文献、施引文献、相关文献）、零幻觉引文核验与自动引用（DOI/PMID/标题/年份逐字段比对，Vancouver/APA 7/GB-T 7714/BibTeX）、ClinicalTrials.gov v2 注册库检索；临床统计方法选型、纯数学样本量计算、中英双语 SCI 写作句型库、国际报告规范核对清单、DOI/PMID 题录查询、合法开放获取检索、投稿推进时间线、1–31 天倒班排班（含标准 `.ics` 日历与一键导入链接）、7,500 本医学 OA 期刊离线检索、12 国 2027 法定节假日叠加倒班日历、120 条中英双语临床研究术语速查、8 类临床研究设计方案骨架生成，以及五大临床生物统计计算引擎：Meta 分析（DL/FE、Q/I²/τ²、预测区间、Egger）、诊断准确性与 DCA（Sens/Spec/PPV/NPV、LR、DOR、κ、净获益）、生存分析（KM + Greenwood log-log CI + Log-Rank + RMST）、Table 1 基线表（Mean±SD / Median [Q1,Q3]、Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / χ² / Fisher、SMD、Markdown + LaTeX booktabs）、PSM 协变量平衡（SMD、方差比、Kish ESS、加权前后对比），三大高精度临床计算引擎：Table 2 回归（OLS + VIF、Logistic OR + AUC、Zou 2004 改良 Poisson + HC1 稳健 RR）、可复现 RCT 随机化（简单/区组/分层区组、SHA-256 防篡改摘要、CONSORT 草稿）、一致性/信度评估（Cohen/加权 κ、Gwet AC1、6 型 ICC、Bland-Altman + Lin CCC、Cronbach α），以及三个方法学引擎：GRADE 证据分级与 SoF（OR/RR/HR → 每千人假定风险与对应风险、ARD、Altman 1998 NNTB/NNTH 区间、5 项降级 + 3 项升级、Markdown/LaTeX）、多重插补 Rubin 合并（Rubin 1987 + Barnard-Rubin 1999 df、RIV/λ/FMI、二元 tipping-point 5×5 网格）、多重检验与成组序贯（7 法 p 值校正与 R `stats::p.adjust()` 逐位对齐、O'Brien-Fleming/Pocock/HSD α 消耗与精确递推边界），以及两个高精度方法学引擎：竞争风险（Aalen-Johansen CIF、Aalen 影响函数标准误与 log-log 95% CI、1 - KM 高估偏倚、Gray 1988 K 组检验）与网状 Meta 分析（Rücker 2012 图论实现、多臂试验伪逆降权、广义 DerSimonian-Laird τ²、全两两 League Table、Rücker & Schwarzer 2015 P-score、闭合环节点拆分），以及两个检索与报告工具：PubMed / Europe PMC 平衡布尔检索式与 PRISMA-S 记录、PRISMA 2020 四重守恒校验与可保存矢量 SVG 流程图，以及四个方法学引擎：预测模型校准（CITL、Cox 校准斜率、O/E 比值、Brier/IPA、Spiegelhalter z、Hosmer-Lemeshow、DeLong AUC、决策曲线净获益）、整群随机试验 ICC(1)（Searle n0、设计效应、Eldridge 不等簇设计效应与 CV、有效样本量、非中心 t 检验效能与样本量）、中断时间序列（分段回归、Newey-West HAC 标准误、Durbin-Watson、反事实绝对/相对效应）、非参数检验（Mann-Whitney U、Wilcoxon 符号秩、Fisher 精确检验、Hodges-Lehmann 估计、Cliff δ、Vargha-Delaney A）。全部 44 个工具按四大支柱组织：文献与临床试验情报、R 验证临床生物统计、系统综述与报告规范、全球排班。
 * **8 套数据集**（CC-BY-4.0）：128 条双语句型（JSONL + CSV）、49 条统计决策规则、6 项规范共 204 条核对条目、21 套全球轮班模板、7,500 本 DOAJ + OpenAlex 医学 OA 期刊索引、12 国 141 个 2027 法定节假日、120 条双语临床研究术语、8 类研究设计蓝图，符合 HuggingFace Datasets / Zenodo 上传标准。
-* **可选 Academic BYOK（v2.1.0，纯本地、零中心密钥）**：7 个可选渠道全部免费且严格可选——`OPENALEX_API_KEY` / `OPENALEX_MAILTO`、`NCBI_API_KEY` / `NCBI_EMAIL`、`SEMANTIC_SCHOLAR_API_KEY`（新增 Semantic Scholar 并行检索与 TLDR/被引增强）、`UNPAYWALL_EMAIL`（Unpaywall v2 合法 OA 链接与全文回退）、`CROSSREF_MAILTO`（Crossref polite pool），最高可解锁约 10 倍吞吐。所有密钥只从本地进程环境读取，不落盘、不写日志、不回显、不上传极科研服务器；工具响应仅暴露布尔 `configured` 标志。新增零网络诊断工具 `get_academic_byok_status`，一次调用即可告知哪些渠道已激活、当前速率档位与官方免费注册链接。不配置任何变量时，全部 41 个工具保持 100% 零鉴权可用。
-* **4 个可选托管工具（v2.2.0，显式选择加入）**：设置 `JIKEYAN_TOOL_API_KEY` 后才启用，默认完全关闭且不发起任何网络请求——`quote_hosted_reference_check`（免费报价试算，返回 `quote_id`/`checkable_count`/`duplicate_count`/`max_points`/`expires_at`，消耗 0 积分）、`run_hosted_reference_check`（必须同时携带 `quote_id`、`max_points` 与 `confirm_spend: true` 才可扣点，自动附加 UUID `Idempotency-Key` 防重复扣费）、`get_hosted_reference_check_job`（免费读取任务进度与 CSV/JSON 证据）、`get_hosted_tool_credits`（免费读取可用/冻结/总积分与配额）。未配置密钥时四个工具均不报错，而是返回结构化指引并推荐免费的零鉴权 `verify_and_auto_cite`；密钥只从本地环境读取，仅经 `Authorization` 头传输，绝不写入 URL、日志或任何响应。
+* **可选 Academic BYOK（v2.1.0，纯本地、零中心密钥）**：7 个可选渠道全部免费且严格可选——`OPENALEX_API_KEY` / `OPENALEX_MAILTO`、`NCBI_API_KEY` / `NCBI_EMAIL`、`SEMANTIC_SCHOLAR_API_KEY`（新增 Semantic Scholar 并行检索与 TLDR/被引增强）、`UNPAYWALL_EMAIL`（Unpaywall v2 合法 OA 链接与全文回退）、`CROSSREF_MAILTO`（Crossref polite pool），最高可解锁约 10 倍吞吐。所有密钥只从本地进程环境读取，不落盘、不写日志、不回显、不上传极科研服务器；工具响应仅暴露布尔 `configured` 标志。新增零网络诊断工具 `get_academic_byok_status`，一次调用即可告知哪些渠道已激活、当前速率档位与官方免费注册链接。不配置任何变量时，全部 44 个工具保持 100% 零鉴权可用。
+* **7 个可选托管工具（v2.2.0 起 4 个引文核验，v2.3.0 新增 3 个整稿审查，显式选择加入）**：设置 `JIKEYAN_TOOL_API_KEY` 后才启用，默认完全关闭且不发起任何网络请求——引文核验侧包括 `quote_hosted_reference_check`（免费报价试算，消耗 0 积分）、`run_hosted_reference_check`（必须同时携带 `quote_id`、`max_points` 与 `confirm_spend: true` 才可扣点，自动附加 UUID `Idempotency-Key` 防重复扣费）、`get_hosted_reference_check_job`（免费读取任务进度与 CSV/JSON 证据）、`get_hosted_tool_credits`（免费读取可用/冻结/总积分与配额）；整稿审查侧包括 `quote_hosted_manuscript_review`（本地校验语言、6,000 英文词 / 10,000 中文字 / 30 页长度、章节覆盖与上传同意，返回 `quote_id`/`artifact_id`/`input_hash`/分项 `allocation`/`max_points`/`expires_at`，支持单项 reader 20、voice 50、reporting 70、blind_review 180 或 280 点 preflight 组合包；`action: "demo"` 无需密钥、零网络返回离线 `demo-v1` 与 `F1` 示例）、`run_hosted_manuscript_review`（必须同时满足 `quote_id`、`max_points`、`private_upload_consent: true` 与 `confirm_spend: true` 四道闸门才发起网络请求，自动附加 UUID `Idempotency-Key`）、`recheck_hosted_manuscript_review`（默认免费比对保留期内两版差异，`confirm_spend: true` 才购买定向复核，`action: "delete_artifact"` 可删除保留稿件与报告）。未配置密钥时七个工具均不报错，而是返回结构化指引：引文核验指向免费的零鉴权 `verify_and_auto_cite`，整稿审查指向零密钥离线 demo 与 37 个免费零鉴权工具；密钥只从本地环境读取，仅经 `Authorization` 头传输，绝不写入 URL、日志或任何响应，稿件正文也绝不进入 URL 或错误日志。
 * **社区协作**：项目以 MIT 协议开源，欢迎全球研究者、临床医生、统计与图书情报人员、译者与开发者通过 GitHub Issues 与 Pull Requests 贡献新工具/新数据源、翻译与文档、基准测试与离线 fixture、方法学与合规审查、缺陷报告；也可通过官网 <https://global.jikeyan.cn/en/tools/> 或 <https://jikeyan.cn/tools/> 反馈。详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 * **合规红线**：极排班不做任何薪资计算或医院背书；极阅 / OA / DOI 不宣称 JCR、影响因子、分区或 Zotero 官方合作，不绕过付费墙；文献情报工具仅访问公开免鉴权 API（Europe PMC、OpenAlex、Crossref、ClinicalTrials.gov），合法 OA 全文严格遵守文章许可，引文核验不虚构 DOI/PMID，ClinicalTrials.gov 结果仅为注册库元数据、不构成医疗建议或个体入组判断；极科研时间线不含患者、病例或 PHI 字段，不宣称医疗诊断工具或官方付费智能体；三大统计引擎仅用于科研方法学计算，不构成医疗诊断、临床筛查或预后决策。
 * 官网：<https://jikeyan.cn/tools/> · 英文站：<https://global.jikeyan.cn/en/tools/> · 句型库：<https://jikeyan.cn/phrasebank/>
