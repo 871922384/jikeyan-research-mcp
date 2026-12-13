@@ -178,21 +178,24 @@ test('ecosystem manifests are valid JSON and consistent with package.json', () =
   assert.equal(registry.name, 'io.github.871922384/jikeyan-research-mcp');
   assert.equal(registry.version, pkg.version);
   assert.equal(registry.packages[0].version, pkg.version);
-  assert.match(registry.description, /37 tools and 8 CC-BY-4\.0 datasets/);
+  assert.match(registry.description, /41 tools and 8 CC-BY-4\.0 datasets/);
   assert.equal(registry.packages[0].identifier, 'jikeyan-research-mcp');
   assert.equal(registry.packages[0].transport.type, 'stdio');
   const envVars = registry.packages[0].environmentVariables;
-  assert.equal(envVars.length, 7);
+  assert.equal(envVars.length, 9);
   assert.deepEqual(envVars.map(v => v.name), [
     'OPENALEX_API_KEY', 'OPENALEX_MAILTO', 'NCBI_API_KEY', 'NCBI_EMAIL',
-    'SEMANTIC_SCHOLAR_API_KEY', 'UNPAYWALL_EMAIL', 'CROSSREF_MAILTO'
+    'SEMANTIC_SCHOLAR_API_KEY', 'UNPAYWALL_EMAIL', 'CROSSREF_MAILTO',
+    'JIKEYAN_TOOL_API_KEY', 'JIKEYAN_API_BASE_URL'
   ]);
-  assert.ok(envVars.every(v => v.isRequired === false && v.isSecret === true));
-  assert.equal(pkg.version, '2.1.0');
+  assert.ok(envVars.every(v => v.isRequired === false));
+  assert.ok(envVars.filter(v => v.name !== 'JIKEYAN_API_BASE_URL').every(v => v.isSecret === true));
+  assert.equal(envVars.find(v => v.name === 'JIKEYAN_API_BASE_URL').isSecret, false);
+  assert.equal(pkg.version, '2.2.0');
   assert.equal(glama.repository, 'https://github.com/871922384/jikeyan-research-mcp');
   assert.equal(glama.requiresAuth, false);
-  assert.match(glama.description, /37 tools/);
-  assert.match(read('smithery.yaml'), /37 tools/);
+  assert.match(glama.description, /41 tools/);
+  assert.match(read('smithery.yaml'), /41 tools/);
   assert.match(read('smithery.yaml'), /type: stdio/);
   assert.match(read('LICENSE'), /MIT License/);
   assert.match(read('.gitignore'), /node_modules/);

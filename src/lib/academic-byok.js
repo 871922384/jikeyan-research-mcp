@@ -10,7 +10,7 @@
 /** Public polite-pool fallback used when no OpenAlex mailto is configured. */
 export const DEFAULT_POLITE_MAILTO = 'rex@jikeyan.cn';
 
-export const VERSION = '2.1.0';
+export const VERSION = '2.2.0';
 
 export const BYOK_CHANNELS = [
   {
@@ -144,7 +144,7 @@ export function ncbiUrl(url, cfg) {
 /** Crossref headers: the polite pool User-Agent appears only when configured. */
 export function crossrefHeaders(cfg) {
   return cfg?.crossrefMailto
-    ? { 'User-Agent': `JikeyanResearchMCP/2.1.0 (mailto:${cfg.crossrefMailto})` }
+    ? { 'User-Agent': `JikeyanResearchMCP/2.2.0 (mailto:${cfg.crossrefMailto})` }
     : {};
 }
 

@@ -44,7 +44,7 @@ Requirements: Node.js >= 20 (CI runs 20, 22 and 24), pure ESM, only two runtime 
 
 ## Adding an optional Academic BYOK channel
 
-* Read configuration through `src/lib/academic-byok.js`; do not read `process.env` directly in a tool, and support an injected `deps.env` in tests.
+* Read configuration through `src/lib/academic-byok.js` (academic BYOK) or `src/lib/hosted-tools.js` (opt-in hosted pilot); do not read `process.env` directly in a tool, and support an injected `deps.env` in tests.
 * Pass secrets in headers (`x-api-key`) or query parameters exactly where the provider expects them.
 * Redact credential-bearing URLs with `redactUrl` and free-text errors with `redactSecrets` before anything reaches a response.
 * Never place key material in `public_apis`, `sources_queried`, logs or Markdown.

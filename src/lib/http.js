@@ -1,17 +1,23 @@
 const USER_AGENT = 'jikeyan-research-mcp/1.0 (open-source MCP metadata lookup)';
 
 /**
- * Fetch JSON from a public, no-auth academic API.
+ * Fetch JSON from a public, no-auth academic API or the optional hosted tool API.
  * The fetch implementation is injectable so that unit tests never need network.
  * @param {string} url
- * @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number, headers?: Record<string,string>}} [opts]
+ * @param {{fetchImpl?: typeof globalThis.fetch, timeoutMs?: number, headers?: Record<string,string>, method?: string, body?: unknown}} [opts]
  */
-export async function fetchJson(url, { fetchImpl = globalThis.fetch, timeoutMs = 15000, headers = {} } = {}) {
+export async function fetchJson(url, { fetchImpl = globalThis.fetch, timeoutMs = 15000, headers = {}, method = 'GET', body } = {}) {
   if (typeof fetchImpl !== 'function') throw new Error('No fetch implementation available');
-  const response = await fetchImpl(url, {
+  const init = {
+    method,
     headers: { Accept: 'application/json', 'User-Agent': USER_AGENT, ...headers },
     signal: AbortSignal.timeout(timeoutMs)
-  });
+  };
+  if (body !== undefined) {
+    init.headers = { ...init.headers, 'Content-Type': 'application/json' };
+    init.body = JSON.stringify(body);
+  }
+  const response = await fetchImpl(url, init);
   if (!response || !response.ok) {
     throw new Error(`HTTP ${response?.status ?? 'no response'} from ${new URL(url).host}`);
   }

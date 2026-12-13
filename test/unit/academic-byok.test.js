@@ -58,7 +58,11 @@ test('get_academic_byok_status: zero-auth default with an empty environment', as
   assert.equal(data.zero_auth_default, true);
   assert.equal(data.active_count, 0);
   assert.equal(data.rate_limit_tier.tier, 'zero_auth');
-  assert.equal(Object.keys(data.channels).length, 7);
+  assert.equal(Object.keys(data.channels).length, 8);
+  assert.equal(data.total_channels, 8);
+  assert.equal(data.academic_byok_channels, 7);
+  assert.equal(data.jikeyan_tool_api_key, false);
+  assert.equal(data.channels.jikeyan_tool_api_key.configured, false);
   for (const channel of Object.values(data.channels)) {
     assert.equal(typeof channel.configured, 'boolean');
     assert.equal(channel.configured, false);
@@ -66,14 +70,15 @@ test('get_academic_byok_status: zero-auth default with an empty environment', as
     assert.match(channel.registration_url, /^https:\/\//);
   }
   assert.match(markdown, /Academic BYOK status/);
-  assert.match(markdown, /Optional channels active: \*\*0\/7\*\*/);
+  assert.match(markdown, /Optional channels active: \*\*0\/8\*\*/);
 });
 
 test('get_academic_byok_status: all channels active with zero raw values leaked', async () => {
   const { data, markdown } = await byok.run({ verbose: true }, { env: SECRETS });
   assert.equal(data.active_count, 7);
   assert.equal(data.rate_limit_tier.tier, 'byok_enhanced');
-  assert.ok(Object.values(data.channels).every(channel => channel.configured === true));
+  assert.ok(Object.entries(data.channels).every(([key, channel]) => channel.configured === (key !== 'jikeyan_tool_api_key')));
+  assert.equal(data.jikeyan_tool_api_key, false);
   const payload = `${JSON.stringify(data)}\n${markdown}`;
   for (const value of Object.values(SECRETS)) {
     assert.ok(!payload.includes(value), `secret leaked: ${value}`);
@@ -85,7 +90,23 @@ test('get_academic_byok_status: verbose=false omits registration guidance but ke
   assert.equal(data.active_count, 7);
   assert.equal(data.channels.openalex_key.registration_url, undefined);
   assert.equal(data.channels.openalex_key.configured, true);
+  assert.equal(data.channels.jikeyan_tool_api_key.registration_url, undefined);
   assert.equal(byok.inputSchema.safeParse({ verbose: 'yes' }).success, false);
+});
+
+test('get_academic_byok_status: hosted pilot key is reported as a boolean only', async () => {
+  const hostedKey = 'hosted-status-key-5c8d2f';
+  const { data, markdown } = await byok.run({ verbose: true }, { env: { ...SECRETS, JIKEYAN_TOOL_API_KEY: hostedKey } });
+  assert.equal(data.jikeyan_tool_api_key, true);
+  assert.equal(data.channels.jikeyan_tool_api_key.configured, true);
+  assert.equal(data.channels.jikeyan_tool_api_key.env_var, 'JIKEYAN_TOOL_API_KEY');
+  assert.equal(data.active_count, 8);
+  assert.equal(data.hosted_tools.pilot, true);
+  assert.equal(data.hosted_tools.free_alternative, 'verify_and_auto_cite');
+  assert.equal(data.hosted_tools.tools.length, 4);
+  const payload = `${JSON.stringify(data)}\n${markdown}`;
+  assert.ok(!payload.includes(hostedKey), 'hosted key leaked');
+  assert.match(markdown, /Hosted tool pilot key .*configured/);
 });
 
 // ------------------------------------------------ config + helpers ---
@@ -145,7 +166,7 @@ test('search_multi_source_literature: keys, headers, Semantic Scholar and Unpayw
   assert.ok(openalexReq.includes('mailto=lab-openalex%40example.org'));
 
   const crossrefReq = headers.find(h => h.url.includes('api.crossref.org'));
-  assert.match(crossrefReq.headers['User-Agent'], /JikeyanResearchMCP\/2\.1\.0 \(mailto:lab-crossref@example\.org\)/);
+  assert.match(crossrefReq.headers['User-Agent'], /JikeyanResearchMCP\/2\.2\.0 \(mailto:lab-crossref@example\.org\)/);
 
   const s2Req = headers.find(h => h.url.includes('api.semanticscholar.org'));
   assert.equal(s2Req.headers['x-api-key'], 'test-s2-key-789');
@@ -319,7 +340,7 @@ test('lookup_doi_pmid: Crossref polite-pool User-Agent is applied only when CROS
     return jsonResponse(EPMC_FIXTURE);
   };
   await lookup.run({ identifier: '10.1136/bmj.n71' }, { fetchImpl, env: SECRETS });
-  assert.match(uas.find(Boolean), /JikeyanResearchMCP\/2\.1\.0 \(mailto:lab-crossref@example\.org\)/);
+  assert.match(uas.find(Boolean), /JikeyanResearchMCP\/2\.2\.0 \(mailto:lab-crossref@example\.org\)/);
 
   const baseUas = [];
   await lookup.run({ identifier: '10.1136/bmj.n71' }, {

@@ -3,7 +3,7 @@ startCommand:
   configSchema:
     type: object
     title: Jikeyan Research MCP
-    description: No configuration or credentials are required for any of the 37 tools or 8 bundled CC-BY-4.0 datasets. Optional free Academic BYOK keys stay in the local process environment and unlock higher throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal OA resolution.
+    description: No configuration or credentials are required for any of the 41 tools or 8 bundled CC-BY-4.0 datasets. Optional free Academic BYOK keys stay in the local process environment and unlock higher throughput, Semantic Scholar TLDR/citation enrichment and Unpaywall legal OA resolution. The hosted tool pilot is explicit opt-in; without its key every hosted tool returns free zero-auth guidance.
     properties:
       openalexApiKey:
         type: string
@@ -33,6 +33,14 @@ startCommand:
         type: string
         title: Crossref contact e-mail (optional)
         description: Upgrades Crossref requests to the polite pool User-Agent.
+      jikeyanToolApiKey:
+        type: string
+        title: Jikeyan hosted tool API key (optional, explicit opt-in)
+        description: Enables the hosted reference-check pilot with free quote dry-runs and point-gated jobs sealed behind confirm_spend.
+      jikeyanApiBaseUrl:
+        type: string
+        title: Jikeyan hosted API base URL (optional)
+        description: Overrides the default hosted origin https://api.jikeyan.cn.
     additionalProperties: false
   commandFunction: |-
     (config) => ({
@@ -45,7 +53,9 @@ startCommand:
         NCBI_EMAIL: config.ncbiEmail,
         SEMANTIC_SCHOLAR_API_KEY: config.semanticScholarApiKey,
         UNPAYWALL_EMAIL: config.unpaywallEmail,
-        CROSSREF_MAILTO: config.crossrefMailto
+        CROSSREF_MAILTO: config.crossrefMailto,
+        JIKEYAN_TOOL_API_KEY: config.jikeyanToolApiKey,
+        JIKEYAN_API_BASE_URL: config.jikeyanApiBaseUrl
       }).filter(([, value]) => value))
     })
   exampleConfig: {}

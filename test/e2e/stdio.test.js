@@ -8,7 +8,8 @@ const BIN = fileURLToPath(new URL('../../bin/jikeyan-research-mcp.js', import.me
 
 const BYOK_ENV_VARS = new Set([
   'OPENALEX_API_KEY', 'OPENALEX_MAILTO', 'NCBI_API_KEY', 'NCBI_EMAIL',
-  'SEMANTIC_SCHOLAR_API_KEY', 'UNPAYWALL_EMAIL', 'CROSSREF_MAILTO'
+  'SEMANTIC_SCHOLAR_API_KEY', 'UNPAYWALL_EMAIL', 'CROSSREF_MAILTO',
+  'JIKEYAN_TOOL_API_KEY', 'JIKEYAN_API_BASE_URL'
 ]);
 
 /** Hermetic child environment: never inherit a developer's optional BYOK keys. */
@@ -23,7 +24,7 @@ async function withClient(fn, extraEnv = {}) {
     stderr: 'pipe',
     env: cleanEnv(extraEnv)
   });
-  const client = new Client({ name: 'jikeyan-e2e-test', version: '2.1.0' }, { capabilities: {} });
+  const client = new Client({ name: 'jikeyan-e2e-test', version: '2.2.0' }, { capabilities: {} });
   await client.connect(transport);
   try {
     return await fn(client);
@@ -42,17 +43,17 @@ const structured = result => {
   return result.structuredContent;
 };
 
-test('MCP stdio E2E: initialize -> tools/list (37) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
+test('MCP stdio E2E: initialize -> tools/list (41) -> tools/call (local statistical engines)', { timeout: 30000 }, async () => {
   await withClient(async client => {
     // initialize
     const server = client.getServerVersion();
     assert.equal(server.name, 'jikeyan-research-mcp');
-    assert.equal(server.version, '2.1.0');
+    assert.equal(server.version, '2.2.0');
     assert.ok(client.getServerCapabilities().tools);
 
     // tools/list
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 37);
+    assert.equal(tools.length, 41);
     assert.deepEqual(tools.map(t => t.name).sort(), [
       'adjust_multiple_testing_fdr', 'analyze_competing_risks_cif', 'build_pubmed_clinical_query',
       'calculate_cluster_rct_icc', 'calculate_sample_size', 'calculate_survival_km_logrank',
@@ -60,11 +61,13 @@ test('MCP stdio E2E: initialize -> tools/list (37) -> tools/call (local statisti
       'evaluate_covariate_balance_psm', 'evaluate_diagnostic_accuracy',
       'evaluate_model_calibration', 'explore_citation_graph', 'generate_clinical_table1',
       'generate_prisma_2020_flow', 'generate_rct_randomization', 'generate_shift_cycle',
-      'generate_submission_timeline', 'get_2027_holiday_shift_calendar', 'get_academic_byok_status', 'grade_evidence_sof',
+      'generate_submission_timeline', 'get_2027_holiday_shift_calendar', 'get_academic_byok_status',
+      'get_hosted_reference_check_job', 'get_hosted_tool_credits', 'grade_evidence_sof',
       'lookup_clinical_glossary', 'lookup_doi_pmid', 'pool_multiple_imputation_rubin',
+      'quote_hosted_reference_check',
       'read_oa_paper_fulltext_slice', 'recommend_clinical_stat', 'reporting_checklist',
-      'run_clinical_regression', 'run_interrupted_time_series', 'run_meta_analysis',
-      'run_network_meta_analysis', 'run_nonparametric_clinical_test',
+      'run_clinical_regression', 'run_hosted_reference_check', 'run_interrupted_time_series',
+      'run_meta_analysis', 'run_network_meta_analysis', 'run_nonparametric_clinical_test',
       'search_clinical_trials_gov', 'search_multi_source_literature',
       'search_oa_medical_journals', 'search_open_access', 'search_sci_phrasebank',
       'verify_and_auto_cite'
@@ -73,7 +76,7 @@ test('MCP stdio E2E: initialize -> tools/list (37) -> tools/call (local statisti
       assert.equal(t.inputSchema.type, 'object');
       assert.ok(Object.keys(t.inputSchema.properties).length > 0, `${t.name} missing properties`);
       assert.ok(t.description.length > 100);
-      assert.equal(t.annotations.readOnlyHint, true);
+      assert.equal(t.annotations.readOnlyHint, t.name === 'run_hosted_reference_check' ? false : true, t.name);
     }
 
     // tools/call 0: optional Academic BYOK status under a key-free environment
@@ -82,6 +85,24 @@ test('MCP stdio E2E: initialize -> tools/list (37) -> tools/call (local statisti
     assert.equal(byokZero.rate_limit_tier.tier, 'zero_auth');
     assert.ok(Object.values(byokZero.channels).every(channel => channel.configured === false));
     assert.ok(Object.values(byokZero.channels).every(channel => Object.keys(channel).includes('env_var')));
+    assert.equal(byokZero.jikeyan_tool_api_key, false);
+    assert.equal(byokZero.total_channels, 8);
+
+    // tools/call 0b: all four hosted pilot tools degrade to structured guidance, with no network and no spend
+    const hostedGuidance = [
+      await client.callTool({ name: 'quote_hosted_reference_check', arguments: { citations: [{ doi: '10.1136/bmj.n71' }] } }),
+      await client.callTool({ name: 'run_hosted_reference_check', arguments: { quote_id: 'q_2027_7f3a91', max_points: 5, confirm_spend: true } }),
+      await client.callTool({ name: 'get_hosted_reference_check_job', arguments: { job_id: 'job_2027_44b2e1' } }),
+      await client.callTool({ name: 'get_hosted_tool_credits', arguments: {} })
+    ];
+    for (const result of hostedGuidance) {
+      const guidance = structured(result);
+      assert.equal(guidance.available, false);
+      assert.equal(guidance.status, 'hosted_key_not_configured');
+      assert.equal(guidance.free_alternative.tool, 'verify_and_auto_cite');
+      assert.equal(guidance.free_alternative.zero_auth, true);
+      assert.match(result.content[0].text, /verify_and_auto_cite/);
+    }
 
     // tools/call 1: sample size
     const n = structured(await client.callTool({
@@ -597,8 +618,38 @@ test('MCP stdio E2E: optional Academic BYOK flags activate and never leak secret
     const data = structured(result);
     assert.equal(data.active_count, 7);
     assert.equal(data.rate_limit_tier.tier, 'byok_enhanced');
-    assert.ok(Object.values(data.channels).every(channel => channel.configured === true && channel.registration_url.startsWith('https://')));
+    assert.ok(Object.entries(data.channels).every(([key, channel]) =>
+      key === 'jikeyan_tool_api_key'
+        ? channel.configured === false
+        : channel.configured === true && channel.registration_url.startsWith('https://')));
     const payload = result.content.map(part => part.text).join('\n');
     for (const value of Object.values(secrets)) assert.ok(!payload.includes(value), `secret leaked: ${value}`);
   }, secrets);
+});
+
+test('MCP stdio E2E: hosted pilot key is reported as a boolean and never leaked', { timeout: 30000 }, async () => {
+  const key = 'e2e-hosted-pilot-key-4a7d19';
+  await withClient(async client => {
+    const { tools } = await client.listTools();
+    assert.equal(tools.length, 41);
+    const result = await client.callTool({ name: 'get_academic_byok_status', arguments: { verbose: true } });
+    const data = structured(result);
+    assert.equal(data.jikeyan_tool_api_key, true);
+    assert.equal(data.channels.jikeyan_tool_api_key.configured, true);
+    assert.equal(data.active_count, 1);
+    assert.equal(data.hosted_tools.jikeyan_tool_api_key, true);
+    const payload = result.content.map(part => part.text).join('\n');
+    assert.ok(!payload.includes(key), 'hosted key leaked');
+  }, { JIKEYAN_TOOL_API_KEY: key });
+});
+
+test('MCP stdio E2E: hosted spend gate rejects a call without confirm_spend: true', { timeout: 30000 }, async () => {
+  await withClient(async client => {
+    const blocked = await client.callTool({
+      name: 'run_hosted_reference_check',
+      arguments: { quote_id: 'q_2027_7f3a91', max_points: 5, confirm_spend: false }
+    });
+    assert.equal(blocked.isError, true);
+    assert.match(blocked.content[0].text, /Error|Invalid|confirm_spend/i);
+  }, { JIKEYAN_TOOL_API_KEY: 'e2e-hosted-pilot-key-4a7d19' });
 });

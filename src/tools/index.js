@@ -35,6 +35,10 @@ import * as exploreCitationGraph from './explore-citation-graph.js';
 import * as verifyAndAutoCite from './verify-and-auto-cite.js';
 import * as searchClinicalTrialsGov from './search-clinical-trials-gov.js';
 import * as getAcademicByokStatus from './get-academic-byok-status.js';
+import * as quoteHostedReferenceCheck from './quote-hosted-reference-check.js';
+import * as runHostedReferenceCheck from './run-hosted-reference-check.js';
+import * as getHostedReferenceCheckJob from './get-hosted-reference-check-job.js';
+import * as getHostedToolCredits from './get-hosted-tool-credits.js';
 
 export const TOOLS = [
   recommendClinicalStat,
@@ -73,7 +77,11 @@ export const TOOLS = [
   exploreCitationGraph,
   verifyAndAutoCite,
   searchClinicalTrialsGov,
-  getAcademicByokStatus
+  getAcademicByokStatus,
+  quoteHostedReferenceCheck,
+  runHostedReferenceCheck,
+  getHostedReferenceCheckJob,
+  getHostedToolCredits
 ];
 
 export const TOOL_NAMES = TOOLS.map(t => t.name);

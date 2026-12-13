@@ -123,7 +123,7 @@ test('website links point only to documented first-party / standards domains', (
     'doi.org', 'europepmc.org', 'pubmed.ncbi.nlm.nih.gov', 'github.com', 'creativecommons.org',
     'api.semanticscholar.org', 'www.semanticscholar.org', 'api.unpaywall.org', 'unpaywall.org',
     'www.crossref.org', 'crossref.org',
-    'clinicaltrials.gov', 'glama.ai', 'static.modelcontextprotocol.io', 'registry.npmjs.org', 'www.w3.org']);
+    'clinicaltrials.gov', 'api.jikeyan.cn', 'glama.ai', 'static.modelcontextprotocol.io', 'registry.npmjs.org', 'www.w3.org']);
   const urls = FILES.filter(f => f !== 'package-lock.json')
     .flatMap(f => [...read(f).matchAll(/https?:\/\/[^\s"'`,)\]]+/g)].map(m => m[0]));
   for (const raw of urls) {
